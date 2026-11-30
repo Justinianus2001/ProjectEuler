@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Euler — Justinianus2001</title>
+  <meta name="description" content="Progress tracker, C++ solutions, and verified answers for Project Euler problems 1–100 by Justinianus2001." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link id="hljs-theme-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css" />
+  <link id="hljs-theme-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github.min.css" disabled />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-logo" aria-hidden="true">&Sigma;</span>
+        <div class="brand-text">
+          <span class="brand-title">ProjectEuler</span>
+          <span class="brand-sub">Justinianus2001 &middot; C++</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button id="toggle-spoilers" class="btn btn-ghost" type="button" title="Toggle spoiler protection for all answers">
+          <span class="icon" id="spoiler-icon">&#128065;</span>
+          <span id="spoiler-label">Show Answers</span>
+        </button>
+
+        <button id="toggle-theme" class="btn btn-icon" type="button" aria-label="Toggle color theme" title="Toggle Dark / Light theme">
+          <span id="theme-icon">&#9788;</span>
+        </button>
+
+        <a href="https://github.com/Justinianus2001/ProjectEuler" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero & Stats Dashboard -->
+    <section class="hero-section">
+      <div class="hero-left">
+        <div class="eyebrow">Algorithmic &amp; Mathematical Archive</div>
+        <h1 class="hero-title">Project Euler Progress &amp; C++ Solutions</h1>
+        <p class="hero-desc">
+          A curated collection of my C++ solutions for the first 100 problems on
+          <a href="https://projecteuler.net" target="_blank" rel="noopener noreferrer">ProjectEuler.net</a>.
+          Answers are hidden by default to prevent spoilers — click any problem to inspect the code and reveal its output.
+        </p>
+
+        <div class="hero-badges">
+          <a href="https://projecteuler.net/progress=hoangle134134" target="_blank" rel="noopener noreferrer" class="euler-profile-link" title="View Project Euler Profile">
+            <img src="https://projecteuler.net/profile/hoangle134134.png" alt="Project Euler Profile Badge for hoangle134134" class="euler-badge-img" loading="lazy" />
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="progress-card">
+          <div class="ring-wrapper">
+            <svg class="progress-ring" viewBox="0 0 140 140">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#22d3ee" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="70" cy="70" r="58" />
+              <circle id="ring-fill" class="ring-fill" cx="70" cy="70" r="58" stroke="url(#ringGrad)" />
+            </svg>
+            <div class="ring-center">
+              <span id="stat-percent" class="ring-percent">0%</span>
+              <span class="ring-label">Completed</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item stat-solved">
+              <span class="stat-value" id="stat-solved">0</span>
+              <span class="stat-label">Solved</span>
+            </div>
+            <div class="stat-item stat-improve">
+              <span class="stat-value" id="stat-improve">0</span>
+              <span class="stat-label">Need Improve</span>
+            </div>
+            <div class="stat-item stat-unsolved">
+              <span class="stat-value" id="stat-unsolved">0</span>
+              <span class="stat-label">Unsolved</span>
+            </div>
+            <div class="stat-item stat-lines">
+              <span class="stat-value" id="stat-lines">0</span>
+              <span class="stat-label">Lines of C++</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10x10 Progress Heatmap -->
+    <section class="panel matrix-panel">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Progress Matrix (001 – 100)</h2>
+          <p class="panel-subtitle">Click any cell to open its C++ implementation and verified answer</p>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-solved"></i> Solved</span>
+          <span class="legend-item"><i class="dot dot-improve"></i> Needs Optimization</span>
+          <span class="legend-item"><i class="dot dot-unsolved"></i> Unsolved</span>
+        </div>
+      </div>
+      <div id="matrix-grid" class="matrix-grid" role="grid" aria-label="Project Euler 1 to 100 progress grid"></div>
+    </section>
+
+    <!-- Controls & Problem List -->
+    <section class="explorer-section">
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="search-input" type="search" placeholder="Search by #ID, title, or C++ keyword (press /)" autocomplete="off" />
+        </div>
+
+        <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter problems by status">
+          <button class="pill active" data-filter="all" type="button">All <span class="count" id="count-all">100</span></button>
+          <button class="pill" data-filter="solved" type="button">Solved <span class="count" id="count-solved">0</span></button>
+          <button class="pill" data-filter="need_improve" type="button">Need Improve <span class="count" id="count-improve">0</span></button>
+          <button class="pill" data-filter="unsolved" type="button">Unsolved <span class="count" id="count-unsolved">0</span></button>
+        </div>
+
+        <div class="toolbar-right">
+          <select id="sort-select" class="select-input" aria-label="Sort problems">
+            <option value="id-asc">ID: 001 &rarr; 100</option>
+            <option value="id-desc">ID: 100 &rarr; 001</option>
+            <option value="lines-desc">Code: Longest First</option>
+            <option value="lines-asc">Code: Shortest First</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="View mode">
+            <button id="view-cards" class="view-btn active" type="button" title="Card View">Cards</button>
+            <button id="view-table" class="view-btn" type="button" title="Table View">Table</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results-info" class="results-info"></div>
+      <div id="problems-container" class="problems-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <p>No problems match your current search or filter.</p>
+        <button id="reset-filters" class="btn btn-ghost" type="button">Reset Filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        Built for <a href="https://github.com/Justinianus2001/ProjectEuler" target="_blank" rel="noopener noreferrer">Justinianus2001/ProjectEuler</a>
+        &middot; All solutions written in C++.
+      </p>
+      <p class="footer-note">Press <kbd>/</kbd> to search, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to navigate solutions, <kbd>Esc</kbd> to close.</p>
+    </div>
+  </footer>
+
+  <!-- Solution Detail Modal -->
+  <div id="solution-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-id-badge" class="id-badge">PE001</span>
+          <h2 id="modal-title" class="modal-title">Problem Title</h2>
+          <span id="modal-status-badge" class="status-badge">Solved</span>
+        </div>
+        <div class="modal-header-actions">
+          <button id="modal-prev" class="btn btn-icon" type="button" title="Previous problem (&larr;)">&larr;</button>
+          <button id="modal-next" class="btn btn-icon" type="button" title="Next problem (&rarr;)">&rarr;</button>
+          <button id="modal-close" class="btn btn-icon" type="button" title="Close (Esc)">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <div class="meta-chip">
+            <span class="meta-label">Entry Call:</span>
+            <code id="modal-call" class="meta-code">PE001(1000)</code>
+          </div>
+          <div class="meta-chip">
+            <span class="meta-label">File:</span>
+            <a id="modal-github-link" href="#" target="_blank" rel="noopener noreferrer" class="meta-link">PE001.hpp</a>
+          </div>
+          <div class="meta-chip" id="modal-input-chip">
+            <span class="meta-label">Input:</span>
+            <span id="modal-input-file" class="meta-code">PE022.txt</span>
+          </div>
+          <div class="meta-chip">
+            <span class="meta-label">Size:</span>
+            <span id="modal-lines">12 lines</span>
+          </div>
+          <a id="modal-euler-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+            ProjectEuler.net &nearr;
+          </a>
+        </div>
+
+        <div id="modal-note-banner" class="note-banner hidden"></div>
+
+        <!-- Answer Spoiler Box -->
+        <div class="answer-box">
+          <div class="answer-left">
+            <span class="answer-label">Verified Output</span>
+            <div class="answer-value-wrap">
+              <code id="modal-answer" class="answer-value blurred">233168</code>
+            </div>
+          </div>
+          <div class="answer-actions">
+            <button id="btn-reveal-answer" class="btn btn-ghost btn-sm" type="button">Reveal Answer</button>
+            <button id="btn-copy-answer" class="btn btn-ghost btn-sm" type="button">Copy</button>
+          </div>
+        </div>
+
+        <!-- Code Viewer -->
+        <div class="code-panel">
+          <div class="code-panel-header">
+            <span class="code-filename" id="code-filename">PE001.hpp</span>
+            <button id="btn-copy-code" class="btn btn-ghost btn-sm" type="button">Copy C++ Code</button>
+          </div>
+          <div class="code-scroll">
+            <pre><code id="modal-code" class="language-cpp"></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/cpp.min.js"></script>
+  <script src="data/problems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

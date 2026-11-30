@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""
+Generate docs/data/problems.json and docs/data/problems.js from main.cpp,
+PE*.hpp, PE*.txt, old_version/P*.cpp, and main.exe output.
+"""
+
+import json
+import os
+import re
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS_DATA_DIR = ROOT / "docs" / "data"
+
+
+def parse_main_cpp(main_path: Path):
+    """Parse problem entries from main.cpp."""
+    content = main_path.read_text(encoding="utf-8", errors="replace")
+    pattern = re.compile(
+        r"^(?P<commented>//)?[ \t]*cout\s*<<\s*\"Problem\s+(?P<id>\d{3})\s+\((?P<title>[^)]+)\):\s*\"\s*<<\s*(?P<call>PE\d{3}\([^;]*\))\s*<<\s*endl;[ \t]*(?://\s*(?P<note>.*))?$",
+        re.MULTILINE,
+    )
+
+    entries = {}
+    for m in pattern.finditer(content):
+        pid = int(m.group("id"))
+        commented = bool(m.group("commented"))
+        title = m.group("title").strip()
+        call = m.group("call").strip()
+        note = (m.group("note") or "").strip()
+
+        if not commented:
+            status = "solved"
+        elif "NEED IMPROVE" in note.upper():
+            status = "need_improve"
+        else:
+            status = "unsolved"
+
+        entries[pid] = {
+            "id": pid,
+            "code_id": f"PE{pid:03d}",
+            "title": title,
+            "call": call,
+            "status": status,
+            "note": note,
+        }
+    return entries
+
+
+def run_main_exe(exe_path: Path):
+    """Run main.exe and parse Problem XXX (...): <answer> lines."""
+    answers = {}
+    if not exe_path.exists():
+        return answers
+
+    proc = subprocess.run(
+        [str(exe_path)],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    ans_pattern = re.compile(r"^Problem\s+(\d{3})\s+\([^)]+\):\s*(.+?)\s*$", re.MULTILINE)
+    for m in ans_pattern.finditer(proc.stdout):
+        pid = int(m.group(1))
+        answers[pid] = m.group(2).strip()
+    return answers
+
+
+def build_dataset():
+    entries = parse_main_cpp(ROOT / "main.cpp")
+    answers = run_main_exe(ROOT / "main.exe")
+
+    problems = []
+    total_lines = 0
+
+    for pid in range(1, 101):
+        meta = entries.get(
+            pid,
+            {
+                "id": pid,
+                "code_id": f"PE{pid:03d}",
+                "title": f"Problem {pid}",
+                "call": f"PE{pid:03d}()",
+                "status": "unsolved",
+                "note": "",
+            },
+        )
+
+        hpp_name = f"PE{pid:03d}.hpp"
+        hpp_path = ROOT / hpp_name
+        code = hpp_path.read_text(encoding="utf-8", errors="replace") if hpp_path.exists() else ""
+        lines = len(code.splitlines()) if code else 0
+        total_lines += lines
+
+        txt_name = f"PE{pid:03d}.txt"
+        has_input_file = (ROOT / txt_name).exists()
+
+        old_cpp_name = f"old_version/P{pid:03d}.cpp"
+        has_old_version = (ROOT / old_cpp_name).exists()
+
+        answer = answers.get(pid)
+        if answer is None and meta["status"] == "solved":
+            # Fallback if main.exe wasn't run
+            answer = "N/A"
+
+        problems.append(
+            {
+                "id": pid,
+                "codeId": meta["code_id"],
+                "title": meta["title"],
+                "call": meta["call"],
+                "status": meta["status"],
+                "note": meta["note"],
+                "answer": answer,
+                "file": hpp_name,
+                "inputFile": txt_name if has_input_file else None,
+                "oldVersionFile": old_cpp_name if has_old_version else None,
+                "lines": lines,
+                "code": code,
+                "eulerUrl": f"https://projecteuler.net/problem={pid}",
+                "githubUrl": f"https://github.com/Justinianus2001/ProjectEuler/blob/main/{hpp_name}",
+            }
+        )
+
+    solved_count = sum(1 for p in problems if p["status"] == "solved")
+    improve_count = sum(1 for p in problems if p["status"] == "need_improve")
+    unsolved_count = sum(1 for p in problems if p["status"] == "unsolved")
+
+    payload = {
+        "generatedAt": datetime.now(timezone.utc).isoformat(),
+        "repo": {
+            "owner": "Justinianus2001",
+            "name": "ProjectEuler",
+            "url": "https://github.com/Justinianus2001/ProjectEuler",
+            "profileUrl": "https://projecteuler.net/progress=hoangle134134",
+            "badgeUrl": "https://projecteuler.net/profile/hoangle134134.png",
+            "language": "C++",
+        },
+        "stats": {
+            "total": len(problems),
+            "solved": solved_count,
+            "needImprove": improve_count,
+            "unsolved": unsolved_count,
+            "totalLines": total_lines,
+        },
+        "problems": problems,
+    }
+
+    DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    json_path = DOCS_DATA_DIR / "problems.json"
+    js_path = DOCS_DATA_DIR / "problems.js"
+
+    json_text = json.dumps(payload, ensure_ascii=False, indent=2)
+    json_path.write_text(json_text, encoding="utf-8")
+    js_path.write_text(f"window.EULER_DATA = {json_text};\n", encoding="utf-8")
+
+    print(
+        f"Generated {json_path.relative_to(ROOT)} and {js_path.relative_to(ROOT)}: "
+        f"{solved_count} solved, {improve_count} need_improve, {unsolved_count} unsolved, "
+        f"{total_lines} total lines."
+    )
+
+
+if __name__ == "__main__":
+    build_dataset()

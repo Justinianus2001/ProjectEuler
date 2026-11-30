@@ -3,6 +3,7 @@
 :warning::warning::warning: SPOILER ALERT :warning::warning::warning:
 
 - This project describe all my solutions to problems in [ProjectEuler.net](https://projecteuler.net) using C++ language.
+- **Web Showcase (GitHub Pages):** View interactive progress & C++ solutions in [`docs/`](docs/index.html) (enable GitHub Pages from `main` branch `/docs` folder, or run `python scripts/generate_data.py` after adding new solutions).
 
 - For more challenge, please visit [Hackerrank ProjectEuler+](https://www.hackerrank.com/contests/projecteuler) which contain first 250+ advanced problems based on Project Euler's original.
 

@@ -141,105 +141,105 @@ vector<vector<int>> PE018_vvi = {{75},
 vector<int> PE040_vi = {1, 10, 100, 1000, 10000, 100000, 1000000};
 
 int main() {
-	cout << "Problem 001 (Multiples of 3 and 5): " << PE001(1000) << endl; // OK
-	cout << "Problem 002 (Even Fibonacci Numbers): " << PE002(4000000) << endl; // OK
-	cout << "Problem 003 (Largest Prime Factor): " << PE003(600851475143) << endl; // OK
-	cout << "Problem 004 (Largest Palindrome Product): " << PE004(3) << endl; // OK
-	cout << "Problem 005 (Smallest Multiple): " << PE005(20) << endl; // OK
-	cout << "Problem 006 (Sum Square Difference): " << PE006(100) << endl; // OK
-	cout << "Problem 007 (10001st Prime): " << PE007(10001) << endl; // OK
-	cout << "Problem 008 (Largest Product in a Series): " << PE008(PE008_s, 13) << endl; // OK
-	cout << "Problem 009 (Special Pythagorean Triplet): " << PE009(1000) << endl; // OK
-	cout << "Problem 010 (Summation of Primes): " << PE010(2000000) << endl; // OK
-	cout << "Problem 011 (Largest Product in a Grid): " << PE011(PE011_vvi, 4) << endl; // OK
-	cout << "Problem 012 (Highly Divisible Triangular Number): " << PE012(500) << endl; // OK
-	cout << "Problem 013 (Large Sum): " << PE013(PE013_vs, 10) << endl; // OK
-	cout << "Problem 014 (Longest Collatz Sequence): " << PE014(1000000) << endl; // OK
-	cout << "Problem 015 (Lattice Paths): " << PE015(20) << endl; // OK
-	cout << "Problem 016 (Power Digit Sum): " << PE016(1000) << endl; // OK
-	cout << "Problem 017 (Number Letter Counts): " << PE017(1000) << endl; // OK
-	cout << "Problem 018 (Maximum Path Sum I): " << PE018(PE018_vvi) << endl; // OK
-	cout << "Problem 019 (Counting Sundays): " << PE019(1, 1, 1901, 31, 12, 2000) << endl; // OK
-	cout << "Problem 020 (Factorial Digit Sum): " << PE020(100) << endl; // OK
-	cout << "Problem 021 (Amicable Numbers): " << PE021(10000) << endl; // OK
-	cout << "Problem 022 (Names Scores): " << PE022() << endl; // OK
-	cout << "Problem 023 (Non-Abundant Sums): " << PE023(28123) << endl; // OK
-	cout << "Problem 024 (Lexicographic Permutations): " << PE024(1000000, "0123456789") << endl; // OK
-	cout << "Problem 025 (1000-digit Fibonacci Number): " << PE025(1000) << endl; // OK
-	cout << "Problem 026 (Reciprocal Cycles): " << PE026(1000) << endl; // OK
-	cout << "Problem 027 (Quadratic Primes): " << PE027(1000) << endl; // OK
-	cout << "Problem 028 (Number Spiral Diagonals): " << PE028(1001) << endl; // OK
-	cout << "Problem 029 (Distinct Powers): " << PE029(100) << endl; // OK
-	cout << "Problem 030 (Digit Fifth Powers): " << PE030(5) << endl; // OK
-	cout << "Problem 031 (Coin Sums): " << PE031(200) << endl; // OK
-	cout << "Problem 032 (Pandigital Products): " << PE032(9) << endl; // OK
-	cout << "Problem 033 (Digit Cancelling Fractions): " << PE033(2) << endl; // OK
-	cout << "Problem 034 (Digit Factorials): " << PE034() << endl; // OK
-	cout << "Problem 035 (Circular Primes): " << PE035(1000000) << endl; // OK
-	cout << "Problem 036 (Double-base Palindromes): " << PE036(1000000) << endl; // OK
-	cout << "Problem 037 (Truncatable Primes): " << PE037(11) << endl; // OK
-	cout << "Problem 038 (Pandigital Multiples): " << PE038() << endl; // OK
-	cout << "Problem 039 (Integer Right Triangles): " << PE039(1000) << endl; // OK
-	cout << "Problem 040 (Champernowne's Constant): " << PE040(PE040_vi) << endl; // OK
-	cout << "Problem 041 (Pandigital Prime): " << PE041() << endl; // OK
-	cout << "Problem 042 (Coded Triangle Numbers): " << PE042() << endl; // OK
-//	cout << "Problem 043 (Sub-string Divisibility): " << PE043() << endl; // NEED IMPROVE
-	cout << "Problem 044 (Pentagon Numbers): " << PE044() << endl; // OK
-	cout << "Problem 045 (Triangular, Pentagonal, and Hexagonal): " << PE045(285) << endl; // OK
-	cout << "Problem 046 (Goldbach's Other Conjecture): " << PE046() << endl; // OK
-	cout << "Problem 047 (Distinct Primes Factors): " << PE047(4) << endl; // OK
-	cout << "Problem 048 (Self Powers): " << PE048(1000, 10) << endl; // OK
-	cout << "Problem 049 (Prime Permutations): " << PE049(10000) << endl; // OK
-	cout << "Problem 050 (Consecutive Prime Sum): " << PE050(1000000) << endl; // OK
+	cout << "Problem 001 (Multiples of 3 and 5): " << PE001(1000) << endl;
+	cout << "Problem 002 (Even Fibonacci Numbers): " << PE002(4000000) << endl;
+	cout << "Problem 003 (Largest Prime Factor): " << PE003(600851475143) << endl;
+	cout << "Problem 004 (Largest Palindrome Product): " << PE004(3) << endl;
+	cout << "Problem 005 (Smallest Multiple): " << PE005(20) << endl;
+	cout << "Problem 006 (Sum Square Difference): " << PE006(100) << endl;
+	cout << "Problem 007 (10001st Prime): " << PE007(10001) << endl;
+	cout << "Problem 008 (Largest Product in a Series): " << PE008(PE008_s, 13) << endl;
+	cout << "Problem 009 (Special Pythagorean Triplet): " << PE009(1000) << endl;
+	cout << "Problem 010 (Summation of Primes): " << PE010(2000000) << endl;
+	cout << "Problem 011 (Largest Product in a Grid): " << PE011(PE011_vvi, 4) << endl;
+	cout << "Problem 012 (Highly Divisible Triangular Number): " << PE012(500) << endl;
+	cout << "Problem 013 (Large Sum): " << PE013(PE013_vs, 10) << endl;
+	cout << "Problem 014 (Longest Collatz Sequence): " << PE014(1000000) << endl;
+	cout << "Problem 015 (Lattice Paths): " << PE015(20) << endl;
+	cout << "Problem 016 (Power Digit Sum): " << PE016(1000) << endl;
+	cout << "Problem 017 (Number Letter Counts): " << PE017(1000) << endl;
+	cout << "Problem 018 (Maximum Path Sum I): " << PE018(PE018_vvi) << endl;
+	cout << "Problem 019 (Counting Sundays): " << PE019(1, 1, 1901, 31, 12, 2000) << endl;
+	cout << "Problem 020 (Factorial Digit Sum): " << PE020(100) << endl;
+	cout << "Problem 021 (Amicable Numbers): " << PE021(10000) << endl;
+	cout << "Problem 022 (Names Scores): " << PE022() << endl;
+	cout << "Problem 023 (Non-Abundant Sums): " << PE023(28123) << endl;
+	cout << "Problem 024 (Lexicographic Permutations): " << PE024(1000000, "0123456789") << endl;
+	cout << "Problem 025 (1000-digit Fibonacci Number): " << PE025(1000) << endl;
+	cout << "Problem 026 (Reciprocal Cycles): " << PE026(1000) << endl;
+	cout << "Problem 027 (Quadratic Primes): " << PE027(1000) << endl;
+	cout << "Problem 028 (Number Spiral Diagonals): " << PE028(1001) << endl;
+	cout << "Problem 029 (Distinct Powers): " << PE029(100) << endl;
+	cout << "Problem 030 (Digit Fifth Powers): " << PE030(5) << endl;
+	cout << "Problem 031 (Coin Sums): " << PE031(200) << endl;
+	cout << "Problem 032 (Pandigital Products): " << PE032(9) << endl;
+	cout << "Problem 033 (Digit Cancelling Fractions): " << PE033(2) << endl;
+	cout << "Problem 034 (Digit Factorials): " << PE034() << endl;
+	cout << "Problem 035 (Circular Primes): " << PE035(1000000) << endl;
+	cout << "Problem 036 (Double-base Palindromes): " << PE036(1000000) << endl;
+	cout << "Problem 037 (Truncatable Primes): " << PE037(11) << endl;
+	cout << "Problem 038 (Pandigital Multiples): " << PE038() << endl;
+	cout << "Problem 039 (Integer Right Triangles): " << PE039(1000) << endl;
+	cout << "Problem 040 (Champernowne's Constant): " << PE040(PE040_vi) << endl;
+	cout << "Problem 041 (Pandigital Prime): " << PE041() << endl;
+	cout << "Problem 042 (Coded Triangle Numbers): " << PE042() << endl;
+	cout << "Problem 043 (Sub-string Divisibility): " << PE043() << endl;
+	cout << "Problem 044 (Pentagon Numbers): " << PE044() << endl;
+	cout << "Problem 045 (Triangular, Pentagonal, and Hexagonal): " << PE045(285) << endl;
+	cout << "Problem 046 (Goldbach's Other Conjecture): " << PE046() << endl;
+	cout << "Problem 047 (Distinct Primes Factors): " << PE047(4) << endl;
+	cout << "Problem 048 (Self Powers): " << PE048(1000, 10) << endl;
+	cout << "Problem 049 (Prime Permutations): " << PE049(10000) << endl;
+	cout << "Problem 050 (Consecutive Prime Sum): " << PE050(1000000) << endl;
 //	cout << "Problem 051 (Prime Digit Replacements): " << PE051(8) << endl; // NEED IMPROVE
-	cout << "Problem 052 (Permuted Multiples): " << PE052(6) << endl; // OK
-	cout << "Problem 053 (Combinatoric Selections): " << PE053(100, 1000000) << endl; // OK
-	cout << "Problem 054 (Poker Hands): " << PE054() << endl; // OK - DEFINE MORE FUNCTION
-	cout << "Problem 055 (Lychrel Numbers): " << PE055(10000) << endl; // OK
-	cout << "Problem 056 (Powerful Digit Sum): " << PE056(100) << endl; // OK
-	cout << "Problem 057 (Square Root Convergents): " << PE057(1000) << endl; // OK
-	cout << "Problem 058 (Spiral Primes): " << PE058(10) << endl; // OK
-	cout << "Problem 059 (XOR Decryption): " << PE059() << endl; // OK
+	cout << "Problem 052 (Permuted Multiples): " << PE052(6) << endl;
+	cout << "Problem 053 (Combinatoric Selections): " << PE053(100, 1000000) << endl;
+	cout << "Problem 054 (Poker Hands): " << PE054() << endl; // DEFINE MORE FUNCTION
+	cout << "Problem 055 (Lychrel Numbers): " << PE055(10000) << endl;
+	cout << "Problem 056 (Powerful Digit Sum): " << PE056(100) << endl;
+	cout << "Problem 057 (Square Root Convergents): " << PE057(1000) << endl;
+	cout << "Problem 058 (Spiral Primes): " << PE058(10) << endl;
+	cout << "Problem 059 (XOR Decryption): " << PE059() << endl;
 //	cout << "Problem 060 (Prime Pair Sets): " << PE060() << endl; // NOT SOLVED
-	cout << "Problem 061 (Cyclical Figurate Numbers): " << PE061(4) << endl; // OK
-	cout << "Problem 062 (Cubic Permutations): " << PE062(5) << endl; // OK - MAKE RESULT MORE CORRECTLY
-	cout << "Problem 063 (Powerful Digit Counts): " << PE063() << endl; // OK
-	cout << "Problem 064 (Odd Period Square Roots): " << PE064(10000) << endl; // OK
-	cout << "Problem 065 (Convergents of e): " << PE065(100) << endl; // OK
+	cout << "Problem 061 (Cyclical Figurate Numbers): " << PE061(4) << endl;
+	cout << "Problem 062 (Cubic Permutations): " << PE062(5) << endl; // MAKE RESULT MORE CORRECTLY
+	cout << "Problem 063 (Powerful Digit Counts): " << PE063() << endl;
+	cout << "Problem 064 (Odd Period Square Roots): " << PE064(10000) << endl;
+	cout << "Problem 065 (Convergents of e): " << PE065(100) << endl;
 //	cout << "Problem 066 (Diophantine Equation): " << PE066(1000) << endl; // NEED IMPROVE
-	cout << "Problem 067 (Maximum Path Sum II): " << PE067() << endl; // OK
-	cout << "Problem 068 (Magic 5-gon Ring): " << PE068(5) << endl; // OK
-	cout << "Problem 069 (Totient Maximum): " << PE069(1000000) << endl; // OK
+	cout << "Problem 067 (Maximum Path Sum II): " << PE067() << endl;
+	cout << "Problem 068 (Magic 5-gon Ring): " << PE068(5) << endl;
+	cout << "Problem 069 (Totient Maximum): " << PE069(1000000) << endl;
 //	cout << "Problem 070 (Totient Permutation): " << PE070(10000000) << endl; // NEED IMPROVE
-	cout << "Problem 071 (Ordered Fractions): " << PE071(1000000, 3, 7) << endl; // OK
-	cout << "Problem 072 (Counting Fractions): " << PE072(1000000) << endl; // OK
+	cout << "Problem 071 (Ordered Fractions): " << PE071(1000000, 3, 7) << endl;
+	cout << "Problem 072 (Counting Fractions): " << PE072(1000000) << endl;
 //	cout << "Problem 073 (Counting Fractions in a Range): " << PE073(12000, 1, 3, 1, 2) << endl; // NEED IMPROVE
 //	cout << "Problem 074 (Digit Factorial Chains): " << PE074(1000000, 60) << endl; // NEED IMPROVE
-	cout << "Problem 075 (Singular Integer Right Triangles): " << PE075(1500000) << endl; // OK
-	cout << "Problem 076 (Counting Summations): " << PE076(100) << endl; // OK
-	cout << "Problem 077 (Prime Summations): " << PE077(5000) << endl; // OK
-	cout << "Problem 078 (Coin Partitions): " << PE078(1000000) << endl; // OK
-	cout << "Problem 079 (Passcode Derivation): " << PE079() << endl; // OK
+	cout << "Problem 075 (Singular Integer Right Triangles): " << PE075(1500000) << endl;
+	cout << "Problem 076 (Counting Summations): " << PE076(100) << endl;
+	cout << "Problem 077 (Prime Summations): " << PE077(5000) << endl;
+	cout << "Problem 078 (Coin Partitions): " << PE078(1000000) << endl;
+	cout << "Problem 079 (Passcode Derivation): " << PE079() << endl;
 //	cout << "Problem 080 (Square Root Digital Expansion): " << PE080(100) << endl; // NOT SOLVED
-	cout << "Problem 081 (Path sum: two ways): " << PE081() << endl; // OK
-	cout << "Problem 082 (Path sum: three ways): " << PE082() << endl; // OK
-	cout << "Problem 083 (Path sum: four ways): " << PE083() << endl; // OK
+	cout << "Problem 081 (Path sum: two ways): " << PE081() << endl;
+	cout << "Problem 082 (Path sum: three ways): " << PE082() << endl;
+	cout << "Problem 083 (Path sum: four ways): " << PE083() << endl;
 //	cout << "Problem 084 (Monopoly Odds): " << PE084(4, 3) << endl; // NOT SOLVED
-	cout << "Problem 085 (Counting Rectangles): " << PE085(2000000) << endl; // OK
-	cout << "Problem 086 (Cuboid Route): " << PE086(1000000) << endl; // OK
+	cout << "Problem 085 (Counting Rectangles): " << PE085(2000000) << endl;
+	cout << "Problem 086 (Cuboid Route): " << PE086(1000000) << endl;
 //	cout << "Problem 087 (Prime Power Triples): " << PE087(50000000) << endl; // NEED IMPROVE
 //	cout << "Problem 088 (Product-sum Numbers): " << PE088(12000) << endl; // NOT SOLVED
-	cout << "Problem 089 (Roman Numerals): " << PE089() << endl; // OK
+	cout << "Problem 089 (Roman Numerals): " << PE089() << endl;
 //	cout << "Problem 090 (Cube Digit Pairs): " << PE090(2) << endl; // NOT SOLVED
-//	cout << "Problem 091 (Right Triangles with Integer Coordinates): " << PE091(50) << endl; // NOT SOLVED
+	cout << "Problem 091 (Right Triangles with Integer Coordinates): " << PE091(50) << endl;
 //	cout << "Problem 092 (Square Digit Chains): " << PE092(10000000) << endl; // NOT SOLVED
 //	cout << "Problem 093 (Arithmetic Expressions): " << PE093() << endl; // NOT SOLVED
 //	cout << "Problem 094 (Almost Equilateral Triangles): " << PE094(1000000000) << endl; // NOT SOLVED
 //	cout << "Problem 095 (Amicable Chains): " << PE095(1000000) << endl; // NOT SOLVED
-//	cout << "Problem 096 (Su Doku): " << PE096() << endl; // NOT SOLVED
+	cout << "Problem 096 (Su Doku): " << PE096() << endl;
 //	cout << "Problem 097 (Large Non-Mersenne Prime): " << PE097() << endl; // NOT SOLVED
 //	cout << "Problem 098 (Anagramic Squares): " << PE098() << endl; // NOT SOLVED
-//	cout << "Problem 099 (Largest Exponential): " << PE099() << endl; // NOT SOLVED
-//	cout << "Problem 100 (Arranged Probability): " << PE100() << endl; // NOT SOLVED
+	cout << "Problem 099 (Largest Exponential): " << PE099() << endl;
+	cout << "Problem 100 (Arranged Probability): " << PE100(1000000000000) << endl;
 	return 0;
 }
