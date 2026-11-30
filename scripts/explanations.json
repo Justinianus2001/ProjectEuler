@@ -1,0 +1,402 @@
+{
+  "1": {
+    "approach": "Duyệt các số nguyên dương nhỏ hơn N, cộng dồn nếu chia hết cho 3 hoặc 5 (có thể tối ưu thành O(1) bằng cấp số cộng và bao hàm – loại trừ: S(3) + S(5) - S(15)).",
+    "complexity": "Time: O(N) trong code C++ / O(1) công thức | Space: O(1)"
+  },
+  "2": {
+    "approach": "Sinh lần lượt các số Fibonacci bằng 2 biến trạng thái trước đó, dừng khi vượt quá 4,000,000 và cộng dồn các số chẵn.",
+    "complexity": "Time: O(log N) | Space: O(1)"
+  },
+  "3": {
+    "approach": "Phân tích thừa số nguyên tố bằng chia thử từ 2 trở lên (tối ưu bước nhảy lẻ sau 2) đến khi thương bằng 1; ước nguyên tố cuối cùng chính là lớn nhất.",
+    "complexity": "Time: O(sqrt(N)) | Space: O(1)"
+  },
+  "4": {
+    "approach": "Duyệt cặp số có K chữ số, tính tích và kiểm tra đối xứng (palindrome) bằng cách đảo ngược chữ số, cập nhật giá trị lớn nhất.",
+    "complexity": "Time: O(10^(2K) * K) | Space: O(1)"
+  },
+  "5": {
+    "approach": "Tìm bội chung nhỏ nhất (LCM) của tất cả các số từ 1 đến N bằng công thức LCM(a, b) = a / GCD(a, b) * b.",
+    "complexity": "Time: O(N log N) | Space: O(1)"
+  },
+  "6": {
+    "approach": "Tính tổng bình phương (1² + ... + N²) và bình phương của tổng (1 + ... + N)² bằng vòng lặp (hoặc công thức đóng), rồi lấy hiệu.",
+    "complexity": "Time: O(N) | Space: O(1)"
+  },
+  "7": {
+    "approach": "Kiểm tra tính nguyên tố bằng chia thử đến sqrt(x) cho các số lẻ từ 3 trở lên, đếm đến khi gặp số nguyên tố thứ K.",
+    "complexity": "Time: O(K * sqrt(P_K)) | Space: O(1)"
+  },
+  "8": {
+    "approach": "Duyệt cửa sổ trượt độ dài K trên chuỗi 1,000 chữ số, tính tích từng cửa sổ và cập nhật tích lớn nhất.",
+    "complexity": "Time: O(L * K) | Space: O(1)"
+  },
+  "9": {
+    "approach": "Duyệt a < b < c sao cho a + b + c = S; với mỗi cặp (a, b) suy ra c = S - a - b và kiểm tra định lý Pythagoras a² + b² = c².",
+    "complexity": "Time: O(S²) | Space: O(1)"
+  },
+  "10": {
+    "approach": "Dùng sàng Eratosthenes đánh dấu hợp số dưới N, sau đó cộng dồn toàn bộ các số nguyên tố tìm được bằng kiểu 64-bit.",
+    "complexity": "Time: O(N log log N) | Space: O(N)"
+  },
+  "11": {
+    "approach": "Tại mỗi ô (i, j) trên lưới 20×20, tính tích K phần tử liên tiếp theo 4 hướng (ngang, dọc, chéo chính, chéo phụ) và lấy cực đại.",
+    "complexity": "Time: O(R * C * K) | Space: O(1)"
+  },
+  "12": {
+    "approach": "Sinh lần lượt số tam giác T_n = n(n+1)/2 và đếm số ước bằng phân tích thừa số nguyên tố (tích các (số_mũ + 1)) cho tới khi > 500.",
+    "complexity": "Time: O(sqrt(T_n)) mỗi bước | Space: O(1)"
+  },
+  "13": {
+    "approach": "Cộng 100 số 50 chữ số theo từng cột từ phải sang trái (BigInt bằng chuỗi), giữ biến nhớ carry và lấy 10 chữ số đầu kết quả.",
+    "complexity": "Time: O(N * D) | Space: O(D)"
+  },
+  "14": {
+    "approach": "Duyệt mọi số bắt đầu < N, mô phỏng chuỗi Collatz (n chẵn → n/2, n lẻ → 3n+1) kết hợp lưu độ dài vào mảng nhớ (memoization) để tránh tính lại.",
+    "complexity": "Time: ~O(N) nhờ memoization | Space: O(N)"
+  },
+  "15": {
+    "approach": "Số đường đi trên lưới N×N chỉ đi phải/xuống là tổ hợp C(2N, N), tính bằng quy hoạch động tam giác Pascal hoặc công thức nhân/chia dần.",
+    "complexity": "Time: O(N²) | Space: O(N)"
+  },
+  "16": {
+    "approach": "Tính 2^1000 bằng nhân tay trên chuỗi/mảng chữ số (BigInt), sau đó cộng toàn bộ các chữ số của kết quả.",
+    "complexity": "Time: O(E * D) | Space: O(D)"
+  },
+  "17": {
+    "approach": "Ánh xạ độ dài chữ cái tiếng Anh cho hàng đơn vị, chục, trăm ('hundred', 'and'), nghìn ('one thousand') rồi cộng từ 1 đến 1000.",
+    "complexity": "Time: O(N) | Space: O(1)"
+  },
+  "18": {
+    "approach": "Quy hoạch động từ đáy tam giác lên đỉnh (bottom-up): mỗi ô cộng thêm max của 2 ô kề bên dưới cho tới khi thu được tổng lớn nhất tại đỉnh.",
+    "complexity": "Time: O(R²) | Space: O(R²)"
+  },
+  "19": {
+    "approach": "Tính thứ trong tuần của ngày 1 mỗi tháng từ 1901 đến 2000 (xét năm nhuận chia hết cho 4, trừ thế kỷ không chia hết cho 400) và đếm số ngày Chủ nhật.",
+    "complexity": "Time: O(12 * Y) | Space: O(1)"
+  },
+  "20": {
+    "approach": "Tính 100! bằng phép nhân số lớn (BigInt lưu trong chuỗi/vector), sau đó tính tổng các chữ số.",
+    "complexity": "Time: O(N * D) | Space: O(D)"
+  },
+  "21": {
+    "approach": "Tính tổng ước thực sự d(n) cho mọi n < 10000; kiểm tra cặp thân thiện d(a) = b, d(b) = a với a ≠ b và cộng dồn.",
+    "complexity": "Time: O(N sqrt(N)) | Space: O(N)"
+  },
+  "22": {
+    "approach": "Đọc danh sách hơn 5,000 tên từ PE022.txt, sắp xếp theo thứ tự từ điển, tính điểm (tổng giá trị chữ cái × vị trí) và cộng dồn.",
+    "complexity": "Time: O(M log M) | Space: O(M)"
+  },
+  "23": {
+    "approach": "Tìm tất cả số dư thừa (abundant: d(n) > n) ≤ 28123, đánh dấu mọi tổng của 2 số dư thừa trong mảng bool, rồi cộng các số không bị đánh dấu.",
+    "complexity": "Time: O(A²) với A là số lượng số dư thừa | Space: O(N)"
+  },
+  "24": {
+    "approach": "Dùng thuật toán hoán vị từ điển (hoặc hệ cơ số giai thừa) để tìm trực tiếp hoán vị thứ 1,000,000 của chuỗi '0123456789'.",
+    "complexity": "Time: O(K) hoặc O(N!) | Space: O(N)"
+  },
+  "25": {
+    "approach": "Cộng liên tiếp 2 số Fibonacci bằng BigInt (chuỗi) và đếm chỉ số cho tới khi độ dài đạt 1,000 chữ số.",
+    "complexity": "Time: O(F * D) | Space: O(D)"
+  },
+  "26": {
+    "approach": "Mô phỏng phép chia 1/d bằng lưu vị trí các số dư đã gặp; khi một số dư lặp lại, hiệu vị trí chính là độ dài chu kỳ thập phân.",
+    "complexity": "Time: O(N²) | Space: O(N)"
+  },
+  "27": {
+    "approach": "Duyệt cặp (a, b) với |a| < 1000, |b| ≤ 1000 (b phải là số nguyên tố), đếm độ dài dãy n² + an + b liên tiếp là số nguyên tố.",
+    "complexity": "Time: O(N * P * L) | Space: O(1)"
+  },
+  "28": {
+    "approach": "Ở mỗi vòng xoắn kích thước lẻ s×s (s = 3, 5, ..., 1001), 4 góc tạo cấp số cộng với công sai s - 1; cộng dồn giá trị 4 góc qua từng vòng.",
+    "complexity": "Time: O(N) | Space: O(1)"
+  },
+  "29": {
+    "approach": "Đưa mọi lũy thừa a^b (2 ≤ a, b ≤ 100) về dạng chuẩn hóa (hoặc chuỗi/BigInt) vào set để tự động loại trùng và đếm kích thước.",
+    "complexity": "Time: O(N² log N) | Space: O(N²)"
+  },
+  "30": {
+    "approach": "Xác định chặn trên (với bậc 5 là 6 × 9^5 = 354,294), duyệt từng số và kiểm tra tổng lũy thừa bậc 5 các chữ số có bằng chính nó không.",
+    "complexity": "Time: O(U * log10(U)) | Space: O(1)"
+  },
+  "31": {
+    "approach": "Quy hoạch động bài toán đổi tiền (Coin Change): dp[s] += dp[s - coin] duyệt theo từng mệnh giá xu từ 1p đến 200p để đếm tổ hợp không xét thứ tự.",
+    "complexity": "Time: O(C * T) | Space: O(T)"
+  },
+  "32": {
+    "approach": "Duyệt các cặp thừa số (a, b) sao cho tổng số chữ số của a, b và a×b đúng bằng 9, kiểm tra chuỗi ghép có phải hoán vị '123456789' không và lưu tích vào set.",
+    "complexity": "Time: O(10^4) | Space: O(P)"
+  },
+  "33": {
+    "approach": "Duyệt các phân số 2 chữ số a/b < 1, kiểm tra rút gọn sai (bỏ chữ số giống nhau ở tử và mẫu) cho kết quả bằng giá trị thực, nhân lại rồi tối giản.",
+    "complexity": "Time: O(10^4) | Space: O(1)"
+  },
+  "34": {
+    "approach": "Tính trước 0!..9!, chặn trên là 7 × 9! = 2,540,160, duyệt các số > 2 và kiểm tra tổng giai thừa chữ số bằng chính nó.",
+    "complexity": "Time: O(U * log10(U)) | Space: O(1)"
+  },
+  "35": {
+    "approach": "Sàng số nguyên tố dưới 1,000,000; với mỗi số nguyên tố, xoay vòng các chữ số và kiểm tra tất cả phép xoay đều là số nguyên tố.",
+    "complexity": "Time: O(N log log N + N * D) | Space: O(N)"
+  },
+  "36": {
+    "approach": "Duyệt các số lẻ dưới 1,000,000 (vì hệ nhị phân đối xứng không bắt đầu bằng 0 nên phải kết thúc bằng 1), kiểm tra đối xứng ở cả hệ 10 và hệ 2.",
+    "complexity": "Time: O(N log N) | Space: O(1)"
+  },
+  "37": {
+    "approach": "Duyệt các số nguyên tố ≥ 11, cắt dần từng chữ số từ trái sang phải và từ phải sang trái để kiểm tra mọi phần còn lại đều nguyên tố; dừng khi đủ 11 số.",
+    "complexity": "Time: O(M sqrt(M)) | Space: O(1)"
+  },
+  "38": {
+    "approach": "Thử các số gốc x (tối đa 4 chữ số), ghép liên tiếp x×1, x×2, ... tới khi đủ 9 chữ số, kiểm tra pandigital 1–9 và lấy giá trị lớn nhất.",
+    "complexity": "Time: O(10^4) | Space: O(1)"
+  },
+  "39": {
+    "approach": "Duyệt chu vi p ≤ 1000 và cạnh a, b (hoặc công thức bộ ba Pythagoras nguyên thủy), đếm số tam giác vuông nguyên ứng với mỗi p và chọn p có nhiều nghiệm nhất.",
+    "complexity": "Time: O(P²) | Space: O(P)"
+  },
+  "40": {
+    "approach": "Ghép chuỗi hằng số Champernowne '1234567891011...' đến độ dài 1,000,000 rồi nhân các chữ số tại vị trí 10^0..10^6.",
+    "complexity": "Time: O(L) | Space: O(L)"
+  },
+  "41": {
+    "approach": "Nhận xét tổng 1..9 = 45 và 1..8 = 36 đều chia hết cho 3 nên số nguyên tố pandigital lớn nhất chỉ có thể dài ≤ 7 chữ số; sinh hoán vị giảm dần từ '7654321' và kiểm tra nguyên tố.",
+    "complexity": "Time: O(7! * sqrt(N)) | Space: O(1)"
+  },
+  "42": {
+    "approach": "Đọc danh sách từ trong PE042.txt, tính tổng giá trị chữ cái của mỗi từ và kiểm tra xem giá trị S có thỏa 8S + 1 là số chính phương (số tam giác) không.",
+    "complexity": "Time: O(W * L) | Space: O(1)"
+  },
+  "43": {
+    "approach": "Duyệt tất cả hoán vị 10 chữ số '0123456789' bằng next_permutation, kiểm tra điều kiện chia hết các bộ 3 chữ số liên tiếp cho 2, 3, 5, 7, 11, 13, 17.",
+    "complexity": "Time: O(10!) | Space: O(1)"
+  },
+  "44": {
+    "approach": "Sinh lần lượt số ngũ giác P_j, duyệt các P_k < P_j và kiểm tra P_j + P_k và P_j - P_k đều là số ngũ giác qua phương trình bậc 2 (1 + sqrt(1 + 24x)) % 6 == 0.",
+    "complexity": "Time: O(K²) | Space: O(1)"
+  },
+  "45": {
+    "approach": "Mọi số lục giác H_n = n(2n-1) đều là số tam giác T_{2n-1}; chỉ cần tăng n sau mốc T_285 và kiểm tra H_n có phải số ngũ giác không.",
+    "complexity": "Time: O(N) | Space: O(1)"
+  },
+  "46": {
+    "approach": "Duyệt các hợp số lẻ tăng dần n, thử trừ đi 2k² (với k ≥ 1) xem có thu được số nguyên tố nào không; số đầu tiên không thỏa là đáp án.",
+    "complexity": "Time: O(N * sqrt(N)) | Space: O(1)"
+  },
+  "47": {
+    "approach": "Đếm số ước nguyên tố phân biệt của từng số liên tiếp; khi gặp 4 số liên tiếp đều có đúng 4 ước nguyên tố phân biệt thì trả về số đầu tiên.",
+    "complexity": "Time: O(N sqrt(N)) | Space: O(1)"
+  },
+  "48": {
+    "approach": "Tính (i^i) mod 10^10 cho i = 1..1000 bằng nhân modulo (hoặc lũy thừa nhị phân) rồi cộng dồn modulo 10^10.",
+    "complexity": "Time: O(N²) | Space: O(1)"
+  },
+  "49": {
+    "approach": "Sàng số nguyên tố 4 chữ số, nhóm các số nguyên tố là hoán vị của nhau và tìm bộ 3 lập thành cấp số cộng (bỏ qua bộ 1487, 4817, 8147).",
+    "complexity": "Time: O(P²) trong nhóm | Space: O(N)"
+  },
+  "50": {
+    "approach": "Sàng số nguyên tố dưới 1,000,000 và lập mảng cộng dồn (prefix sum); dùng hai vòng lặp tìm đoạn liên tiếp dài nhất có tổng là số nguyên tố < 1,000,000.",
+    "complexity": "Time: O(P²) với cắt nhánh sớm | Space: O(N)"
+  },
+  "51": {
+    "approach": "Sàng số nguyên tố dưới 1,000,000. Với mỗi số nguyên tố, thử thay tất cả vị trí của một chữ số d (không thay '0' vào vị trí đầu) bằng '0'..'9' và đếm số nguyên tố tạo thành.",
+    "complexity": "Time: O(N log log N) | Space: O(N)"
+  },
+  "52": {
+    "approach": "Duyệt x tăng dần, chuẩn hóa chữ số (sắp xếp chuỗi) của x, 2x, ..., 6x để kiểm tra tất cả đều là hoán vị của nhau.",
+    "complexity": "Time: O(X * K log D) | Space: O(1)"
+  },
+  "53": {
+    "approach": "Xây dựng tam giác Pascal đến hàng 100; nếu giá trị tổ hợp vượt 1,000,000 thì kẹp ngưỡng (cap) để tránh tràn số và tăng biến đếm.",
+    "complexity": "Time: O(N²) | Space: O(N²)"
+  },
+  "54": {
+    "approach": "Đọc 1,000 ván bài Poker từ PE054.txt, chấm điểm từng tay 5 lá theo thứ bậc (Royal Flush → High Card) kèm danh sách giá trị tie-breaker và đếm số ván Player 1 thắng.",
+    "complexity": "Time: O(G) | Space: O(1)"
+  },
+  "55": {
+    "approach": "Với mỗi số < 10,000, lặp tối đa 50 lần phép cộng số đảo ngược (BigInt chuỗi); nếu không xuất hiện số đối xứng thì đếm là số Lychrel.",
+    "complexity": "Time: O(N * 50 * D) | Space: O(D)"
+  },
+  "56": {
+    "approach": "Dùng phép nhân BigInt tính a^b cho mọi 1 ≤ a, b < 100 và tính tổng các chữ số để tìm giá trị lớn nhất.",
+    "complexity": "Time: O(N² * D) | Space: O(D)"
+  },
+  "57": {
+    "approach": "Dùng công thức truy hồi liên phân số của sqrt(2): n_{k+1} = n_k + 2d_k, d_{k+1} = n_k + d_k bằng BigInt chuỗi, đếm số lần tử nhiều chữ số hơn mẫu.",
+    "complexity": "Time: O(N * D) | Space: O(D)"
+  },
+  "58": {
+    "approach": "Sinh 4 góc ở mỗi lớp xoắn ốc lẻ (bỏ góc dưới-phải là số chính phương), đếm số nguyên tố trên đường chéo đến khi tỉ lệ < 10%.",
+    "complexity": "Time: O(S * sqrt(S²)) | Space: O(1)"
+  },
+  "59": {
+    "approach": "Đọc mã ASCII từ PE059.txt, thử toàn bộ 26³ khóa 3 chữ cái thường ('aaa'..'zzz') giải mã XOR và chọn bản rõ chứa các từ tiếng Anh thông dụng nhất.",
+    "complexity": "Time: O(26³ * L) | Space: O(L)"
+  },
+  "60": {
+    "approach": "Sàng số nguyên tố < 10,000, xây dựng đồ thị cạnh nối giữa cặp (p, q) nếu cả concat(p,q) và concat(q,p) đều nguyên tố (kiểm tra bằng Miller-Rabin 64-bit), rồi tìm clique 5 đỉnh tổng nhỏ nhất.",
+    "complexity": "Time: O(P² + cliques) | Space: O(P²)"
+  },
+  "61": {
+    "approach": "Sinh các số hình học 4 chữ số (tam giác → bát giác), dùng quay lui (backtracking) tìm chu trình 6 số thuộc 6 loại khác nhau sao cho 2 chữ số cuối số trước khớp 2 chữ số đầu số sau.",
+    "complexity": "Time: O(6! * nhánh cắt) | Space: O(N)"
+  },
+  "62": {
+    "approach": "Nhóm các lập phương i³ theo chữ ký chuỗi chữ số đã sắp xếp; duyệt trọn vẹn từng độ dài chữ số để tìm nhóm có đúng 5 hoán vị và lấy phần tử nhỏ nhất.",
+    "complexity": "Time: O(K log D) | Space: O(K)"
+  },
+  "63": {
+    "approach": "Một số x^n có đúng n chữ số khi 1 ≤ x ≤ 9 và n ≤ floor(1 / (1 - log10(x))); cộng dồn số lượng n hợp lệ cho x = 1..9.",
+    "complexity": "Time: O(1) | Space: O(1)"
+  },
+  "64": {
+    "approach": "Khai triển liên phân số của sqrt(n) bằng bộ (m, d, a) nguyên cho tới khi a == 2*a0; đếm số lượng n ≤ 10,000 có độ dài chu kỳ lẻ.",
+    "complexity": "Time: O(N * sqrt(N)) | Space: O(1)"
+  },
+  "65": {
+    "approach": "Sinh dãy hệ số liên phân số của e = [2; 1, 2, 1, 1, 4, ...], tính tử số hội tụ thứ 100 bằng BigInt chuỗi rồi cộng các chữ số.",
+    "complexity": "Time: O(N * D) | Space: O(D)"
+  },
+  "66": {
+    "approach": "Giải phương trình Pell x² - Dy² = 1 bằng khai triển liên phân số của sqrt(D); tận dụng điều kiện kết thúc chu kỳ chẵn (den == 1 && step % 2 == 0) nên không cần nhân BigInt.",
+    "complexity": "Time: O(D * period * digits) | Space: O(digits)"
+  },
+  "67": {
+    "approach": "Đọc tam giác 100 dòng từ PE067.txt và áp dụng quy hoạch động từ đáy lên đỉnh tương tự PE018.",
+    "complexity": "Time: O(R²) | Space: O(R²)"
+  },
+  "68": {
+    "approach": "Dùng hoán vị / quay lui điền các số 1..10 vào vòng 5-gon sao cho mỗi nhánh 3 số có tổng bằng nhau và số ngoài đầu tiên nhỏ nhất, chọn chuỗi 16 chữ số lớn nhất.",
+    "complexity": "Time: O(10!) với cắt nhánh | Space: O(1)"
+  },
+  "69": {
+    "approach": "Tỉ số n / φ(n) đạt cực đại khi n là tích các số nguyên tố nhỏ nhất liên tiếp (primorial: 2×3×5×7×11×13×17 = 510,510) không vượt quá 1,000,000.",
+    "complexity": "Time: O(pi(sqrt(N))) | Space: O(1)"
+  },
+  "70": {
+    "approach": "Dùng sàng hàm Euler φ(n) cho toàn bộ n < 10^7, kiểm tra nhanh hoán vị chữ số bằng mảng đếm 10 phần tử và tìm giá trị n/φ(n) nhỏ nhất.",
+    "complexity": "Time: O(N log log N) | Space: O(N)"
+  },
+  "71": {
+    "approach": "Với mỗi mẫu số d ≤ 1,000,000, phân số lớn nhất nhỏ hơn 3/7 có tử số n = floor((3d - 1) / 7); chọn phân số n/d gần 3/7 nhất.",
+    "complexity": "Time: O(N) | Space: O(1)"
+  },
+  "72": {
+    "approach": "Số phân số tối giản có mẫu ≤ N chính là tổng φ(2) + φ(3) + ... + φ(N); tính nhanh bằng sàng Euler φ(n).",
+    "complexity": "Time: O(N log log N) | Space: O(N)"
+  },
+  "73": {
+    "approach": "Dùng cây Stern–Brocot (stack) sinh các trung phân số nằm giữa 1/3 và 1/2 có mẫu số m = l + r ≤ 12,000 để đếm trực tiếp không cần tính GCD.",
+    "complexity": "Time: O(Res) | Space: O(N)"
+  },
+  "74": {
+    "approach": "Tính trước tổng giai thừa chữ số và lưu độ dài chuỗi vào mảng phẳng kích thước 2,600,000 (vì tối đa 7×9! = 2,540,160) để tra cứu O(1).",
+    "complexity": "Time: O(N) trung bình | Space: O(2.6M)"
+  },
+  "75": {
+    "approach": "Sinh mọi bộ ba Pythagoras nguyên thủy (m, n) theo công thức Euclid và cộng số lần xuất hiện cho các bội chu vi k·(2m(m+n)) ≤ 1,500,000; đếm chu vi có đúng 1 cách.",
+    "complexity": "Time: O(L log L) | Space: O(L)"
+  },
+  "76": {
+    "approach": "Quy hoạch động đếm số cách phân tích 100 thành tổng ít nhất 2 số nguyên dương (tương tự bài toán đổi tiền với các mệnh giá 1..99).",
+    "complexity": "Time: O(N²) | Space: O(N)"
+  },
+  "77": {
+    "approach": "Sàng số nguyên tố và dùng quy hoạch động đếm số cách biểu diễn n thành tổng các số nguyên tố; dừng tại n đầu tiên vượt 5,000 cách.",
+    "complexity": "Time: O(N * P) | Space: O(N)"
+  },
+  "78": {
+    "approach": "Dùng định lý số ngũ giác của Euler: p(n) = Σ (-1)^(k-1) p(n - g_k) mod 1,000,000, tìm n nhỏ nhất có p(n) ≡ 0 (mod 10^6).",
+    "complexity": "Time: O(N sqrt(N)) | Space: O(N)"
+  },
+  "79": {
+    "approach": "Đọc 50 bộ 3 chữ số từ PE079.txt, xây dựng đồ thị thứ tự trước-sau giữa các chữ số và sắp xếp topo (topological sort) để tìm mật mã ngắn nhất.",
+    "complexity": "Time: O(V + E) | Space: O(V²)"
+  },
+  "80": {
+    "approach": "Tính 100 chữ số đầu của sqrt(n) cho các số không chính phương n ≤ 100 bằng thuật toán trừ dần Frazer Jarvis (BigInt cộng/trừ chuỗi).",
+    "complexity": "Time: O(N * D²) | Space: O(D)"
+  },
+  "81": {
+    "approach": "Đọc ma trận 80×80 từ PE081.txt, dùng quy hoạch động 2 chiều dp[i][j] = a[i][j] + min(dp[i-1][j], dp[i][j-1]) khi chỉ đi xuống và sang phải.",
+    "complexity": "Time: O(R * C) | Space: O(R * C)"
+  },
+  "82": {
+    "approach": "Đọc ma trận 80×80 từ PE082.txt; quy hoạch động theo từng cột từ trái sang phải, cập nhật cả 2 chiều lên/xuống trong cùng cột.",
+    "complexity": "Time: O(R * C) | Space: O(R * C)"
+  },
+  "83": {
+    "approach": "Đọc ma trận 80×80 từ PE083.txt, coi mỗi ô là đỉnh đồ thị có trọng số dương và chạy thuật toán Dijkstra tìm đường đi ngắn nhất từ (0,0) đến (79,79).",
+    "complexity": "Time: O(RC log(RC)) | Space: O(RC)"
+  },
+  "84": {
+    "approach": "Mô phỏng 1,000,000 lượt tung 2 xúc xắc 4 mặt trên bàn cờ Monopoly 40 ô (xử lý 3 lần tung đôi liên tiếp, xáo bài Community Chest & Chance), xếp hạng 3 ô phổ biến nhất.",
+    "complexity": "Time: O(Turns) | Space: O(1)"
+  },
+  "85": {
+    "approach": "Số hình chữ nhật trong lưới w×h là w(w+1)/2 × h(h+1)/2; duyệt cặp (w, h) và chọn diện tích w×h cho số hình chữ nhật gần 2,000,000 nhất.",
+    "complexity": "Time: O(sqrt(T)) | Space: O(1)"
+  },
+  "86": {
+    "approach": "Đường đi ngắn nhất trên mặt hộp a×b×c (a ≥ b ≥ c) có độ dài sqrt(a² + (b+c)²); tăng dần cạnh lớn nhất a, duyệt tổng s = b+c và đếm số cặp (b, c) nguyên tạo bộ Pythagoras.",
+    "complexity": "Time: O(A²) | Space: O(1)"
+  },
+  "87": {
+    "approach": "Sàng số nguyên tố đến sqrt(5×10^7), duyệt 3 vòng lặp p1² + p2³ + p3⁴ < 50,000,000 và đánh dấu vào mảng byte phẳng để đếm các giá trị phân biệt.",
+    "complexity": "Time: O(N^(5/6)) | Space: O(N)"
+  },
+  "88": {
+    "approach": "Dùng DFS sinh các tập thừa số ≥ 2 có tích ≤ 2×12,000; với mỗi tập có tích P, tổng S và độ dài c, suy ra k = P - S + c (bổ sung (P-S) số 1) và cập nhật minPS[k].",
+    "complexity": "Time: O(N log N) thực tế | Space: O(K)"
+  },
+  "89": {
+    "approach": "Đọc 1,000 số La Mã từ PE089.txt, quy đổi sang giá trị thập phân rồi viết lại theo dạng tối giản chuẩn (hoặc thay thế trực tiếp các cụm dư thừa) và cộng số ký tự tiết kiệm được.",
+    "complexity": "Time: O(M * L) | Space: O(1)"
+  },
+  "90": {
+    "approach": "Sinh toàn bộ C(10, 6) = 210 cách chọn 6 mặt cho mỗi xúc xắc bằng bitmask; gộp bit 6 và 9 (do xoay được) và đếm số cặp xúc xắc tạo đủ 9 số chính phương 01..81.",
+    "complexity": "Time: O(210² * 9) | Space: O(210)"
+  },
+  "91": {
+    "approach": "Chia 2 trường hợp: góc vuông tại gốc tọa độ O hoặc trục Ox/Oy (3N² tam giác), và góc vuông tại P(x, y) trong lưới (dùng vector pháp tuyến tối giản (y/g, -x/g) đếm số điểm Q hợp lệ).",
+    "complexity": "Time: O(N² log N) | Space: O(1)"
+  },
+  "92": {
+    "approach": "Tính trước bảng đích (1 hoặc 89) cho mọi tổng bình phương chữ số ≤ 567, sau đó tính quy hoạch động sumSq[i] = sumSq[i/10] + (i%10)² cho i < 10^7 để đếm trong O(N).",
+    "complexity": "Time: O(N) | Space: O(N)"
+  },
+  "93": {
+    "approach": "Duyệt C(9, 4) = 126 bộ 4 chữ số phân biệt, đệ quy gộp từng cặp số bằng 4 phép toán (+, -, *, /) với mọi thứ tự ngoặc để đánh dấu các số nguyên dương đạt được và tìm chuỗi 1..n dài nhất.",
+    "complexity": "Time: O(126 * 4! * 6^3) | Space: O(1)"
+  },
+  "94": {
+    "approach": "Tam giác gần đều (a, a, a ± 1) có diện tích nguyên dẫn về phương trình Pell x² - 3y² = 1; sinh nghiệm bằng công thức truy hồi (x, y) → (2x + 3y, x + 2y) trong O(log N).",
+    "complexity": "Time: O(log N) | Space: O(1)"
+  },
+  "95": {
+    "approach": "Dùng sàng tính tổng ước thực sự sumDiv[n] cho n ≤ 1,000,000, lần theo chuỗi sumDiv[x] để phát hiện chu trình kín không vượt ngưỡng 1,000,000 và chọn phần tử nhỏ nhất của chu trình dài nhất.",
+    "complexity": "Time: O(N log N) | Space: O(N)"
+  },
+  "96": {
+    "approach": "Đọc 50 bảng Sudoku 9×9 từ PE096.txt, giải từng bảng bằng quay lui (backtracking) kiểm tra hàng, cột, ô 3×3 và cộng dồn số 3 chữ số ở góc trên-trái.",
+    "complexity": "Time: O(50 * backtracking) | Space: O(1)"
+  },
+  "97": {
+    "approach": "Tính (28433 × 2^7830457 + 1) mod 10^10 bằng lũy thừa nhị phân kết hợp kiểu số nguyên 128-bit (__int128) để tránh tràn khi nhân 2 số 10 chữ số.",
+    "complexity": "Time: O(log E) | Space: O(1)"
+  },
+  "98": {
+    "approach": "Đọc từ điển PE098.txt, gom nhóm các cặp từ đảo chữ (anagram), thử ánh xạ 1-1 từng chữ cái sang chữ số của các số chính phương cùng độ dài và kiểm tra từ còn lại cũng tạo thành số chính phương.",
+    "complexity": "Time: O(Pairs * Squares_len) | Space: O(W + S)"
+  },
+  "99": {
+    "approach": "Đọc 1,000 cặp (cơ_số, số_mũ) từ PE099.txt; thay vì tính lũy thừa khổng lồ, so sánh giá trị b * log(a) để tìm dòng có a^b lớn nhất.",
+    "complexity": "Time: O(N) | Space: O(1)"
+  },
+  "100": {
+    "approach": "Phương trình b(b-1) / (n(n-1)) = 1/2 là phương trình Pell biến đổi; sinh nghiệm trực tiếp bằng truy hồi (b, n) → (3b + 2n - 2, 4b + 3n - 3) tới khi n > 10^12.",
+    "complexity": "Time: O(log N) | Space: O(1)"
+  }
+}

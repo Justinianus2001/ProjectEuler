@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_DATA_DIR = ROOT / "docs" / "data"
+EXPLANATIONS_FILE = ROOT / "scripts" / "explanations.json"
 DEFAULT_TOTAL_PROBLEMS = 1021
 
 
@@ -74,6 +75,9 @@ def run_main_exe(exe_path: Path):
 def build_dataset(total_problems: int = DEFAULT_TOTAL_PROBLEMS):
     entries = parse_main_cpp(ROOT / "main.cpp")
     answers = run_main_exe(ROOT / "main.exe")
+    explanations = {}
+    if EXPLANATIONS_FILE.exists():
+        explanations = json.loads(EXPLANATIONS_FILE.read_text(encoding="utf-8"))
 
     max_id = max([total_problems, 100, *entries.keys()])
     problems = []
@@ -103,6 +107,15 @@ def build_dataset(total_problems: int = DEFAULT_TOTAL_PROBLEMS):
         txt_rel = f"problems/{code_id}/{code_id}.txt"
         has_input_file = (ROOT / txt_rel).exists()
 
+        readme_path = ROOT / "problems" / code_id / "README.md"
+        exp = explanations.get(str(pid))
+        if readme_path.exists():
+            md_text = readme_path.read_text(encoding="utf-8", errors="replace").strip()
+            exp = {
+                "approach": md_text,
+                "complexity": exp.get("complexity", "") if exp else "",
+            }
+
         answer = answers.get(pid)
         if answer is None and meta["status"] == "solved":
             answer = "N/A"
@@ -116,12 +129,13 @@ def build_dataset(total_problems: int = DEFAULT_TOTAL_PROBLEMS):
                 "status": meta["status"],
                 "note": meta["note"],
                 "answer": answer,
+                "explanation": exp,
                 "file": hpp_rel if has_hpp else None,
                 "inputFile": txt_rel if has_input_file else None,
                 "lines": lines,
                 "code": code,
                 "eulerUrl": f"https://projecteuler.net/problem={pid}",
-                "githubUrl": f"https://github.com/Justinianus2001/ProjectEuler/blob/main/{hpp_rel}" if has_hpp else None,
+                "githubUrl": f"https://github.com/Justinianus2001/ProjectEuler/blob/master/{hpp_rel}" if has_hpp else None,
             }
         )
 

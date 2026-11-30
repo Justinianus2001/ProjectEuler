@@ -79,6 +79,9 @@
     playgroundTime: document.getElementById("playground-time"),
     playgroundError: document.getElementById("playground-error"),
     btnPlaygroundReset: document.getElementById("btn-playground-reset"),
+    approachCard: document.getElementById("approach-card"),
+    approachComplexity: document.getElementById("approach-complexity"),
+    approachText: document.getElementById("approach-text"),
     codeFilename: document.getElementById("code-filename"),
     modalCode: document.getElementById("modal-code"),
     btnCopyCode: document.getElementById("btn-copy-code"),
@@ -384,6 +387,7 @@
 
     updateModalAnswerUI(problem);
     renderPlayground(problem);
+    renderApproach(problem);
 
     els.modalCode.textContent = problem.code || "// No code available yet.";
     els.modalCode.removeAttribute("data-highlighted");
@@ -395,6 +399,22 @@
     els.detailView.classList.remove("hidden");
     window.scrollTo({ top: 0, behavior: "instant" });
     updateModalNavButtons();
+  }
+
+  function renderApproach(problem) {
+    const exp = problem.explanation;
+    if (!exp || !exp.approach) {
+      els.approachCard.classList.add("hidden");
+      return;
+    }
+    els.approachCard.classList.remove("hidden");
+    els.approachText.textContent = exp.approach;
+    if (exp.complexity) {
+      els.approachComplexity.textContent = exp.complexity;
+      els.approachComplexity.classList.remove("hidden");
+    } else {
+      els.approachComplexity.classList.add("hidden");
+    }
   }
 
   function renderPlayground(problem) {
