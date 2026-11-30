@@ -1,5 +1,5 @@
 window.EULER_DATA = {
-  "generatedAt": "2026-11-30T03:25:36.358883+00:00",
+  "generatedAt": "2026-11-30T04:13:25.690447+00:00",
   "repo": {
     "owner": "Justinianus2001",
     "name": "ProjectEuler",
@@ -10,10 +10,10 @@ window.EULER_DATA = {
   },
   "stats": {
     "total": 100,
-    "solved": 83,
+    "solved": 85,
     "needImprove": 6,
-    "unsolved": 11,
-    "totalLines": 2589
+    "unsolved": 9,
+    "totalLines": 3795
   },
   "problems": [
     {
@@ -24,13 +24,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "233168",
-      "file": "PE001.hpp",
+      "file": "problems/PE001/PE001.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P001.cpp",
-      "lines": 12,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE001(int num) {\n\tint res = 0;\n\tfor (int i = 1; i < num; i ++) {\n\t\tif (!(i % 3) || !(i % 5)) {\n\t\t\tres += i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 23,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE001(int num) {\n\tint res = 0;\n\tfor (int i = 1; i < num; i ++) {\n\t\tif (!(i % 3) || !(i % 5)) {\n\t\t\tres += i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 1 - Multiples of 3 and 5\n//\tURL:\thttps://projecteuler.net/problem=1\n//\tInput:\tPE001(1000)\n//\tOutput:\t233168\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=1",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE001.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE001/PE001.hpp"
     },
     {
       "id": 2,
@@ -40,13 +39,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "4613732",
-      "file": "PE002.hpp",
+      "file": "problems/PE002/PE002.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P002.cpp",
-      "lines": 10,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE002(int num) {\n\tint res = 0;\n\tfor (int a = 1, b = 2; b <= num; tie(a, b) = make_pair(b, a + b)) {\n\t\tres += b * !(b % 2);\n\t}\n\treturn res;\n}",
+      "lines": 21,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE002(int num) {\n\tint res = 0;\n\tfor (int a = 1, b = 2; b <= num; tie(a, b) = make_pair(b, a + b)) {\n\t\tres += b * !(b % 2);\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 2 - Even Fibonacci Numbers\n//\tURL:\thttps://projecteuler.net/problem=2\n//\tInput:\tPE002(4000000)\n//\tOutput:\t4613732\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=2",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE002.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE002/PE002.hpp"
     },
     {
       "id": 3,
@@ -56,13 +54,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "6857",
-      "file": "PE003.hpp",
+      "file": "problems/PE003/PE003.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P003.cpp",
-      "lines": 13,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE003(long long num) {\n\tint res = 0;\n\twhile (res < num) {\n\t\tres += 1 + (res != 2);\n\t\twhile (!(num % res)) {\n\t\t\tnum /= res;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 24,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE003(long long num) {\n\tint res = 0;\n\twhile (res < num) {\n\t\tres += 1 + (res != 2);\n\t\twhile (!(num % res)) {\n\t\t\tnum /= res;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 3 - Largest Prime Factor\n//\tURL:\thttps://projecteuler.net/problem=3\n//\tInput:\tPE003(600851475143)\n//\tOutput:\t6857\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=3",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE003.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE003/PE003.hpp"
     },
     {
       "id": 4,
@@ -72,13 +69,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "906609",
-      "file": "PE004.hpp",
+      "file": "problems/PE004/PE004.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P004.cpp",
-      "lines": 22,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE004(int num) {\n\tint res = 0, from = pow(10, num - 1), to = pow(10, num);\n\tfunction<bool(int)> isPalind = [] (int val) {\n\t\tint revVal = 0, temp = val;\n\t\twhile (temp) {\n\t\t\trevVal = revVal * 10 + (temp % 10);\n\t\t\ttemp /= 10;\n\t\t}\n\t\treturn val == revVal;\n\t};\n\tfor (int i = from; i < to; i ++) {\n\t\tfor (int j = i + 1; j < to; j ++) {\n\t\t\tif (isPalind(i * j)) {\n\t\t\t\tres = max(res, i * j);\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 33,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE004(int num) {\n\tint res = 0, from = pow(10, num - 1), to = pow(10, num);\n\tfunction<bool(int)> isPalind = [] (int val) {\n\t\tint revVal = 0, temp = val;\n\t\twhile (temp) {\n\t\t\trevVal = revVal * 10 + (temp % 10);\n\t\t\ttemp /= 10;\n\t\t}\n\t\treturn val == revVal;\n\t};\n\tfor (int i = from; i < to; i ++) {\n\t\tfor (int j = i + 1; j < to; j ++) {\n\t\t\tif (isPalind(i * j)) {\n\t\t\t\tres = max(res, i * j);\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 4 - Largest Palindrome Product\n//\tURL:\thttps://projecteuler.net/problem=4\n//\tInput:\tPE004(3)\n//\tOutput:\t906609\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=4",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE004.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE004/PE004.hpp"
     },
     {
       "id": 5,
@@ -88,13 +84,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "232792560",
-      "file": "PE005.hpp",
+      "file": "problems/PE005/PE005.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P005.cpp",
-      "lines": 10,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE005(int num) {\n\tint res = 1;\n\tfor (int i = 2; i <= num; i ++) {\n\t\tres = res / __gcd(res, i) * i;\n\t}\n\treturn res;\n}",
+      "lines": 21,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE005(int num) {\n\tint res = 1;\n\tfor (int i = 2; i <= num; i ++) {\n\t\tres = res / __gcd(res, i) * i;\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 5 - Smallest Multiple\n//\tURL:\thttps://projecteuler.net/problem=5\n//\tInput:\tPE005(20)\n//\tOutput:\t232792560\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=5",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE005.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE005/PE005.hpp"
     },
     {
       "id": 6,
@@ -104,13 +99,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "25164150",
-      "file": "PE006.hpp",
+      "file": "problems/PE006/PE006.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P006.cpp",
-      "lines": 12,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE006(int num) {\n\tint res = 0, sum = 0;\n\tfor (int i = 1; i <= num; i ++) {\n\t\tres += i * i;\n\t\tsum += i;\n\t}\n\tres = sum * sum - res;\n\treturn res;\n}",
+      "lines": 23,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE006(int num) {\n\tint res = 0, sum = 0;\n\tfor (int i = 1; i <= num; i ++) {\n\t\tres += i * i;\n\t\tsum += i;\n\t}\n\tres = sum * sum - res;\n\treturn res;\n}\n\n//\tTitle:\tProblem 6 - Sum Square Difference\n//\tURL:\thttps://projecteuler.net/problem=6\n//\tInput:\tPE006(100)\n//\tOutput:\t25164150\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=6",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE006.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE006/PE006.hpp"
     },
     {
       "id": 7,
@@ -120,13 +114,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "104743",
-      "file": "PE007.hpp",
+      "file": "problems/PE007/PE007.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P007.cpp",
-      "lines": 21,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE007(int num) {\n\tint res = 0;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 2; num > 0; i += 1 + (i != 2)) {\n\t\tif (isPrime(i)) {\n\t\t\tnum --;\n\t\t\tres = i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 32,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE007(int num) {\n\tint res = 0;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 2; num > 0; i += 1 + (i != 2)) {\n\t\tif (isPrime(i)) {\n\t\t\tnum --;\n\t\t\tres = i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 7 - 10001st Prime\n//\tURL:\thttps://projecteuler.net/problem=7\n//\tInput:\tPE007(10001)\n//\tOutput:\t104743\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=7",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE007.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE007/PE007.hpp"
     },
     {
       "id": 8,
@@ -136,13 +129,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "23514624000",
-      "file": "PE008.hpp",
+      "file": "problems/PE008/PE008.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P008.cpp",
-      "lines": 15,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE008(string str, int num) {\n\tlong long res = 0;\n\tint len = str.length();\n\tfor (int i = 0; i + num < len; i ++) {\n\t\tlong long val = 1;\n\t\tfor (int j = i; j < i + num; j ++) {\n\t\t\tval *= str[j] - '0';\n\t\t}\n\t\tres = max(res, val);\n\t}\n\treturn res;\n}",
+      "lines": 26,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE008(string str, int num) {\n\tlong long res = 0;\n\tint len = str.length();\n\tfor (int i = 0; i + num < len; i ++) {\n\t\tlong long val = 1;\n\t\tfor (int j = i; j < i + num; j ++) {\n\t\t\tval *= str[j] - '0';\n\t\t}\n\t\tres = max(res, val);\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 8 - Largest Product in a Series\n//\tURL:\thttps://projecteuler.net/problem=8\n//\tInput:\tPE008(PE008_s, 13)\n//\tOutput:\t23514624000\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=8",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE008.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE008/PE008.hpp"
     },
     {
       "id": 9,
@@ -152,13 +144,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "31875000",
-      "file": "PE009.hpp",
+      "file": "problems/PE009/PE009.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P009.cpp",
-      "lines": 15,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE009(int num) {\n\tint res = 0;\n\tfor (int i = 3; i <= num; i ++) {\n\t\tfor (int j = i + 1; j < num - i - j; j ++) {\n\t\t\tint k = num - i - j;\n\t\t\tif (i * i + j * j == k * k) {\n\t\t\t\tres = max(res, i * j * k);\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 26,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE009(int num) {\n\tint res = 0;\n\tfor (int i = 3; i <= num; i ++) {\n\t\tfor (int j = i + 1; j < num - i - j; j ++) {\n\t\t\tint k = num - i - j;\n\t\t\tif (i * i + j * j == k * k) {\n\t\t\t\tres = max(res, i * j * k);\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 9 - Special Pythagorean Triplet\n//\tURL:\thttps://projecteuler.net/problem=9\n//\tInput:\tPE009(1000)\n//\tOutput:\t31875000\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=9",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE009.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE009/PE009.hpp"
     },
     {
       "id": 10,
@@ -168,13 +159,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "142913828922",
-      "file": "PE010.hpp",
+      "file": "problems/PE010/PE010.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P010.cpp",
-      "lines": 16,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE010(long long num) {\n\tlong long res = 0;\n\tvector<bool> sieve(num, false);\n\tfor (long long i = 2; i < num; i ++) {\n\t\tif (!sieve[i]) {\n\t\t\tres += i;\n\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\tsieve[j] = true;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 27,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE010(long long num) {\n\tlong long res = 0;\n\tvector<bool> sieve(num, false);\n\tfor (long long i = 2; i < num; i ++) {\n\t\tif (!sieve[i]) {\n\t\t\tres += i;\n\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\tsieve[j] = true;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 10 - Summation of Primes\n//\tURL:\thttps://projecteuler.net/problem=10\n//\tInput:\tPE010(2000000)\n//\tOutput:\t142913828922\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=10",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE010.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE010/PE010.hpp"
     },
     {
       "id": 11,
@@ -184,13 +174,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "70600674",
-      "file": "PE011.hpp",
+      "file": "problems/PE011/PE011.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P011.cpp",
-      "lines": 39,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE011(vector<vector<int>> grid, int num) {\n\tint res = 0, n = grid.size(), m = grid[0].size(), val;\n\tfor (int i = 0; i < n; i ++) {\n\t\tfor (int j = 0; j < m; j ++) {\n\t\t\tif (i + num <= n) {\n\t\t\t\tval = 1;\n\t\t\t\tfor (int I = i; I < i + num; I ++) {\n\t\t\t\t\tval *= grid[I][j];\n\t\t\t\t}\n\t\t\t\tres = max(res, val);\n\t\t\t}\n\t\t\tif (j + num <= m) {\n\t\t\t\tval = 1;\n\t\t\t\tfor (int J = j; J < j + num; J ++) {\n\t\t\t\t\tval *= grid[i][J];\n\t\t\t\t}\n\t\t\t\tres = max(res, val);\n\t\t\t}\n\t\t\tif (i + num <= n && j + num <= m) {\n\t\t\t\tval = 1;\n\t\t\t\tfor (int I = i, J = j; I < i + num; I ++, J ++) {\n\t\t\t\t\tval *= grid[I][J];\n\t\t\t\t}\n\t\t\t\tres = max(res, val);\n\t\t\t}\n\t\t\tif (i + num <= n && j >= num - 1) {\n\t\t\t\tval = 1;\n\t\t\t\tfor (int I = i, J = j; I < i + num; I ++, J --) {\n\t\t\t\t\tval *= grid[I][J];\n\t\t\t\t}\n\t\t\t\tres = max(res, val);\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 50,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE011(vector<vector<int>> grid, int num) {\n\tint res = 0, n = grid.size(), m = grid[0].size(), val;\n\tfor (int i = 0; i < n; i ++) {\n\t\tfor (int j = 0; j < m; j ++) {\n\t\t\tif (i + num <= n) {\n\t\t\t\tval = 1;\n\t\t\t\tfor (int I = i; I < i + num; I ++) {\n\t\t\t\t\tval *= grid[I][j];\n\t\t\t\t}\n\t\t\t\tres = max(res, val);\n\t\t\t}\n\t\t\tif (j + num <= m) {\n\t\t\t\tval = 1;\n\t\t\t\tfor (int J = j; J < j + num; J ++) {\n\t\t\t\t\tval *= grid[i][J];\n\t\t\t\t}\n\t\t\t\tres = max(res, val);\n\t\t\t}\n\t\t\tif (i + num <= n && j + num <= m) {\n\t\t\t\tval = 1;\n\t\t\t\tfor (int I = i, J = j; I < i + num; I ++, J ++) {\n\t\t\t\t\tval *= grid[I][J];\n\t\t\t\t}\n\t\t\t\tres = max(res, val);\n\t\t\t}\n\t\t\tif (i + num <= n && j >= num - 1) {\n\t\t\t\tval = 1;\n\t\t\t\tfor (int I = i, J = j; I < i + num; I ++, J --) {\n\t\t\t\t\tval *= grid[I][J];\n\t\t\t\t}\n\t\t\t\tres = max(res, val);\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 11 - Largest Product in a Grid\n//\tURL:\thttps://projecteuler.net/problem=11\n//\tInput:\tPE011(PE011_vvi, 4)\n//\tOutput:\t70600674\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=11",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE011.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE011/PE011.hpp"
     },
     {
       "id": 12,
@@ -200,13 +189,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "76576500",
-      "file": "PE012.hpp",
+      "file": "problems/PE012/PE012.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P012.cpp",
-      "lines": 28,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE012(int num) {\n\tfunction<int(int)> cntDiv = [] (int val) {\n\t\tint res = 1;\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\tint cnt = 1;\n\t\t\t\twhile (!(val % i)) {\n\t\t\t\t\tval /= i;\n\t\t\t\t\tcnt ++;\n\t\t\t\t}\n\t\t\t\tres *= cnt;\n\t\t\t}\n\t\t}\n\t\tif (val != 1) {\n\t\t\tres <<= 1;\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int val = 1, step = 2; ; val += step ++) {\n\t\tif (cntDiv(val) > num) {\n\t\t\treturn val;\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 39,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE012(int num) {\n\tfunction<int(int)> cntDiv = [] (int val) {\n\t\tint res = 1;\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\tint cnt = 1;\n\t\t\t\twhile (!(val % i)) {\n\t\t\t\t\tval /= i;\n\t\t\t\t\tcnt ++;\n\t\t\t\t}\n\t\t\t\tres *= cnt;\n\t\t\t}\n\t\t}\n\t\tif (val != 1) {\n\t\t\tres <<= 1;\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int val = 1, step = 2; ; val += step ++) {\n\t\tif (cntDiv(val) > num) {\n\t\t\treturn val;\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 12 - Highly Divisible Triangular Number\n//\tURL:\thttps://projecteuler.net/problem=12\n//\tInput:\tPE012(500)\n//\tOutput:\t76576500\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=12",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE012.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE012/PE012.hpp"
     },
     {
       "id": 13,
@@ -216,13 +204,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "5537376230",
-      "file": "PE013.hpp",
+      "file": "problems/PE013/PE013.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P013.cpp",
-      "lines": 28,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE013(vector<string> lst, int num) {\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tstring res = \"0\";\n\tfor (string s: lst) {\n\t\tres = sumBig(res, s);\n\t}\n\tres = res.substr(0, num);\n\treturn res;\n}",
+      "lines": 39,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE013(vector<string> lst, int num) {\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tstring res = \"0\";\n\tfor (string s: lst) {\n\t\tres = sumBig(res, s);\n\t}\n\tres = res.substr(0, num);\n\treturn res;\n}\n\n//\tTitle:\tProblem 13 - Large Sum\n//\tURL:\thttps://projecteuler.net/problem=13\n//\tInput:\tPE013(PE013_vs, 10)\n//\tOutput:\t5537376230\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=13",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE013.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE013/PE013.hpp"
     },
     {
       "id": 14,
@@ -232,13 +219,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "837799",
-      "file": "PE014.hpp",
+      "file": "problems/PE014/PE014.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P014.cpp",
-      "lines": 21,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE014(int num) {\n\tint res = 1, mx = 1;\n\tvector<int> cntChain(num);\n\tfor (int i = 2; i < num; i ++) {\n\t\tlong long val = i;\n\t\tint cnt = 1;\n\t\twhile (val >= i) {\n\t\t\tval = val & 1 ? val * 3 + 1 : val >> 1;\n\t\t\tcnt ++;\n\t\t}\n\t\tcntChain[i] = cnt += cntChain[val];\n\t\tif (cnt > mx) {\n\t\t\tres = i;\n\t\t\tmx = cnt;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 32,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE014(int num) {\n\tint res = 1, mx = 1;\n\tvector<int> cntChain(num);\n\tfor (int i = 2; i < num; i ++) {\n\t\tlong long val = i;\n\t\tint cnt = 1;\n\t\twhile (val >= i) {\n\t\t\tval = val & 1 ? val * 3 + 1 : val >> 1;\n\t\t\tcnt ++;\n\t\t}\n\t\tcntChain[i] = cnt += cntChain[val];\n\t\tif (cnt > mx) {\n\t\t\tres = i;\n\t\t\tmx = cnt;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 14 - Longest Collatz Sequence\n//\tURL:\thttps://projecteuler.net/problem=14\n//\tInput:\tPE014(1000000)\n//\tOutput:\t837799\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=14",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE014.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE014/PE014.hpp"
     },
     {
       "id": 15,
@@ -248,13 +234,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "137846528820",
-      "file": "PE015.hpp",
+      "file": "problems/PE015/PE015.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P015.cpp",
-      "lines": 20,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE015(int num) {\n\tvector<vector<long long>> grid(num + 1, vector<long long>(num + 1));\n\tfor (int i = 0; i <= num; i ++) {\n\t\tfor (int j = 0; j <= num; j ++) {\n\t\t\tif (!i && !j) {\n\t\t\t\tgrid[i][j] = 1;\n\t\t\t} else if (!i) {\n\t\t\t\tgrid[i][j] = grid[i][j - 1];\n\t\t\t} else if (!j) {\n\t\t\t\tgrid[i][j] = grid[i - 1][j];\n\t\t\t} else {\n\t\t\t\tgrid[i][j] = grid[i - 1][j] + grid[i][j - 1];\n\t\t\t}\n\t\t}\n\t}\n\treturn grid.back().back();\n}",
+      "lines": 31,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE015(int num) {\n\tvector<vector<long long>> grid(num + 1, vector<long long>(num + 1));\n\tfor (int i = 0; i <= num; i ++) {\n\t\tfor (int j = 0; j <= num; j ++) {\n\t\t\tif (!i && !j) {\n\t\t\t\tgrid[i][j] = 1;\n\t\t\t} else if (!i) {\n\t\t\t\tgrid[i][j] = grid[i][j - 1];\n\t\t\t} else if (!j) {\n\t\t\t\tgrid[i][j] = grid[i - 1][j];\n\t\t\t} else {\n\t\t\t\tgrid[i][j] = grid[i - 1][j] + grid[i][j - 1];\n\t\t\t}\n\t\t}\n\t}\n\treturn grid.back().back();\n}\n\n//\tTitle:\tProblem 15 - Lattice Paths\n//\tURL:\thttps://projecteuler.net/problem=15\n//\tInput:\tPE015(20)\n//\tOutput:\t137846528820\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=15",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE015.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE015/PE015.hpp"
     },
     {
       "id": 16,
@@ -264,13 +249,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "1366",
-      "file": "PE016.hpp",
+      "file": "problems/PE016/PE016.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P016.cpp",
-      "lines": 31,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE016(int num) {\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tint res = 0;\n\tstring val = \"1\";\n\tfor (int i = 0; i < num; i ++) {\n\t\tval = sumBig(val, val);\n\t}\n\tfor (char ch: val) {\n\t\tres += ch - '0';\n\t}\n\treturn res;\n}",
+      "lines": 42,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE016(int num) {\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tint res = 0;\n\tstring val = \"1\";\n\tfor (int i = 0; i < num; i ++) {\n\t\tval = sumBig(val, val);\n\t}\n\tfor (char ch: val) {\n\t\tres += ch - '0';\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 16 - Power Digit Sum\n//\tURL:\thttps://projecteuler.net/problem=16\n//\tInput:\tPE016(1000)\n//\tOutput:\t1366\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=16",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE016.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE016/PE016.hpp"
     },
     {
       "id": 17,
@@ -280,13 +264,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "21124",
-      "file": "PE017.hpp",
+      "file": "problems/PE017/PE017.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P017.cpp",
-      "lines": 37,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE017(int num) {\n\tint res = 0;\n\tfunction<string(int)> speak = [&] (int num) {\n\t\tstring res;\n\t\tvector<string> lst10 = {\"\", \"\", \"Twenty\", \"Thirty\", \"Forty\", \"Fifty\", \"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\"},\n\t\t\t\t\t\tlst1 = {\"\", \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\", \"Ten\", \"Eleven\", \"Twelve\", \"Thirteen\", \"Fourteen\", \"Fifteen\", \"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\"};\n\t\tif (num >= 1000) {\n\t\t\tres += speak(num / 1000) + \"Thousand\";\n\t\t\tnum %= 1000;\n\t\t\tif (num && res.find(\"And\") == string::npos) {\n\t\t\t\tres += \"And\";\n\t\t\t}\n\t\t}\n\t\tif (num >= 100) {\n\t\t\tres += speak(num / 100) + \"Hundred\";\n\t\t\tnum %= 100;\n\t\t\tif (num && res.find(\"And\") == string::npos) {\n\t\t\t\tres += \"And\";\n\t\t\t}\n\t\t}\n\t\tif (num >= 20) {\n\t\t\tres += lst10[num / 10];\n\t\t\tnum %= 10;\n\t\t}\n\t\tif (num && num < 20) {\n\t\t\tres += lst1[num];\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 1; i <= num; i ++) {\n\t\tres += speak(i).length();\n\t}\n\treturn res;\n}",
+      "lines": 48,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE017(int num) {\n\tint res = 0;\n\tfunction<string(int)> speak = [&] (int num) {\n\t\tstring res;\n\t\tvector<string> lst10 = {\"\", \"\", \"Twenty\", \"Thirty\", \"Forty\", \"Fifty\", \"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\"},\n\t\t\t\t\t\tlst1 = {\"\", \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\", \"Ten\", \"Eleven\", \"Twelve\", \"Thirteen\", \"Fourteen\", \"Fifteen\", \"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\"};\n\t\tif (num >= 1000) {\n\t\t\tres += speak(num / 1000) + \"Thousand\";\n\t\t\tnum %= 1000;\n\t\t\tif (num && res.find(\"And\") == string::npos) {\n\t\t\t\tres += \"And\";\n\t\t\t}\n\t\t}\n\t\tif (num >= 100) {\n\t\t\tres += speak(num / 100) + \"Hundred\";\n\t\t\tnum %= 100;\n\t\t\tif (num && res.find(\"And\") == string::npos) {\n\t\t\t\tres += \"And\";\n\t\t\t}\n\t\t}\n\t\tif (num >= 20) {\n\t\t\tres += lst10[num / 10];\n\t\t\tnum %= 10;\n\t\t}\n\t\tif (num && num < 20) {\n\t\t\tres += lst1[num];\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 1; i <= num; i ++) {\n\t\tres += speak(i).length();\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 17 - Number Letter Counts\n//\tURL:\thttps://projecteuler.net/problem=17\n//\tInput:\tPE017(1000)\n//\tOutput:\t21124\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=17",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE017.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE017/PE017.hpp"
     },
     {
       "id": 18,
@@ -296,13 +279,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "1074",
-      "file": "PE018.hpp",
+      "file": "problems/PE018/PE018.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P018.cpp",
-      "lines": 22,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE018(vector<vector<int>> tri) {\n\tint res = 0, height = tri.size();\n\tfor (int i = 0; i < height; i ++) {\n\t\tint width = i + 1;\n\t\tfor (int j = 0; j < width; j ++) {\n\t\t\tif (!i && !j) {\n\t\t\t\tcontinue;\n\t\t\t} else if (!j) {\n\t\t\t\ttri[i][j] += tri[i - 1][j];\n\t\t\t} else if (i == j) {\n\t\t\t\ttri[i][j] += tri[i - 1][j - 1];\n\t\t\t} else {\n\t\t\t\ttri[i][j] += max(tri[i - 1][j], tri[i - 1][j - 1]);\n\t\t\t}\n\t\t\tres = max(res, tri[i][j]);\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 33,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE018(vector<vector<int>> tri) {\n\tint res = 0, height = tri.size();\n\tfor (int i = 0; i < height; i ++) {\n\t\tint width = i + 1;\n\t\tfor (int j = 0; j < width; j ++) {\n\t\t\tif (!i && !j) {\n\t\t\t\tcontinue;\n\t\t\t} else if (!j) {\n\t\t\t\ttri[i][j] += tri[i - 1][j];\n\t\t\t} else if (i == j) {\n\t\t\t\ttri[i][j] += tri[i - 1][j - 1];\n\t\t\t} else {\n\t\t\t\ttri[i][j] += max(tri[i - 1][j], tri[i - 1][j - 1]);\n\t\t\t}\n\t\t\tres = max(res, tri[i][j]);\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 18 - Maximum Path Sum I\n//\tURL:\thttps://projecteuler.net/problem=18\n//\tInput:\tPE018(PE018_vvi)\n//\tOutput:\t1074\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=18",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE018.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE018/PE018.hpp"
     },
     {
       "id": 19,
@@ -312,13 +294,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "171",
-      "file": "PE019.hpp",
+      "file": "problems/PE019/PE019.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P019.cpp",
-      "lines": 31,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE019(int d1, int m1, int y1, int d2, int m2, int y2) {\n\tint res = 0, d = 1, m = 1, y = 1900, date = 2;\n\tbool cnt = false;\n\tfunction<bool(int)> isLeapYear = [] (int year) {\n\t\treturn (!(year % 4) && year % 100) || !(year % 400);\n\t};\n\tfunction<int(int, int)> getDays = [&] (int month, int year) {\n\t\tvector<int> days = {0, 31, 28 + isLeapYear(year), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};\n\t\treturn days[month];\n\t};\n\tdo {\n\t\tif (d == d1 && m == m1 && y == y1) {\n\t\t\tcnt = true;\n\t\t}\n\t\tres += d == 1 && date == 1 && cnt;\n\t\td ++;\n\t\tif (d > getDays(m, y)) {\n\t\t\td = 1;\n\t\t\tm ++;\n\t\t}\n\t\tif (m > 12) {\n\t\t\ty ++;\n\t\t\tm = 1;\n\t\t}\n\t\tdate = (date % 7) + 1;\n\t} while (d != d2 || m != m2 || y != y2);\n\treturn res;\n}",
+      "lines": 42,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE019(int d1, int m1, int y1, int d2, int m2, int y2) {\n\tint res = 0, d = 1, m = 1, y = 1900, date = 2;\n\tbool cnt = false;\n\tfunction<bool(int)> isLeapYear = [] (int year) {\n\t\treturn (!(year % 4) && year % 100) || !(year % 400);\n\t};\n\tfunction<int(int, int)> getDays = [&] (int month, int year) {\n\t\tvector<int> days = {0, 31, 28 + isLeapYear(year), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};\n\t\treturn days[month];\n\t};\n\tdo {\n\t\tif (d == d1 && m == m1 && y == y1) {\n\t\t\tcnt = true;\n\t\t}\n\t\tres += d == 1 && date == 1 && cnt;\n\t\td ++;\n\t\tif (d > getDays(m, y)) {\n\t\t\td = 1;\n\t\t\tm ++;\n\t\t}\n\t\tif (m > 12) {\n\t\t\ty ++;\n\t\t\tm = 1;\n\t\t}\n\t\tdate = (date % 7) + 1;\n\t} while (d != d2 || m != m2 || y != y2);\n\treturn res;\n}\n\n//\tTitle:\tProblem 19 - Counting Sundays\n//\tURL:\thttps://projecteuler.net/problem=19\n//\tInput:\tPE019(1, 1, 1901, 31, 12, 2000)\n//\tOutput:\t171\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=19",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE019.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE019/PE019.hpp"
     },
     {
       "id": 20,
@@ -328,13 +309,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "648",
-      "file": "PE020.hpp",
+      "file": "problems/PE020/PE020.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P020.cpp",
-      "lines": 27,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE020(int num) {\n\tint res = 0;\n\tstring val = \"1\";\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\tfor (int i = 2; i <= num; i ++) {\n\t\tval = mulBig(val, i);\n\t}\n\tfor (char ch: val) {\n\t\tres += ch - '0';\n\t}\n\treturn res;\n}",
+      "lines": 38,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE020(int num) {\n\tint res = 0;\n\tstring val = \"1\";\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\tfor (int i = 2; i <= num; i ++) {\n\t\tval = mulBig(val, i);\n\t}\n\tfor (char ch: val) {\n\t\tres += ch - '0';\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 20 - Factorial Digit Sum\n//\tURL:\thttps://projecteuler.net/problem=20\n//\tInput:\tPE020(100)\n//\tOutput:\t648\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=20",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE020.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE020/PE020.hpp"
     },
     {
       "id": 21,
@@ -344,13 +324,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "31626",
-      "file": "PE021.hpp",
+      "file": "problems/PE021/PE021.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P021.cpp",
-      "lines": 26,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE021(int num) {\n\tint res = 0;\n\tvector<int> d(num);\n\tfunction<int(int)> sumDiv = [] (int num) {\n\t\tint sum = num > 1;\n\t\tfor (int i = 2; i * i <= num; i ++) {\n\t\t\tif (!(num % i)) {\n\t\t\t\tsum += i;\n\t\t\t\tif (i * i != num) {\n\t\t\t\t\tsum += num / i;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn sum;\n\t};\n\tfor (int i = 1; i < num; i ++) {\n\t\td[i] = sumDiv(i);\n\t\tif (d[i] < i && d[d[i]] == i) {\n\t\t\tres += i + d[i];\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 37,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE021(int num) {\n\tint res = 0;\n\tvector<int> d(num);\n\tfunction<int(int)> sumDiv = [] (int num) {\n\t\tint sum = num > 1;\n\t\tfor (int i = 2; i * i <= num; i ++) {\n\t\t\tif (!(num % i)) {\n\t\t\t\tsum += i;\n\t\t\t\tif (i * i != num) {\n\t\t\t\t\tsum += num / i;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn sum;\n\t};\n\tfor (int i = 1; i < num; i ++) {\n\t\td[i] = sumDiv(i);\n\t\tif (d[i] < i && d[d[i]] == i) {\n\t\t\tres += i + d[i];\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 21 - Amicable Numbers\n//\tURL:\thttps://projecteuler.net/problem=21\n//\tInput:\tPE021(10000)\n//\tOutput:\t31626\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=21",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE021.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE021/PE021.hpp"
     },
     {
       "id": 22,
@@ -360,13 +339,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "871198282",
-      "file": "PE022.hpp",
-      "inputFile": "PE022.txt",
-      "oldVersionFile": "old_version/P022.cpp",
-      "lines": 23,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE022() {\n\tfreopen(\"PE022.txt\", \"r\", stdin);\n\tint res = 0, len;\n\tvector<string> lst;\n\tstring str;\n\twhile (getline(cin, str, ',')) {\n\t\tlst.push_back(str.substr(1, str.length() - 2));\n\t}\n\tlen = lst.size();\n\tsort(begin(lst), end(lst));\n\tfor (int i = 0; i < len; i ++) {\n\t\tint sum = 0;\n\t\tfor (char ch: lst[i]) {\n\t\t\tsum += ch - 'A' + 1;\n\t\t}\n\t\tres += sum * (i + 1);\n\t}\n\tcin.clear();\n\treturn res;\n}",
+      "file": "problems/PE022/PE022.hpp",
+      "inputFile": "problems/PE022/PE022.txt",
+      "lines": 34,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE022() {\n\tfreopen(\"problems/PE022/PE022.txt\", \"r\", stdin);\n\tint res = 0, len;\n\tvector<string> lst;\n\tstring str;\n\twhile (getline(cin, str, ',')) {\n\t\tlst.push_back(str.substr(1, str.length() - 2));\n\t}\n\tlen = lst.size();\n\tsort(begin(lst), end(lst));\n\tfor (int i = 0; i < len; i ++) {\n\t\tint sum = 0;\n\t\tfor (char ch: lst[i]) {\n\t\t\tsum += ch - 'A' + 1;\n\t\t}\n\t\tres += sum * (i + 1);\n\t}\n\tcin.clear();\n\treturn res;\n}\n\n//\tTitle:\tProblem 22 - Names Scores\n//\tURL:\thttps://projecteuler.net/problem=22\n//\tInput:\tPE022()\n//\tOutput:\t871198282\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=22",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE022.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE022/PE022.hpp"
     },
     {
       "id": 23,
@@ -376,13 +354,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "4179871",
-      "file": "PE023.hpp",
+      "file": "problems/PE023/PE023.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P023.cpp",
-      "lines": 35,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE023(int num) {\n\tint res = 0, len;\n\tvector<int> v;\n\tvector<bool> can(num + 1);\n\tfunction<int(int)> sumDiv = [] (int num) {\n\t\tint sum = num > 1;\n\t\tfor (int i = 2; i * i <= num; i ++) {\n\t\t\tif (!(num % i)) {\n\t\t\t\tsum += i;\n\t\t\t\tif (i * i != num) {\n\t\t\t\t\tsum += num / i;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn sum;\n\t};\n\tfor (int i = 1; i <= num; i ++) {\n\t\tif (!can[i]) {\n\t\t\tres += i;\n\t\t}\n\t\tif (sumDiv(i) > i) {\n\t\t\tv.push_back(i);\n\t\t\tfor (int x: v) {\n\t\t\t\tif (i + x > num) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t\tcan[i + x] = true;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 46,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE023(int num) {\n\tint res = 0, len;\n\tvector<int> v;\n\tvector<bool> can(num + 1);\n\tfunction<int(int)> sumDiv = [] (int num) {\n\t\tint sum = num > 1;\n\t\tfor (int i = 2; i * i <= num; i ++) {\n\t\t\tif (!(num % i)) {\n\t\t\t\tsum += i;\n\t\t\t\tif (i * i != num) {\n\t\t\t\t\tsum += num / i;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn sum;\n\t};\n\tfor (int i = 1; i <= num; i ++) {\n\t\tif (!can[i]) {\n\t\t\tres += i;\n\t\t}\n\t\tif (sumDiv(i) > i) {\n\t\t\tv.push_back(i);\n\t\t\tfor (int x: v) {\n\t\t\t\tif (i + x > num) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t\tcan[i + x] = true;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 23 - Non-Abundant Sums\n//\tURL:\thttps://projecteuler.net/problem=23\n//\tInput:\tPE023(28123)\n//\tOutput:\t4179871\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=23",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE023.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE023/PE023.hpp"
     },
     {
       "id": 24,
@@ -392,13 +369,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "2783915460",
-      "file": "PE024.hpp",
+      "file": "problems/PE024/PE024.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P024.cpp",
-      "lines": 23,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE024(int num, string str) {\n\tstring res;\n\tint len = str.length();\n\tfunction<int(int)> fact = [] (int val) {\n\t\tint res = 1;\n\t\tfor (int i = 2; i <= val; i ++) {\n\t\t\tres *= i;\n\t\t}\n\t\treturn res;\n\t};\n\tnum = (num - 1) % fact(len);\n\tsort(begin(str), end(str));\n\twhile (len --) {\n\t\tint val = fact(len), pos = num / val;\n\t\tres += str[pos];\n\t\tnum %= val;\n\t\tstr.erase(pos, 1);\n\t}\n\treturn stoll(res);\n}",
+      "lines": 34,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE024(int num, string str) {\n\tstring res;\n\tint len = str.length();\n\tfunction<int(int)> fact = [] (int val) {\n\t\tint res = 1;\n\t\tfor (int i = 2; i <= val; i ++) {\n\t\t\tres *= i;\n\t\t}\n\t\treturn res;\n\t};\n\tnum = (num - 1) % fact(len);\n\tsort(begin(str), end(str));\n\twhile (len --) {\n\t\tint val = fact(len), pos = num / val;\n\t\tres += str[pos];\n\t\tnum %= val;\n\t\tstr.erase(pos, 1);\n\t}\n\treturn stoll(res);\n}\n\n//\tTitle:\tProblem 24 - Lexicographic Permutations\n//\tURL:\thttps://projecteuler.net/problem=24\n//\tInput:\tPE024(1000000, \"0123456789\")\n//\tOutput:\t2783915460\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=24",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE024.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE024/PE024.hpp"
     },
     {
       "id": 25,
@@ -408,13 +384,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "4782",
-      "file": "PE025.hpp",
+      "file": "problems/PE025/PE025.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P025.cpp",
-      "lines": 29,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE025(int num) {\n\tint res = 2;\n\tstring a = \"1\", b = \"1\";\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\twhile (b.length() < num) {\n\t\ttie(a, b) = make_pair(b, sumBig(a, b));\n\t\tres ++;\n\t}\n\treturn res;\n}",
+      "lines": 40,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE025(int num) {\n\tint res = 2;\n\tstring a = \"1\", b = \"1\";\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\twhile (b.length() < num) {\n\t\ttie(a, b) = make_pair(b, sumBig(a, b));\n\t\tres ++;\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 25 - 1000-digit Fibonacci Number\n//\tURL:\thttps://projecteuler.net/problem=25\n//\tInput:\tPE025(1000)\n//\tOutput:\t4782\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=25",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE025.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE025/PE025.hpp"
     },
     {
       "id": 26,
@@ -424,13 +399,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "983",
-      "file": "PE026.hpp",
+      "file": "problems/PE026/PE026.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P026.cpp",
-      "lines": 33,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE026(int num) {\n\tint res = 0, mx = 0;\n\tfunction<int(int, int)> getCycleLen = [] (int num, int deno) {\n\t\tint res = 0, tortoise = num * 10 % deno, hare = tortoise * 10 % deno;\n\t\twhile (tortoise != hare) {\n\t\t\ttortoise = tortoise * 10 % deno;\n\t\t\thare = (hare * 10 % deno) * 10 % deno;\n\t\t}\n\t\ttortoise = num % deno;\n\t\twhile (tortoise != hare) {\n\t\t\ttortoise = tortoise * 10 % deno;\n\t\t\thare = hare * 10 % deno;\n\t\t}\n\t\tif (tortoise) {\n\t\t\tdo {\n\t\t\t\tres ++;\n\t\t\t\ttortoise = tortoise * 10 % deno;\n\t\t\t} while (tortoise != hare);\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 2; i < num; i ++) {\n\t\tint cyc = getCycleLen(1, i);\n\t\tif (cyc > mx) {\n\t\t\tmx = cyc;\n\t\t\tres = i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 44,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE026(int num) {\n\tint res = 0, mx = 0;\n\tfunction<int(int, int)> getCycleLen = [] (int num, int deno) {\n\t\tint res = 0, tortoise = num * 10 % deno, hare = tortoise * 10 % deno;\n\t\twhile (tortoise != hare) {\n\t\t\ttortoise = tortoise * 10 % deno;\n\t\t\thare = (hare * 10 % deno) * 10 % deno;\n\t\t}\n\t\ttortoise = num % deno;\n\t\twhile (tortoise != hare) {\n\t\t\ttortoise = tortoise * 10 % deno;\n\t\t\thare = hare * 10 % deno;\n\t\t}\n\t\tif (tortoise) {\n\t\t\tdo {\n\t\t\t\tres ++;\n\t\t\t\ttortoise = tortoise * 10 % deno;\n\t\t\t} while (tortoise != hare);\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 2; i < num; i ++) {\n\t\tint cyc = getCycleLen(1, i);\n\t\tif (cyc > mx) {\n\t\t\tmx = cyc;\n\t\t\tres = i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 26 - Reciprocal Cycles\n//\tURL:\thttps://projecteuler.net/problem=26\n//\tInput:\tPE026(1000)\n//\tOutput:\t983\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=26",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE026.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE026/PE026.hpp"
     },
     {
       "id": 27,
@@ -440,13 +414,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "-59231",
-      "file": "PE027.hpp",
+      "file": "problems/PE027/PE027.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P027.cpp",
-      "lines": 31,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE027(int num) {\n\tint res = 0, mx = 0;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int a = -num + 1; a < num; a ++) {\n\t\tfor (int b = -num; b <= num; b ++) {\n\t\t\tint n = 0;\n\t\t\twhile (true) {\n\t\t\t\tint val = n * n + a * n + b;\n\t\t\t\tif (val < 2 || !isPrime(val)) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t\tn ++;\n\t\t\t}\n\t\t\tif (n > mx) {\n\t\t\t\tmx = n;\n\t\t\t\tres = a * b;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 42,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE027(int num) {\n\tint res = 0, mx = 0;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int a = -num + 1; a < num; a ++) {\n\t\tfor (int b = -num; b <= num; b ++) {\n\t\t\tint n = 0;\n\t\t\twhile (true) {\n\t\t\t\tint val = n * n + a * n + b;\n\t\t\t\tif (val < 2 || !isPrime(val)) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t\tn ++;\n\t\t\t}\n\t\t\tif (n > mx) {\n\t\t\t\tmx = n;\n\t\t\t\tres = a * b;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 27 - Quadratic Primes\n//\tURL:\thttps://projecteuler.net/problem=27\n//\tInput:\tPE027(1000)\n//\tOutput:\t-59231\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=27",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE027.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE027/PE027.hpp"
     },
     {
       "id": 28,
@@ -456,13 +429,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "669171001",
-      "file": "PE028.hpp",
+      "file": "problems/PE028/PE028.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P028.cpp",
-      "lines": 10,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE028(int num) {\n\tnum >>= 1;\n\tint res, s1 = num - 1, s2 = num, s3 = num + 1;\n\t!(s1 % 3) ? s1 /= 3 : !(s2 % 3) ? s2 /= 3 : s3 /= 3;\n\tres = s1 * s2 * s3 + num * num * num * 5 + num * num * 10 + num * 9 + 1;\n\treturn res;\n}",
+      "lines": 21,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE028(int num) {\n\tnum >>= 1;\n\tint res, s1 = num - 1, s2 = num, s3 = num + 1;\n\t!(s1 % 3) ? s1 /= 3 : !(s2 % 3) ? s2 /= 3 : s3 /= 3;\n\tres = s1 * s2 * s3 + num * num * num * 5 + num * num * 10 + num * 9 + 1;\n\treturn res;\n}\n\n//\tTitle:\tProblem 28 - Number Spiral Diagonals\n//\tURL:\thttps://projecteuler.net/problem=28\n//\tInput:\tPE028(1001)\n//\tOutput:\t669171001\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=28",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE028.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE028/PE028.hpp"
     },
     {
       "id": 29,
@@ -472,13 +444,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "9183",
-      "file": "PE029.hpp",
+      "file": "problems/PE029/PE029.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P029.cpp",
-      "lines": 12,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE029(int num) {\n\tunordered_map<double, bool> cnt;\n\tfor (int i = 2; i <= num; i ++) {\n\t\tfor (int j = 2; j <= num; j ++) {\n\t\t\tcnt[powl(i, j)] = true;\n\t\t}\n\t}\n\treturn cnt.size();\n}",
+      "lines": 23,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE029(int num) {\n\tunordered_map<double, bool> cnt;\n\tfor (int i = 2; i <= num; i ++) {\n\t\tfor (int j = 2; j <= num; j ++) {\n\t\t\tcnt[powl(i, j)] = true;\n\t\t}\n\t}\n\treturn cnt.size();\n}\n\n//\tTitle:\tProblem 29 - Distinct Powers\n//\tURL:\thttps://projecteuler.net/problem=29\n//\tInput:\tPE029(100)\n//\tOutput:\t9183\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=29",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE029.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE029/PE029.hpp"
     },
     {
       "id": 30,
@@ -488,13 +459,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "443839",
-      "file": "PE030.hpp",
+      "file": "problems/PE030/PE030.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P030.cpp",
-      "lines": 24,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE030(int num) {\n\tint res = 0, range = 1;\n\tfunction<int(int, int)> sumPow = [] (int num, int exp) {\n\t\tint res = 0;\n\t\twhile (num) {\n\t\t\tres += pow(num % 10, exp);\n\t\t\tnum /= 10;\n\t\t}\n\t\treturn res;\n\t};\n\twhile (range * pow(9, num) >= pow(10, range - 1)) {\n\t\trange ++;\n\t}\n\trange *= pow(9, num);\n\tfor (int i = 2; i <= range; i ++) {\n\t\tif (sumPow(i, num) == i) {\n\t\t\tres += i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 35,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE030(int num) {\n\tint res = 0, range = 1;\n\tfunction<int(int, int)> sumPow = [] (int num, int exp) {\n\t\tint res = 0;\n\t\twhile (num) {\n\t\t\tres += pow(num % 10, exp);\n\t\t\tnum /= 10;\n\t\t}\n\t\treturn res;\n\t};\n\twhile (range * pow(9, num) >= pow(10, range - 1)) {\n\t\trange ++;\n\t}\n\trange *= pow(9, num);\n\tfor (int i = 2; i <= range; i ++) {\n\t\tif (sumPow(i, num) == i) {\n\t\t\tres += i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 30 - Digit Fifth Powers\n//\tURL:\thttps://projecteuler.net/problem=30\n//\tInput:\tPE030(5)\n//\tOutput:\t443839\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=30",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE030.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE030/PE030.hpp"
     },
     {
       "id": 31,
@@ -504,13 +474,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "73682",
-      "file": "PE031.hpp",
+      "file": "problems/PE031/PE031.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P031.cpp",
-      "lines": 13,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE031(int num) {\n\tvector<int> coins = {1, 2, 5, 10, 20, 50, 100, 200}, dp(num + 1);\n\tdp[0] = 1;\n\tfor (int coin: coins) {\n\t\tfor (int i = coin; i <= num; i ++) {\n\t\t\tdp[i] += dp[i - coin];\n\t\t}\n\t}\n\treturn dp[num];\n}",
+      "lines": 24,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE031(int num) {\n\tvector<int> coins = {1, 2, 5, 10, 20, 50, 100, 200}, dp(num + 1);\n\tdp[0] = 1;\n\tfor (int coin: coins) {\n\t\tfor (int i = coin; i <= num; i ++) {\n\t\t\tdp[i] += dp[i - coin];\n\t\t}\n\t}\n\treturn dp[num];\n}\n\n//\tTitle:\tProblem 31 - Coin Sums\n//\tURL:\thttps://projecteuler.net/problem=31\n//\tInput:\tPE031(200)\n//\tOutput:\t73682\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=31",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE031.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE031/PE031.hpp"
     },
     {
       "id": 32,
@@ -520,13 +489,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "45228",
-      "file": "PE032.hpp",
+      "file": "problems/PE032/PE032.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P032.cpp",
-      "lines": 28,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE032(int num) {\n\tint res = 0;\n\tunordered_map<int, bool> cnt;\n\tfor (int i = 1; to_string(i * i).length() <= num; i ++) {\n\t\tfor (int j = i + 1; to_string(i * j).length() <= num; j ++) {\n\t\t\tstring x = to_string(i), y = to_string(j), z = to_string(i * j);\n\t\t\tint n = x.length() + y.length() + z.length();\n\t\t\tif (n == num && !cnt[i * j]) {\n\t\t\t\tstring s = x + y + z;\n\t\t\t\tsort(begin(s), end(s));\n\t\t\t\tfor (int i = 0; i < n; i ++) {\n\t\t\t\t\tif (s[i] != '0' + i + 1) {\n\t\t\t\t\t\tgoto NEXT;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tres += i * j;\n\t\t\t\tcnt[i * j] = true;\n\t\t\t\tNEXT:;\n\t\t\t} else if (n > num) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 39,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE032(int num) {\n\tint res = 0;\n\tunordered_map<int, bool> cnt;\n\tfor (int i = 1; to_string(i * i).length() <= num; i ++) {\n\t\tfor (int j = i + 1; to_string(i * j).length() <= num; j ++) {\n\t\t\tstring x = to_string(i), y = to_string(j), z = to_string(i * j);\n\t\t\tint n = x.length() + y.length() + z.length();\n\t\t\tif (n == num && !cnt[i * j]) {\n\t\t\t\tstring s = x + y + z;\n\t\t\t\tsort(begin(s), end(s));\n\t\t\t\tfor (int i = 0; i < n; i ++) {\n\t\t\t\t\tif (s[i] != '0' + i + 1) {\n\t\t\t\t\t\tgoto NEXT;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tres += i * j;\n\t\t\t\tcnt[i * j] = true;\n\t\t\t\tNEXT:;\n\t\t\t} else if (n > num) {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 32 - Pandigital Products\n//\tURL:\thttps://projecteuler.net/problem=32\n//\tInput:\tPE032(9)\n//\tOutput:\t45228\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=32",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE032.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE032/PE032.hpp"
     },
     {
       "id": 33,
@@ -536,13 +504,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "100",
-      "file": "PE033.hpp",
+      "file": "problems/PE033/PE033.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P033.cpp",
-      "lines": 20,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE033(int num) {\n\tint resNum = 1, resDeno = 1, from = pow(10, num - 1), to = pow(10, num);\n\tfor (int i = from; i < to; i ++) {\n\t\tfor (int j = i + 1; j < to; j ++) {\n\t\t\tfor (int k = 1; k < 10; k ++) {\n\t\t\t\tstring x = to_string(i), y = to_string(j);\n\t\t\t\tx.erase(remove(begin(x), end(x), k + '0'), end(x));\n\t\t\t\ty.erase(remove(begin(y), end(y), k + '0'), end(y));\n\t\t\t\tif (x.length() && y.length() && to_string(i) != x && (double)i / j == (double)stoi(x) / stoi(y)) {\n\t\t\t\t\tresNum *= i;\n\t\t\t\t\tresDeno *= j;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn resDeno / __gcd(resNum, resDeno);\n}",
+      "lines": 31,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE033(int num) {\n\tint resNum = 1, resDeno = 1, from = pow(10, num - 1), to = pow(10, num);\n\tfor (int i = from; i < to; i ++) {\n\t\tfor (int j = i + 1; j < to; j ++) {\n\t\t\tfor (int k = 1; k < 10; k ++) {\n\t\t\t\tstring x = to_string(i), y = to_string(j);\n\t\t\t\tx.erase(remove(begin(x), end(x), k + '0'), end(x));\n\t\t\t\ty.erase(remove(begin(y), end(y), k + '0'), end(y));\n\t\t\t\tif (x.length() && y.length() && to_string(i) != x && (double)i / j == (double)stoi(x) / stoi(y)) {\n\t\t\t\t\tresNum *= i;\n\t\t\t\t\tresDeno *= j;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn resDeno / __gcd(resNum, resDeno);\n}\n\n//\tTitle:\tProblem 33 - Digit Cancelling Fractions\n//\tURL:\thttps://projecteuler.net/problem=33\n//\tInput:\tPE033(2)\n//\tOutput:\t100\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=33",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE033.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE033/PE033.hpp"
     },
     {
       "id": 34,
@@ -552,13 +519,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "40730",
-      "file": "PE034.hpp",
+      "file": "problems/PE034/PE034.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P034.cpp",
-      "lines": 29,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE034() {\n\tint res = 0;\n\tfunction<vector<int>(int)> getFactList = [] (int val) {\n\t\tvector<int> res = {1};\n\t\tfor (int i = 1; i <= val; i ++) {\n\t\t\tres.push_back(res.back() * i);\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> fact = getFactList(9);\n\tfunction<int(int)> sumFact = [&] (int num) {\n\t\tint res = 0;\n\t\twhile (num) {\n\t\t\tres += fact[num % 10];\n\t\t\tnum /= 10;\n\t\t}\n\t\treturn res;\n\t};\n\tint len = 7 * fact[9];\n\tfor (int i = 10; i <= len; i ++) {\n\t\tif (sumFact(i) == i) {\n\t\t\tres += i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 40,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE034() {\n\tint res = 0;\n\tfunction<vector<int>(int)> getFactList = [] (int val) {\n\t\tvector<int> res = {1};\n\t\tfor (int i = 1; i <= val; i ++) {\n\t\t\tres.push_back(res.back() * i);\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> fact = getFactList(9);\n\tfunction<int(int)> sumFact = [&] (int num) {\n\t\tint res = 0;\n\t\twhile (num) {\n\t\t\tres += fact[num % 10];\n\t\t\tnum /= 10;\n\t\t}\n\t\treturn res;\n\t};\n\tint len = 7 * fact[9];\n\tfor (int i = 10; i <= len; i ++) {\n\t\tif (sumFact(i) == i) {\n\t\t\tres += i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 34 - Digit Factorials\n//\tURL:\thttps://projecteuler.net/problem=34\n//\tInput:\tPE034()\n//\tOutput:\t40730\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=34",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE034.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE034/PE034.hpp"
     },
     {
       "id": 35,
@@ -568,13 +534,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "55",
-      "file": "PE035.hpp",
+      "file": "problems/PE035/PE035.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P035.cpp",
-      "lines": 41,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE035(int num) {\n\tint res = 0;\n\tunordered_map<int, bool> ok;\n\tfunction<vector<int>(int)> sievePrime = [&] (int num) {\n\t\tvector<int> res;\n\t\tvector<bool> sieve(num);\n\t\tfor (long long i = 2; i < num; i += 1 + (i != 2)) {\n\t\t\tif (!sieve[i]) {\n\t\t\t\tres.push_back(i);\n\t\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\t\tsieve[j] = true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> primes = sievePrime(num);\n\tfor (int prime: primes) {\n\t\tif (ok[prime]) {\n\t\t\tres ++;\n\t\t} else {\n\t\t\tint len = to_string(prime).length(), val = prime;\n\t\t\tfor (int i = 1; i < len; i ++) {\n\t\t\t\tval = (val % (int)pow(10, len - 1)) * 10 + val / (int)pow(10, len - 1);\n\t\t\t\tif (!binary_search(begin(primes), end(primes), val)) {\n\t\t\t\t\tgoto END;\n\t\t\t\t}\n\t\t\t}\n\t\t\tres ++;\n\t\t\tfor (int i = 1; i < len; i ++) {\n\t\t\t\tval = (val % (int)pow(10, len - 1)) * 10 + val / (int)pow(10, len - 1);\n\t\t\t\tok[val] = true;\n\t\t\t}\n\t\t\tEND:;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 52,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE035(int num) {\n\tint res = 0;\n\tunordered_map<int, bool> ok;\n\tfunction<vector<int>(int)> sievePrime = [&] (int num) {\n\t\tvector<int> res;\n\t\tvector<bool> sieve(num);\n\t\tfor (long long i = 2; i < num; i += 1 + (i != 2)) {\n\t\t\tif (!sieve[i]) {\n\t\t\t\tres.push_back(i);\n\t\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\t\tsieve[j] = true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> primes = sievePrime(num);\n\tfor (int prime: primes) {\n\t\tif (ok[prime]) {\n\t\t\tres ++;\n\t\t} else {\n\t\t\tint len = to_string(prime).length(), val = prime;\n\t\t\tfor (int i = 1; i < len; i ++) {\n\t\t\t\tval = (val % (int)pow(10, len - 1)) * 10 + val / (int)pow(10, len - 1);\n\t\t\t\tif (!binary_search(begin(primes), end(primes), val)) {\n\t\t\t\t\tgoto END;\n\t\t\t\t}\n\t\t\t}\n\t\t\tres ++;\n\t\t\tfor (int i = 1; i < len; i ++) {\n\t\t\t\tval = (val % (int)pow(10, len - 1)) * 10 + val / (int)pow(10, len - 1);\n\t\t\t\tok[val] = true;\n\t\t\t}\n\t\t\tEND:;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 35 - Circular Primes\n//\tURL:\thttps://projecteuler.net/problem=35\n//\tInput:\tPE035(1000000)\n//\tOutput:\t55\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=35",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE035.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE035/PE035.hpp"
     },
     {
       "id": 36,
@@ -584,13 +549,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "872187",
-      "file": "PE036.hpp",
+      "file": "problems/PE036/PE036.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P036.cpp",
-      "lines": 30,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE036(int num) {\n\tint res = 0;\n\tfunction<bool(string)> isPalind = [] (string str) {\n\t\tint len = str.length();\n\t\tfor (int i = 0; i << 1 < len; i ++) {\n\t\t\tif (str[i] != str[len - i - 1]) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn true;\n\t};\n\tfunction<string(int)> toBase2 = [] (int num) {\n\t\tstring res;\n\t\twhile (num) {\n\t\t\tres += num % 2 + '0';\n\t\t\tnum >>= 1;\n\t\t}\n\t\treverse(begin(res), end(res));\n\t\treturn res;\n\t};\n\tfor (int i = 1; i < num; i ++) {\n\t\tif (isPalind(to_string(i)) && isPalind(toBase2(i))) {\n\t\t\tres += i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 41,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE036(int num) {\n\tint res = 0;\n\tfunction<bool(string)> isPalind = [] (string str) {\n\t\tint len = str.length();\n\t\tfor (int i = 0; i << 1 < len; i ++) {\n\t\t\tif (str[i] != str[len - i - 1]) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn true;\n\t};\n\tfunction<string(int)> toBase2 = [] (int num) {\n\t\tstring res;\n\t\twhile (num) {\n\t\t\tres += num % 2 + '0';\n\t\t\tnum >>= 1;\n\t\t}\n\t\treverse(begin(res), end(res));\n\t\treturn res;\n\t};\n\tfor (int i = 1; i < num; i ++) {\n\t\tif (isPalind(to_string(i)) && isPalind(toBase2(i))) {\n\t\t\tres += i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 36 - Double-base Palindromes\n//\tURL:\thttps://projecteuler.net/problem=36\n//\tInput:\tPE036(1000000)\n//\tOutput:\t872187\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=36",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE036.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE036/PE036.hpp"
     },
     {
       "id": 37,
@@ -600,13 +564,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "748317",
-      "file": "PE037.hpp",
+      "file": "problems/PE037/PE037.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P037.cpp",
-      "lines": 28,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE037(int num) {\n\tint res = 0, cnt = 0;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 11; cnt < num; i += 2) {\n\t\tif (isPrime(i)) {\n\t\t\tint len = to_string(i).length();\n\t\t\tfor (int j = 1; j < len; j ++) {\n\t\t\t\tif (!isPrime(i / (int)pow(10, j)) || !isPrime(i % (int)pow(10, len - j))) {\n\t\t\t\t\tgoto END;\n\t\t\t\t}\n\t\t\t}\n\t\t\tres += i;\n\t\t\tcnt ++;\n\t\t\tEND:;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 39,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE037(int num) {\n\tint res = 0, cnt = 0;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 11; cnt < num; i += 2) {\n\t\tif (isPrime(i)) {\n\t\t\tint len = to_string(i).length();\n\t\t\tfor (int j = 1; j < len; j ++) {\n\t\t\t\tif (!isPrime(i / (int)pow(10, j)) || !isPrime(i % (int)pow(10, len - j))) {\n\t\t\t\t\tgoto END;\n\t\t\t\t}\n\t\t\t}\n\t\t\tres += i;\n\t\t\tcnt ++;\n\t\t\tEND:;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 37 - Truncatable Primes\n//\tURL:\thttps://projecteuler.net/problem=37\n//\tInput:\tPE037(11)\n//\tOutput:\t748317\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=37",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE037.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE037/PE037.hpp"
     },
     {
       "id": 38,
@@ -616,13 +579,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "932718654",
-      "file": "PE038.hpp",
+      "file": "problems/PE038/PE038.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P038.cpp",
-      "lines": 18,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE038() {\n\tint res = 0, len = pow(10, 9 >> 1);\n\tfor (int i = 1; i < len; i ++) {\n\t\tint val = 0;\n\t\tfor (int j = 1; to_string(val).length() < 9; j ++) {\n\t\t\tval = val * (int)pow(10, to_string(i * j).length()) + i * j;\n\t\t}\n\t\tstring str = to_string(val);\n\t\tsort(begin(str), end(str));\n\t\tif (str == \"123456789\") {\n\t\t\tres = max(res, val);\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 29,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE038() {\n\tint res = 0, len = pow(10, 9 >> 1);\n\tfor (int i = 1; i < len; i ++) {\n\t\tint val = 0;\n\t\tfor (int j = 1; to_string(val).length() < 9; j ++) {\n\t\t\tval = val * (int)pow(10, to_string(i * j).length()) + i * j;\n\t\t}\n\t\tstring str = to_string(val);\n\t\tsort(begin(str), end(str));\n\t\tif (str == \"123456789\") {\n\t\t\tres = max(res, val);\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 38 - Pandigital Multiples\n//\tURL:\thttps://projecteuler.net/problem=38\n//\tInput:\tPE038()\n//\tOutput:\t932718654\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=38",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE038.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE038/PE038.hpp"
     },
     {
       "id": 39,
@@ -632,13 +594,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "840",
-      "file": "PE039.hpp",
+      "file": "problems/PE039/PE039.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P039.cpp",
-      "lines": 24,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE039(int num) {\n\tint res = 0, mx = 0;\n\tvector<int> cnt(num + 1);\n\tfor (int m = 2; m * m <= num; m ++) {\n\t\tfor (int n = 1 + (m & 1); n < m; n ++) {\n\t\t\tif (__gcd(n, m) == 1) {\n\t\t\t\tint s = m * (m + n) * 2;\n\t\t\t\tfor (int mul = 1; s * mul <= num; mul ++) {\n\t\t\t\t\tcnt[s * mul] ++;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tfor (int i = 12; i <= num; i ++) {\n\t\tif (cnt[i] > mx) {\n\t\t\tmx = cnt[i];\n\t\t\tres = i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 35,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE039(int num) {\n\tint res = 0, mx = 0;\n\tvector<int> cnt(num + 1);\n\tfor (int m = 2; m * m <= num; m ++) {\n\t\tfor (int n = 1 + (m & 1); n < m; n ++) {\n\t\t\tif (__gcd(n, m) == 1) {\n\t\t\t\tint s = m * (m + n) * 2;\n\t\t\t\tfor (int mul = 1; s * mul <= num; mul ++) {\n\t\t\t\t\tcnt[s * mul] ++;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tfor (int i = 12; i <= num; i ++) {\n\t\tif (cnt[i] > mx) {\n\t\t\tmx = cnt[i];\n\t\t\tres = i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 39 - Integer Right Triangles\n//\tURL:\thttps://projecteuler.net/problem=39\n//\tInput:\tPE039(1000)\n//\tOutput:\t840\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=39",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE039.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE039/PE039.hpp"
     },
     {
       "id": 40,
@@ -648,13 +609,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "210",
-      "file": "PE040.hpp",
+      "file": "problems/PE040/PE040.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P040.cpp",
-      "lines": 15,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE040(vector<int> pos) {\n\tint res = 1;\n\tstring str;\n\tsort(begin(pos), end(pos));\n\tfor (int i = 1; str.length() < pos.back(); i ++) {\n\t\tstr += to_string(i);\n\t}\n\tfor (int x: pos) {\n\t\tres *= str[x - 1] - '0';\n\t}\n\treturn res;\n}",
+      "lines": 26,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE040(vector<int> pos) {\n\tint res = 1;\n\tstring str;\n\tsort(begin(pos), end(pos));\n\tfor (int i = 1; str.length() < pos.back(); i ++) {\n\t\tstr += to_string(i);\n\t}\n\tfor (int x: pos) {\n\t\tres *= str[x - 1] - '0';\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 40 - Champernowne's Constant\n//\tURL:\thttps://projecteuler.net/problem=40\n//\tInput:\tPE040(PE040_vi)\n//\tOutput:\t210\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=40",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE040.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE040/PE040.hpp"
     },
     {
       "id": 41,
@@ -664,13 +624,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "7652413",
-      "file": "PE041.hpp",
+      "file": "problems/PE041/PE041.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P041.cpp",
-      "lines": 25,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE041() {\n\tint res = 0;\n\tstring str = \"123456789\";\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 1; i < 10; i ++) {\n\t\tstring s = str.substr(0, i);\n\t\tdo {\n\t\t\tint num = stoi(s);\n\t\t\tif (isPrime(num)) {\n\t\t\t\tres = max(res, num);\n\t\t\t}\n\t\t} while (next_permutation(begin(s), end(s)));\n\t}\n\treturn res;\n}",
+      "lines": 36,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE041() {\n\tint res = 0;\n\tstring str = \"123456789\";\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 1; i < 10; i ++) {\n\t\tstring s = str.substr(0, i);\n\t\tdo {\n\t\t\tint num = stoi(s);\n\t\t\tif (isPrime(num)) {\n\t\t\t\tres = max(res, num);\n\t\t\t}\n\t\t} while (next_permutation(begin(s), end(s)));\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 41 - Pandigital Prime\n//\tURL:\thttps://projecteuler.net/problem=41\n//\tInput:\tPE041()\n//\tOutput:\t7652413\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=41",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE041.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE041/PE041.hpp"
     },
     {
       "id": 42,
@@ -680,13 +639,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "162",
-      "file": "PE042.hpp",
-      "inputFile": "PE042.txt",
-      "oldVersionFile": "old_version/P042.cpp",
-      "lines": 22,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE042() {\n\tfreopen(\"PE042.txt\", \"r\", stdin);\n\tint res = 0;\n\tstring str;\n\tfunction<bool(int)> isTriangle = [] (int num) {\n\t\tint idx = sqrt(num << 1);\n\t\treturn idx * (idx + 1) >> 1 == num;\n\t};\n\twhile (getline(cin, str, ',')) {\n\t\tstr = str.substr(1, str.length() - 2);\n\t\tint sum = 0;\n\t\tfor (char ch: str) {\n\t\t\tsum += ch - 'A' + 1;\n\t\t}\n\t\tres += isTriangle(sum);\n\t}\n\tcin.clear();\n\treturn res;\n}",
+      "file": "problems/PE042/PE042.hpp",
+      "inputFile": "problems/PE042/PE042.txt",
+      "lines": 33,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE042() {\n\tfreopen(\"problems/PE042/PE042.txt\", \"r\", stdin);\n\tint res = 0;\n\tstring str;\n\tfunction<bool(int)> isTriangle = [] (int num) {\n\t\tint idx = sqrt(num << 1);\n\t\treturn idx * (idx + 1) >> 1 == num;\n\t};\n\twhile (getline(cin, str, ',')) {\n\t\tstr = str.substr(1, str.length() - 2);\n\t\tint sum = 0;\n\t\tfor (char ch: str) {\n\t\t\tsum += ch - 'A' + 1;\n\t\t}\n\t\tres += isTriangle(sum);\n\t}\n\tcin.clear();\n\treturn res;\n}\n\n//\tTitle:\tProblem 42 - Coded Triangle Numbers\n//\tURL:\thttps://projecteuler.net/problem=42\n//\tInput:\tPE042()\n//\tOutput:\t162\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=42",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE042.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE042/PE042.hpp"
     },
     {
       "id": 43,
@@ -696,13 +654,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "16695334890",
-      "file": "PE043.hpp",
+      "file": "problems/PE043/PE043.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P043.cpp",
-      "lines": 19,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE043() {\n\tlong long res = 0;\n\tvector<int> lst = {1, 2, 3, 5, 7, 11, 13, 17};\n\tstring s = \"0123456789\";\n\tint len = lst.size();\n\tdo {\n\t\tfor (int i = 1; i < len; i ++) {\n\t\t\tif (stoi(s.substr(i, 3)) % lst[i]) {\n\t\t\t\tgoto END;\n\t\t\t}\n\t\t}\n\t\tres += stoll(s);\n\t\tEND:;\n\t} while (next_permutation(begin(s), end(s)));\n\treturn res;\n}",
+      "lines": 30,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE043() {\n\tlong long res = 0;\n\tvector<int> lst = {1, 2, 3, 5, 7, 11, 13, 17};\n\tstring s = \"0123456789\";\n\tint len = lst.size();\n\tdo {\n\t\tfor (int i = 1; i < len; i ++) {\n\t\t\tif (stoi(s.substr(i, 3)) % lst[i]) {\n\t\t\t\tgoto END;\n\t\t\t}\n\t\t}\n\t\tres += stoll(s);\n\t\tEND:;\n\t} while (next_permutation(begin(s), end(s)));\n\treturn res;\n}\n\n//\tTitle:\tProblem 43 - Sub-string Divisibility\n//\tURL:\thttps://projecteuler.net/problem=43\n//\tInput:\tPE043()\n//\tOutput:\t16695334890\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=43",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE043.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE043/PE043.hpp"
     },
     {
       "id": 44,
@@ -712,13 +669,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "5482660",
-      "file": "PE044.hpp",
+      "file": "problems/PE044/PE044.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P044.cpp",
-      "lines": 18,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE044() {\n\tfunction<bool(int)> isPentagon = [] (int num) {\n\t\tint idx = (sqrt(num * 24 + 1) + 1) / 6;\n\t\treturn idx * (idx * 3 - 1) >> 1 == num;\n\t};\n\tfor (int i = 1; ; i ++) {\n\t\tfor (int j = i - 1; j > 0; j --) {\n\t\t\tint x = i * (i * 3 - 1) / 2, y = j * (j * 3 - 1) / 2;\n\t\t\tif (isPentagon(x + y) && isPentagon(x - y)) {\n\t\t\t\treturn x - y;\n\t\t\t}\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 29,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE044() {\n\tfunction<bool(int)> isPentagon = [] (int num) {\n\t\tint idx = (sqrt(num * 24 + 1) + 1) / 6;\n\t\treturn idx * (idx * 3 - 1) >> 1 == num;\n\t};\n\tfor (int i = 1; ; i ++) {\n\t\tfor (int j = i - 1; j > 0; j --) {\n\t\t\tint x = i * (i * 3 - 1) / 2, y = j * (j * 3 - 1) / 2;\n\t\t\tif (isPentagon(x + y) && isPentagon(x - y)) {\n\t\t\t\treturn x - y;\n\t\t\t}\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 44 - Pentagon Numbers\n//\tURL:\thttps://projecteuler.net/problem=44\n//\tInput:\tPE044()\n//\tOutput:\t5482660\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=44",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE044.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE044/PE044.hpp"
     },
     {
       "id": 45,
@@ -728,13 +684,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "1533776805",
-      "file": "PE045.hpp",
+      "file": "problems/PE045/PE045.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P045.cpp",
-      "lines": 20,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE045(int num) {\n\tfunction<bool(long long)> isPentagon = [] (long long num) {\n\t\tlong long idx = (sqrt(num * 24 + 1) + 1) / 6;\n\t\treturn idx * (idx * 3 - 1) >> 1 == num;\n\t};\n\tfunction<bool(long long)> isHexagon = [] (long long num) {\n\t\tlong long idx = (sqrt(num * 8 + 1) + 1) / 4;\n\t\treturn idx * (idx * 2 - 1) == num;\n\t};\n\tfor (long long idx = num + 1; ; idx ++) {\n\t\tlong long val = idx * (idx + 1) >> 1;\n\t\tif (isPentagon(val) && isHexagon(val)) {\n\t\t\treturn val;\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 31,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE045(int num) {\n\tfunction<bool(long long)> isPentagon = [] (long long num) {\n\t\tlong long idx = (sqrt(num * 24 + 1) + 1) / 6;\n\t\treturn idx * (idx * 3 - 1) >> 1 == num;\n\t};\n\tfunction<bool(long long)> isHexagon = [] (long long num) {\n\t\tlong long idx = (sqrt(num * 8 + 1) + 1) / 4;\n\t\treturn idx * (idx * 2 - 1) == num;\n\t};\n\tfor (long long idx = num + 1; ; idx ++) {\n\t\tlong long val = idx * (idx + 1) >> 1;\n\t\tif (isPentagon(val) && isHexagon(val)) {\n\t\t\treturn val;\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 45 - Triangular, Pentagonal, and Hexagonal\n//\tURL:\thttps://projecteuler.net/problem=45\n//\tInput:\tPE045(285)\n//\tOutput:\t1533776805\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=45",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE045.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE045/PE045.hpp"
     },
     {
       "id": 46,
@@ -744,13 +699,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "5777",
-      "file": "PE046.hpp",
+      "file": "problems/PE046/PE046.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P046.cpp",
-      "lines": 29,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE046() {\n\tvector<int> primes = {2};\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 3; ; i += 2) {\n\t\tif (isPrime(i)) {\n\t\t\tprimes.push_back(i);\n\t\t} else {\n\t\t\tfor (int prime: primes) {\n\t\t\t\tint val = sqrt((i - prime) >> 1);\n\t\t\t\tif (val * val * 2 + prime == i) {\n\t\t\t\t\tgoto END;\n\t\t\t\t}\n\t\t\t}\n\t\t\treturn i;\n\t\t\tEND:;\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 40,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE046() {\n\tvector<int> primes = {2};\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 3; ; i += 2) {\n\t\tif (isPrime(i)) {\n\t\t\tprimes.push_back(i);\n\t\t} else {\n\t\t\tfor (int prime: primes) {\n\t\t\t\tint val = sqrt((i - prime) >> 1);\n\t\t\t\tif (val * val * 2 + prime == i) {\n\t\t\t\t\tgoto END;\n\t\t\t\t}\n\t\t\t}\n\t\t\treturn i;\n\t\t\tEND:;\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 46 - Goldbach's Other Conjecture\n//\tURL:\thttps://projecteuler.net/problem=46\n//\tInput:\tPE046()\n//\tOutput:\t5777\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=46",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE046.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE046/PE046.hpp"
     },
     {
       "id": 47,
@@ -760,13 +714,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "134043",
-      "file": "PE047.hpp",
+      "file": "problems/PE047/PE047.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P047.cpp",
-      "lines": 30,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE047(int num) {\n\tint cur = 0;\n\tfunction<int(int)> getDifDiv = [] (int num) {\n\t\tint res = 0;\n\t\tfor (int i = 2; i * i <= num; i += 1 + (i != 2)) {\n\t\t\tif (!(num % i)) {\n\t\t\t\tres ++;\n\t\t\t\twhile (!(num % i)) {\n\t\t\t\t\tnum /= i;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tres += num != 1;\n\t\treturn res;\n\t};\n\tfor (int i = 2; ; i ++) {\n\t\tif (getDifDiv(i) == num) {\n\t\t\tcur ++;\n\t\t\tif (cur == num) {\n\t\t\t\treturn i - num + 1;\n\t\t\t}\n\t\t} else {\n\t\t\tcur = 0;\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 41,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE047(int num) {\n\tint cur = 0;\n\tfunction<int(int)> getDifDiv = [] (int num) {\n\t\tint res = 0;\n\t\tfor (int i = 2; i * i <= num; i += 1 + (i != 2)) {\n\t\t\tif (!(num % i)) {\n\t\t\t\tres ++;\n\t\t\t\twhile (!(num % i)) {\n\t\t\t\t\tnum /= i;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tres += num != 1;\n\t\treturn res;\n\t};\n\tfor (int i = 2; ; i ++) {\n\t\tif (getDifDiv(i) == num) {\n\t\t\tcur ++;\n\t\t\tif (cur == num) {\n\t\t\t\treturn i - num + 1;\n\t\t\t}\n\t\t} else {\n\t\t\tcur = 0;\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 47 - Distinct Primes Factors\n//\tURL:\thttps://projecteuler.net/problem=47\n//\tInput:\tPE047(4)\n//\tOutput:\t134043\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=47",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE047.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE047/PE047.hpp"
     },
     {
       "id": 48,
@@ -776,13 +729,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "9110846700",
-      "file": "PE048.hpp",
+      "file": "problems/PE048/PE048.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 32,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE048(int num, int last) {\n\tlong long res = 0, powLast = pow(10, last);\n\tfunction<long long(long long, long long, long long)> mulMod = [] (long long a, long long b, long long mod) {\n\t\tlong long res = 0;\n\t\twhile (b) {\n\t\t\tif (b & 1) {\n\t\t\t\tres = (res + a) % mod;\n\t\t\t}\n\t\t\ta = (a << 1) % mod;\n\t\t\tb >>= 1;\n\t\t}\n\t\treturn res;\n\t};\n\tfunction<long long(long long, long long, long long)> powMod = [&] (long long base, long long exp, long long mod) {\n\t\tlong long res = 1;\n\t\twhile (exp) {\n\t\t\tif (exp & 1) {\n\t\t\t\tres = mulMod(res, base, mod);\n\t\t\t}\n\t\t\tbase = mulMod(base, base, mod);\n\t\t\texp >>= 1;\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 1; i <= num; i ++) {\n\t\tres = (res + powMod(i, i, powLast)) % powLast;\n\t}\n\treturn res;\n}",
+      "lines": 43,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE048(int num, int last) {\n\tlong long res = 0, powLast = pow(10, last);\n\tfunction<long long(long long, long long, long long)> mulMod = [] (long long a, long long b, long long mod) {\n\t\tlong long res = 0;\n\t\twhile (b) {\n\t\t\tif (b & 1) {\n\t\t\t\tres = (res + a) % mod;\n\t\t\t}\n\t\t\ta = (a << 1) % mod;\n\t\t\tb >>= 1;\n\t\t}\n\t\treturn res;\n\t};\n\tfunction<long long(long long, long long, long long)> powMod = [&] (long long base, long long exp, long long mod) {\n\t\tlong long res = 1;\n\t\twhile (exp) {\n\t\t\tif (exp & 1) {\n\t\t\t\tres = mulMod(res, base, mod);\n\t\t\t}\n\t\t\tbase = mulMod(base, base, mod);\n\t\t\texp >>= 1;\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 1; i <= num; i ++) {\n\t\tres = (res + powMod(i, i, powLast)) % powLast;\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 48 - Self Powers\n//\tURL:\thttps://projecteuler.net/problem=48\n//\tInput:\tPE048(1000, 10)\n//\tOutput:\t9110846700\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=48",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE048.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE048/PE048.hpp"
     },
     {
       "id": 49,
@@ -792,13 +744,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "296962999629",
-      "file": "PE049.hpp",
+      "file": "problems/PE049/PE049.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P049.cpp",
-      "lines": 42,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE049(int num) {\n\tstring res;\n\tunordered_map<int, bool> check;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 1001; i < num; i += 2) {\n\t\tif (!check[i] && isPrime(i)) {\n\t\t\tvector<int> lst = {i};\n\t\t\tstring s = to_string(i);\n\t\t\twhile (next_permutation(begin(s), end(s))) {\n\t\t\t\tint val = stoi(s);\n\t\t\t\tif (isPrime(val)) {\n\t\t\t\t\tlst.push_back(val);\n\t\t\t\t}\n\t\t\t}\n\t\t\tint len = lst.size();\n\t\t\tsort(begin(lst), end(lst));\n\t\t\tfor (int x = 0; x < len; x ++) {\n\t\t\t\tfor (int y = x + 1; y < len; y ++) {\n\t\t\t\t\tfor (int z = y + 1; z < len; z ++) {\n\t\t\t\t\t\tif (lst[z] - lst[y] == lst[y] - lst[x]) {\n\t\t\t\t\t\t\tres = to_string(lst[x]) + to_string(lst[y]) + to_string(lst[z]);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tfor (int x: lst) {\n\t\t\t\tcheck[x] = true;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 53,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE049(int num) {\n\tstring res;\n\tunordered_map<int, bool> check;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 1001; i < num; i += 2) {\n\t\tif (!check[i] && isPrime(i)) {\n\t\t\tvector<int> lst = {i};\n\t\t\tstring s = to_string(i);\n\t\t\twhile (next_permutation(begin(s), end(s))) {\n\t\t\t\tint val = stoi(s);\n\t\t\t\tif (isPrime(val)) {\n\t\t\t\t\tlst.push_back(val);\n\t\t\t\t}\n\t\t\t}\n\t\t\tint len = lst.size();\n\t\t\tsort(begin(lst), end(lst));\n\t\t\tfor (int x = 0; x < len; x ++) {\n\t\t\t\tfor (int y = x + 1; y < len; y ++) {\n\t\t\t\t\tfor (int z = y + 1; z < len; z ++) {\n\t\t\t\t\t\tif (lst[z] - lst[y] == lst[y] - lst[x]) {\n\t\t\t\t\t\t\tres = to_string(lst[x]) + to_string(lst[y]) + to_string(lst[z]);\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t\tfor (int x: lst) {\n\t\t\t\tcheck[x] = true;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 49 - Prime Permutations\n//\tURL:\thttps://projecteuler.net/problem=49\n//\tInput:\tPE049(10000)\n//\tOutput:\t296962999629\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=49",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE049.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE049/PE049.hpp"
     },
     {
       "id": 50,
@@ -808,13 +759,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "997651",
-      "file": "PE050.hpp",
+      "file": "problems/PE050/PE050.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P050.cpp",
-      "lines": 33,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE050(int num) {\n\tint res = 0, mx = 0;\n\tfunction<vector<int>(int)> sievePrime = [&] (int num) {\n\t\tvector<int> res;\n\t\tvector<bool> sieve(num);\n\t\tfor (long long i = 2; i < num; i += 1 + (i != 2)) {\n\t\t\tif (!sieve[i]) {\n\t\t\t\tres.push_back(i);\n\t\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\t\tsieve[j] = true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> primes = sievePrime(num), prefix = primes;\n\tint len = primes.size();\n\tfor (int i = 1; i < len; i ++) {\n\t\tprefix[i] += prefix[i - 1];\n\t}\n\tfor (int to = 0; to < len; to ++) {\n\t\tfor (int from = to - mx - 1; from >= 0 && prefix[to] - prefix[from] <= num; from --) {\n\t\t\tif (to - from > mx && binary_search(begin(primes), end(primes), prefix[to] - prefix[from])) {\n\t\t\t\tmx = to - from;\n\t\t\t\tres = prefix[to] - prefix[from];\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 44,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE050(int num) {\n\tint res = 0, mx = 0;\n\tfunction<vector<int>(int)> sievePrime = [&] (int num) {\n\t\tvector<int> res;\n\t\tvector<bool> sieve(num);\n\t\tfor (long long i = 2; i < num; i += 1 + (i != 2)) {\n\t\t\tif (!sieve[i]) {\n\t\t\t\tres.push_back(i);\n\t\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\t\tsieve[j] = true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> primes = sievePrime(num), prefix = primes;\n\tint len = primes.size();\n\tfor (int i = 1; i < len; i ++) {\n\t\tprefix[i] += prefix[i - 1];\n\t}\n\tfor (int to = 0; to < len; to ++) {\n\t\tfor (int from = to - mx - 1; from >= 0 && prefix[to] - prefix[from] <= num; from --) {\n\t\t\tif (to - from > mx && binary_search(begin(primes), end(primes), prefix[to] - prefix[from])) {\n\t\t\t\tmx = to - from;\n\t\t\t\tres = prefix[to] - prefix[from];\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 50 - Consecutive Prime Sum\n//\tURL:\thttps://projecteuler.net/problem=50\n//\tInput:\tPE050(1000000)\n//\tOutput:\t997651\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=50",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE050.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE050/PE050.hpp"
     },
     {
       "id": 51,
@@ -824,13 +774,12 @@ window.EULER_DATA = {
       "status": "need_improve",
       "note": "NEED IMPROVE",
       "answer": null,
-      "file": "PE051.hpp",
+      "file": "problems/PE051/PE051.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P051.cpp",
-      "lines": 43,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE051(int num) {\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 2; ; i += 1 + (i != 2)) {\n\t\tif (isPrime(i)) {\n\t\t\tvector<int> pos[10];\n\t\t\tstring s = to_string(i);\n\t\t\tint len = s.length();\n\t\t\tfor (int i = 0; i < len; i ++) {\n\t\t\t\tpos[s[i] - '0'].push_back(i);\n\t\t\t}\n\t\t\tfor (int j = 0; j < 10; j ++) {\n\t\t\t\tif (pos[j].size()) {\n\t\t\t\t\tint cnt = 0;\n\t\t\t\t\tfor (int k = 0; k < 10; k ++) {\n\t\t\t\t\t\tif (j != k) {\n\t\t\t\t\t\t\tstring t = s;\n\t\t\t\t\t\t\tfor (int x: pos[j]) {\n\t\t\t\t\t\t\t\tt[x] = k + '0';\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif (isPrime(stoi(t))) {\n\t\t\t\t\t\t\t\tcnt ++;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tif (cnt == num) {\n\t\t\t\t\t\treturn i;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 54,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE051(int num) {\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 2; ; i += 1 + (i != 2)) {\n\t\tif (isPrime(i)) {\n\t\t\tvector<int> pos[10];\n\t\t\tstring s = to_string(i);\n\t\t\tint len = s.length();\n\t\t\tfor (int i = 0; i < len; i ++) {\n\t\t\t\tpos[s[i] - '0'].push_back(i);\n\t\t\t}\n\t\t\tfor (int j = 0; j < 10; j ++) {\n\t\t\t\tif (pos[j].size()) {\n\t\t\t\t\tint cnt = 0;\n\t\t\t\t\tfor (int k = 0; k < 10; k ++) {\n\t\t\t\t\t\tif (j != k) {\n\t\t\t\t\t\t\tstring t = s;\n\t\t\t\t\t\t\tfor (int x: pos[j]) {\n\t\t\t\t\t\t\t\tt[x] = k + '0';\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\tif (isPrime(stoi(t))) {\n\t\t\t\t\t\t\t\tcnt ++;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t\tif (cnt == num) {\n\t\t\t\t\t\treturn i;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 51 - Prime Digit Replacements\n//\tURL:\thttps://projecteuler.net/problem=51\n//\tInput:\tPE051(8)\n//\tOutput:\tN/A\n//\tStatus:\tNeed Improve\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=51",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE051.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE051/PE051.hpp"
     },
     {
       "id": 52,
@@ -840,13 +789,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "142857",
-      "file": "PE052.hpp",
+      "file": "problems/PE052/PE052.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P052.cpp",
-      "lines": 19,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE052(int num) {\n\tfor (int i = 1; ; i ++) {\n\t\tstring s = to_string(i);\n\t\tsort(begin(s), end(s));\n\t\tfor (int mul = 2; mul <= num; mul ++) {\n\t\t\tstring t = to_string(i * mul);\n\t\t\tsort(begin(t), end(t));\n\t\t\tif (s != t) {\n\t\t\t\tgoto END;\n\t\t\t}\n\t\t}\n\t\treturn i;\n\t\tEND:;\n\t}\n\treturn -1;\n}",
+      "lines": 30,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE052(int num) {\n\tfor (int i = 1; ; i ++) {\n\t\tstring s = to_string(i);\n\t\tsort(begin(s), end(s));\n\t\tfor (int mul = 2; mul <= num; mul ++) {\n\t\t\tstring t = to_string(i * mul);\n\t\t\tsort(begin(t), end(t));\n\t\t\tif (s != t) {\n\t\t\t\tgoto END;\n\t\t\t}\n\t\t}\n\t\treturn i;\n\t\tEND:;\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 52 - Permuted Multiples\n//\tURL:\thttps://projecteuler.net/problem=52\n//\tInput:\tPE052(6)\n//\tOutput:\t142857\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=52",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE052.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE052/PE052.hpp"
     },
     {
       "id": 53,
@@ -856,13 +804,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "4075",
-      "file": "PE053.hpp",
+      "file": "problems/PE053/PE053.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P053.cpp",
-      "lines": 18,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE053(int num, int range) {\n\tint res = 0;\n\tvector<vector<int>> pascal(num + 1);\n\tfor (int i = 0; i <= num; i ++) {\n\t\tfor (int j = 0; j <= i; j ++) {\n\t\t\tif (!j || i == j) {\n\t\t\t\tpascal[i].push_back(1);\n\t\t\t} else {\n\t\t\t\tpascal[i].push_back(min(pascal[i - 1][j - 1] + pascal[i - 1][j], range + 1));\n\t\t\t\tres += pascal[i].back() > range;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 29,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE053(int num, int range) {\n\tint res = 0;\n\tvector<vector<int>> pascal(num + 1);\n\tfor (int i = 0; i <= num; i ++) {\n\t\tfor (int j = 0; j <= i; j ++) {\n\t\t\tif (!j || i == j) {\n\t\t\t\tpascal[i].push_back(1);\n\t\t\t} else {\n\t\t\t\tpascal[i].push_back(min(pascal[i - 1][j - 1] + pascal[i - 1][j], range + 1));\n\t\t\t\tres += pascal[i].back() > range;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 53 - Combinatoric Selections\n//\tURL:\thttps://projecteuler.net/problem=53\n//\tInput:\tPE053(100, 1000000)\n//\tOutput:\t4075\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=53",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE053.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE053/PE053.hpp"
     },
     {
       "id": 54,
@@ -872,13 +819,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "DEFINE MORE FUNCTION",
       "answer": "376",
-      "file": "PE054.hpp",
-      "inputFile": "PE054.txt",
-      "oldVersionFile": "old_version/P054.cpp",
-      "lines": 130,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE054() {\n\tfreopen(\"PE054.txt\", \"r\", stdin);\n\tunordered_map<char, int> val = {{'2', 1}, {'3', 2}, {'4', 3}, {'5', 4}, {'6', 5}, {'7', 6}, {'8', 7}, {'9', 8}, {'T', 9}, {'J', 10}, {'Q', 11}, {'K', 12}, {'A', 13}},\n\t\tsuit = {{'S', 1}, {'C', 2}, {'D', 3}, {'H', 4}};\n\tint res = 0;\n\tstring s;\n\tfunction<bool(vector<pair<int, int>>)> isHighCard = [] (vector<pair<int, int>> hand) {\n\t\treturn true;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isOnePair = [] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\tint cnt = 0;\n\t\tfor (int i = 1; i < 5; i ++) {\n\t\t\tcnt += hand[i].first == hand[i - 1].first;\n\t\t}\n\t\treturn cnt == 1;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isTwoPairs = [] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\treturn (hand[0].first == hand[1].first && (hand[2].first == hand[3].first || hand[3].first == hand[4].first))\n\t\t\t|| (hand[1].first == hand[2].first && hand[3].first == hand[4].first);\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isThreeOfAKind = [&] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\treturn hand[0].first == hand[2].first || hand[1].first == hand[3].first || hand[2].first == hand[4].first;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isStraight = [&] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\tfor (int i = 1; i < 5; i ++) {\n\t\t\tif (hand[i].first != hand[0].first + i) {\n\t\t\t\tif (i == 4 && hand[i].first - 12 == hand[0].first) {\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn true;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isFlush = [&] (vector<pair<int, int>> hand) {\n\t\tfor (int i = 1; i < 5; i ++) {\n\t\t\tif (hand[i].second != hand[0].second) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn true;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isFullHouse = [&] (vector<pair<int, int>> hand) {\n\t\treturn isThreeOfAKind(hand) && isOnePair(hand);\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isFourOfAKind = [] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\treturn hand[0].first == hand[3].first || hand[1].first == hand[4].first;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isStraightFlush = [&] (vector<pair<int, int>> hand) {\n\t\treturn isStraight(hand) && isFlush(hand);\n\t};\n\tfunction<bool(vector<pair<int, int>>, vector<pair<int, int>>)> greaterHighCard = [&] (vector<pair<int, int>> p1, vector<pair<int, int>> p2) {\n\t\tsort(begin(p1), end(p1), greater<pair<int, int>>());\n\t\tsort(begin(p2), end(p2), greater<pair<int, int>>());\n\t\tint len = p1.size();\n\t\tfor (int i = 0; i < len; i ++) {\n\t\t\tif (p1[i].first > p2[i].first) {\n\t\t\t\treturn true;\n\t\t\t} else if (p1[i].first < p2[i].first) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t};\n\tfunction<bool(vector<pair<int, int>>, vector<pair<int, int>>)> greaterOnePair = [&] (vector<pair<int, int>> p1, vector<pair<int, int>> p2) {\n\t\tsort(begin(p1), end(p1), greater<pair<int, int>>());\n\t\tsort(begin(p2), end(p2), greater<pair<int, int>>());\n\t\tvector<pair<int, int>> high1, high2;\n\t\tint pair1, pair2;\n\t\tfor (int i = 0; i < 5; i ++) {\n\t\t\tif (high1.size() && p1[i].first == high1.back().first) {\n\t\t\t\thigh1.pop_back();\n\t\t\t\tpair1 = p1[i].first;\n\t\t\t} else {\n\t\t\t\thigh1.push_back({p1[i].first, 1});\n\t\t\t}\n\t\t\tif (high2.size() && p2[i].first == high2.back().first) {\n\t\t\t\thigh2.pop_back();\n\t\t\t\tpair2 = p2[i].first;\n\t\t\t} else {\n\t\t\t\thigh2.push_back({p2[i].first, 1});\n\t\t\t}\n\t\t}\n\t\tif (pair1 > pair2) {\n\t\t\treturn true;\n\t\t} else if (pair1 == pair2) {\n\t\t\treturn greaterHighCard(high1, high2);\n\t\t}\n\t\treturn false;\n\t};\n\twhile (cin >> s) {\n\t\tvector<pair<int, int>> p1 = {{val[s[0]], suit[s[1]]}}, p2;\n\t\tfor (int i = 1; i < 5; i ++) {\n\t\t\tcin >> s;\n\t\t\tp1.push_back({val[s[0]], suit[s[1]]});\n\t\t}\n\t\tfor (int i = 0; i < 5; i ++) {\n\t\t\tcin >> s;\n\t\t\tp2.push_back({val[s[0]], suit[s[1]]});\n\t\t}\n\t\tvector<bool> L = {isStraightFlush(p1), isFourOfAKind(p1), isFullHouse(p1), isFlush(p1), isStraight(p1), isThreeOfAKind(p1), isTwoPairs(p1), isOnePair(p1), isHighCard(p1)},\n\t\t\tR = {isStraightFlush(p2), isFourOfAKind(p2), isFullHouse(p2), isFlush(p2), isStraight(p2), isThreeOfAKind(p2), isTwoPairs(p2), isOnePair(p2), isHighCard(p2)};\n\t\tfor (int i = 0; i < 9; i ++) {\n\t\t\tif (L[i] && R[i]) {\n\t\t\t\tswitch (i) {\n\t\t\t\t\tcase 7:\n\t\t\t\t\t\tres += greaterOnePair(p1, p2);\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tcase 8:\n\t\t\t\t\t\tres += greaterHighCard(p1, p2);\n\t\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t\tbreak;\n\t\t\t} else if (L[i] || R[i]) {\n\t\t\t\tres += L[i];\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\tcin.clear();\n\treturn res;\n}",
+      "file": "problems/PE054/PE054.hpp",
+      "inputFile": "problems/PE054/PE054.txt",
+      "lines": 141,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE054() {\n\tfreopen(\"problems/PE054/PE054.txt\", \"r\", stdin);\n\tunordered_map<char, int> val = {{'2', 1}, {'3', 2}, {'4', 3}, {'5', 4}, {'6', 5}, {'7', 6}, {'8', 7}, {'9', 8}, {'T', 9}, {'J', 10}, {'Q', 11}, {'K', 12}, {'A', 13}},\n\t\tsuit = {{'S', 1}, {'C', 2}, {'D', 3}, {'H', 4}};\n\tint res = 0;\n\tstring s;\n\tfunction<bool(vector<pair<int, int>>)> isHighCard = [] (vector<pair<int, int>> hand) {\n\t\treturn true;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isOnePair = [] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\tint cnt = 0;\n\t\tfor (int i = 1; i < 5; i ++) {\n\t\t\tcnt += hand[i].first == hand[i - 1].first;\n\t\t}\n\t\treturn cnt == 1;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isTwoPairs = [] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\treturn (hand[0].first == hand[1].first && (hand[2].first == hand[3].first || hand[3].first == hand[4].first))\n\t\t\t|| (hand[1].first == hand[2].first && hand[3].first == hand[4].first);\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isThreeOfAKind = [&] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\treturn hand[0].first == hand[2].first || hand[1].first == hand[3].first || hand[2].first == hand[4].first;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isStraight = [&] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\tfor (int i = 1; i < 5; i ++) {\n\t\t\tif (hand[i].first != hand[0].first + i) {\n\t\t\t\tif (i == 4 && hand[i].first - 12 == hand[0].first) {\n\t\t\t\t\tcontinue;\n\t\t\t\t}\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn true;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isFlush = [&] (vector<pair<int, int>> hand) {\n\t\tfor (int i = 1; i < 5; i ++) {\n\t\t\tif (hand[i].second != hand[0].second) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn true;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isFullHouse = [&] (vector<pair<int, int>> hand) {\n\t\treturn isThreeOfAKind(hand) && isOnePair(hand);\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isFourOfAKind = [] (vector<pair<int, int>> hand) {\n\t\tsort(begin(hand), end(hand));\n\t\treturn hand[0].first == hand[3].first || hand[1].first == hand[4].first;\n\t};\n\tfunction<bool(vector<pair<int, int>>)> isStraightFlush = [&] (vector<pair<int, int>> hand) {\n\t\treturn isStraight(hand) && isFlush(hand);\n\t};\n\tfunction<bool(vector<pair<int, int>>, vector<pair<int, int>>)> greaterHighCard = [&] (vector<pair<int, int>> p1, vector<pair<int, int>> p2) {\n\t\tsort(begin(p1), end(p1), greater<pair<int, int>>());\n\t\tsort(begin(p2), end(p2), greater<pair<int, int>>());\n\t\tint len = p1.size();\n\t\tfor (int i = 0; i < len; i ++) {\n\t\t\tif (p1[i].first > p2[i].first) {\n\t\t\t\treturn true;\n\t\t\t} else if (p1[i].first < p2[i].first) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t};\n\tfunction<bool(vector<pair<int, int>>, vector<pair<int, int>>)> greaterOnePair = [&] (vector<pair<int, int>> p1, vector<pair<int, int>> p2) {\n\t\tsort(begin(p1), end(p1), greater<pair<int, int>>());\n\t\tsort(begin(p2), end(p2), greater<pair<int, int>>());\n\t\tvector<pair<int, int>> high1, high2;\n\t\tint pair1, pair2;\n\t\tfor (int i = 0; i < 5; i ++) {\n\t\t\tif (high1.size() && p1[i].first == high1.back().first) {\n\t\t\t\thigh1.pop_back();\n\t\t\t\tpair1 = p1[i].first;\n\t\t\t} else {\n\t\t\t\thigh1.push_back({p1[i].first, 1});\n\t\t\t}\n\t\t\tif (high2.size() && p2[i].first == high2.back().first) {\n\t\t\t\thigh2.pop_back();\n\t\t\t\tpair2 = p2[i].first;\n\t\t\t} else {\n\t\t\t\thigh2.push_back({p2[i].first, 1});\n\t\t\t}\n\t\t}\n\t\tif (pair1 > pair2) {\n\t\t\treturn true;\n\t\t} else if (pair1 == pair2) {\n\t\t\treturn greaterHighCard(high1, high2);\n\t\t}\n\t\treturn false;\n\t};\n\twhile (cin >> s) {\n\t\tvector<pair<int, int>> p1 = {{val[s[0]], suit[s[1]]}}, p2;\n\t\tfor (int i = 1; i < 5; i ++) {\n\t\t\tcin >> s;\n\t\t\tp1.push_back({val[s[0]], suit[s[1]]});\n\t\t}\n\t\tfor (int i = 0; i < 5; i ++) {\n\t\t\tcin >> s;\n\t\t\tp2.push_back({val[s[0]], suit[s[1]]});\n\t\t}\n\t\tvector<bool> L = {isStraightFlush(p1), isFourOfAKind(p1), isFullHouse(p1), isFlush(p1), isStraight(p1), isThreeOfAKind(p1), isTwoPairs(p1), isOnePair(p1), isHighCard(p1)},\n\t\t\tR = {isStraightFlush(p2), isFourOfAKind(p2), isFullHouse(p2), isFlush(p2), isStraight(p2), isThreeOfAKind(p2), isTwoPairs(p2), isOnePair(p2), isHighCard(p2)};\n\t\tfor (int i = 0; i < 9; i ++) {\n\t\t\tif (L[i] && R[i]) {\n\t\t\t\tswitch (i) {\n\t\t\t\t\tcase 7:\n\t\t\t\t\t\tres += greaterOnePair(p1, p2);\n\t\t\t\t\t\tbreak;\n\t\t\t\t\tcase 8:\n\t\t\t\t\t\tres += greaterHighCard(p1, p2);\n\t\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t\tbreak;\n\t\t\t} else if (L[i] || R[i]) {\n\t\t\t\tres += L[i];\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\tcin.clear();\n\treturn res;\n}\n\n//\tTitle:\tProblem 54 - Poker Hands\n//\tURL:\thttps://projecteuler.net/problem=54\n//\tInput:\tPE054()\n//\tOutput:\t376\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=54",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE054.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE054/PE054.hpp"
     },
     {
       "id": 55,
@@ -888,13 +834,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "249",
-      "file": "PE055.hpp",
+      "file": "problems/PE055/PE055.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P055.cpp",
-      "lines": 46,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE055(int num) {\n\tint res = 0;\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<bool(string)> isPalind = [] (string str) {\n\t\tint len = str.length();\n\t\tfor (int i = 0; i << 1 < len; i ++) {\n\t\t\tif (str[i] != str[len - i - 1]) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn true;\n\t};\n\tfor (int i = 1; i < num; i ++) {\n\t\tstring s = to_string(i);\n\t\tfor (int j = 0; j < 50; j ++) {\n\t\t\tstring t = s;\n\t\t\treverse(begin(t), end(t));\n\t\t\ts = sumBig(s, t);\n\t\t\tif (isPalind(s)) {\n\t\t\t\tgoto END;\n\t\t\t}\n\t\t}\n\t\tres ++;\n\t\tEND:;\n\t}\n\treturn res;\n}",
+      "lines": 57,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE055(int num) {\n\tint res = 0;\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<bool(string)> isPalind = [] (string str) {\n\t\tint len = str.length();\n\t\tfor (int i = 0; i << 1 < len; i ++) {\n\t\t\tif (str[i] != str[len - i - 1]) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn true;\n\t};\n\tfor (int i = 1; i < num; i ++) {\n\t\tstring s = to_string(i);\n\t\tfor (int j = 0; j < 50; j ++) {\n\t\t\tstring t = s;\n\t\t\treverse(begin(t), end(t));\n\t\t\ts = sumBig(s, t);\n\t\t\tif (isPalind(s)) {\n\t\t\t\tgoto END;\n\t\t\t}\n\t\t}\n\t\tres ++;\n\t\tEND:;\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 55 - Lychrel Numbers\n//\tURL:\thttps://projecteuler.net/problem=55\n//\tInput:\tPE055(10000)\n//\tOutput:\t249\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=55",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE055.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE055/PE055.hpp"
     },
     {
       "id": 56,
@@ -904,13 +849,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "972",
-      "file": "PE056.hpp",
+      "file": "problems/PE056/PE056.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P056.cpp",
-      "lines": 27,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE056(int num) {\n\tint res = 0;\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\tfor (int i = 1; i < num; i ++) {\n\t\tstring s = to_string(i);\n\t\tfor (int j = 1; j < num; j ++) {\n\t\t\ts = mulBig(s, i);\n\t\t\tres = max(res, accumulate(begin(s), end(s), 0) - '0' * (int)s.length());\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 38,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE056(int num) {\n\tint res = 0;\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\tfor (int i = 1; i < num; i ++) {\n\t\tstring s = to_string(i);\n\t\tfor (int j = 1; j < num; j ++) {\n\t\t\ts = mulBig(s, i);\n\t\t\tres = max(res, accumulate(begin(s), end(s), 0) - '0' * (int)s.length());\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 56 - Powerful Digit Sum\n//\tURL:\thttps://projecteuler.net/problem=56\n//\tInput:\tPE056(100)\n//\tOutput:\t972\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=56",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE056.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE056/PE056.hpp"
     },
     {
       "id": 57,
@@ -920,13 +864,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "153",
-      "file": "PE057.hpp",
+      "file": "problems/PE057/PE057.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P057.cpp",
-      "lines": 42,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE057(int expand) {\n\tint res = 0;\n\tstring num = \"1\", deno = \"2\";\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\twhile (expand --) {\n\t\tres += sumBig(num, deno).length() > deno.length();\n\t\ttie(num, deno) = make_pair(deno, sumBig(num, mulBig(deno, 2)));\n\t}\n\treturn res;\n}",
+      "lines": 53,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE057(int expand) {\n\tint res = 0;\n\tstring num = \"1\", deno = \"2\";\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\twhile (expand --) {\n\t\tres += sumBig(num, deno).length() > deno.length();\n\t\ttie(num, deno) = make_pair(deno, sumBig(num, mulBig(deno, 2)));\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 57 - Square Root Convergents\n//\tURL:\thttps://projecteuler.net/problem=57\n//\tInput:\tPE057(1000)\n//\tOutput:\t153\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=57",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE057.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE057/PE057.hpp"
     },
     {
       "id": 58,
@@ -936,13 +879,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "26241",
-      "file": "PE058.hpp",
+      "file": "problems/PE058/PE058.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P058.cpp",
-      "lines": 25,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE058(int num) {\n\tint prime = 0, sum = 1;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 1, step = 2; ; step += 2) {\n\t\tfor (int j = 0; j < 4; j ++) {\n\t\t\ti += step;\n\t\t\tsum ++;\n\t\t\tprime += isPrime(i);\n\t\t}\n\t\tif ((double)prime / sum * 100 < num) {\n\t\t\treturn step + 1;\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 36,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE058(int num) {\n\tint prime = 0, sum = 1;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 1, step = 2; ; step += 2) {\n\t\tfor (int j = 0; j < 4; j ++) {\n\t\t\ti += step;\n\t\t\tsum ++;\n\t\t\tprime += isPrime(i);\n\t\t}\n\t\tif ((double)prime / sum * 100 < num) {\n\t\t\treturn step + 1;\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 58 - Spiral Primes\n//\tURL:\thttps://projecteuler.net/problem=58\n//\tInput:\tPE058(10)\n//\tOutput:\t26241\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=58",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE058.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE058/PE058.hpp"
     },
     {
       "id": 59,
@@ -952,13 +894,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "129448",
-      "file": "PE059.hpp",
-      "inputFile": "PE059.txt",
-      "oldVersionFile": "old_version/P059.cpp",
-      "lines": 29,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE059() {\n\tfreopen(\"PE059.txt\", \"r\", stdin);\n\tstring str, cipher, special = \";:,.+[]/\\'\\\"?-!() \";\n\twhile (getline(cin, str, ',')) {\n\t\tcipher += stoi(str);\n\t}\n\tfor (char ch1 = 'a'; ch1 <= 'z'; ch1 ++) {\n\t\tfor (char ch2 = 'a'; ch2 <= 'z'; ch2 ++) {\n\t\t\tfor (char ch3 = 'a'; ch3 <= 'z'; ch3 ++) {\n\t\t\t\tstring key = {ch1, ch2, ch3}, convert = cipher;\n\t\t\t\tint len = convert.size();\n\t\t\t\tfor (int i = 0; i < len; i ++) {\n\t\t\t\t\tconvert[i] ^= key[i % 3];\n\t\t\t\t\tif (!isalnum(convert[i]) && special.find(convert[i]) == string::npos) {\n\t\t\t\t\t\tgoto END;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tcin.clear();\n\t\t\t\treturn accumulate(begin(convert), end(convert), 0);\n\t\t\t\tEND:;\n\t\t\t}\n\t\t}\n\t}\n\tcin.clear();\n\treturn -1;\n}",
+      "file": "problems/PE059/PE059.hpp",
+      "inputFile": "problems/PE059/PE059.txt",
+      "lines": 40,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE059() {\n\tfreopen(\"problems/PE059/PE059.txt\", \"r\", stdin);\n\tstring str, cipher, special = \";:,.+[]/\\'\\\"?-!() \";\n\twhile (getline(cin, str, ',')) {\n\t\tcipher += stoi(str);\n\t}\n\tfor (char ch1 = 'a'; ch1 <= 'z'; ch1 ++) {\n\t\tfor (char ch2 = 'a'; ch2 <= 'z'; ch2 ++) {\n\t\t\tfor (char ch3 = 'a'; ch3 <= 'z'; ch3 ++) {\n\t\t\t\tstring key = {ch1, ch2, ch3}, convert = cipher;\n\t\t\t\tint len = convert.size();\n\t\t\t\tfor (int i = 0; i < len; i ++) {\n\t\t\t\t\tconvert[i] ^= key[i % 3];\n\t\t\t\t\tif (!isalnum(convert[i]) && special.find(convert[i]) == string::npos) {\n\t\t\t\t\t\tgoto END;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t\tcin.clear();\n\t\t\t\treturn accumulate(begin(convert), end(convert), 0);\n\t\t\t\tEND:;\n\t\t\t}\n\t\t}\n\t}\n\tcin.clear();\n\treturn -1;\n}\n\n//\tTitle:\tProblem 59 - XOR Decryption\n//\tURL:\thttps://projecteuler.net/problem=59\n//\tInput:\tPE059()\n//\tOutput:\t129448\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=59",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE059.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE059/PE059.hpp"
     },
     {
       "id": 60,
@@ -968,13 +909,12 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE060.hpp",
+      "file": "problems/PE060/PE060.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 7,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE060() {\n\tint res = 0;\n\treturn res;\n}",
+      "lines": 18,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE060() {\n\tint res = 0;\n\treturn res;\n}\n\n//\tTitle:\tProblem 60 - Prime Pair Sets\n//\tURL:\thttps://projecteuler.net/problem=60\n//\tInput:\tPE060()\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=60",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE060.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE060/PE060.hpp"
     },
     {
       "id": 61,
@@ -984,13 +924,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "28684",
-      "file": "PE061.hpp",
+      "file": "problems/PE061/PE061.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 61,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE061(int num) {\n\tint res = 0, from = pow(10, num - 1), to = pow(10, num);\n\tvector<vector<int>> con(pow(10, num >> 1));\n\tfunction<bool(int)> isTriangle = [] (int num) {\n\t\tint idx = sqrt(num << 1);\n\t\treturn idx * (idx + 1) >> 1 == num;\n\t};\n\tfunction<bool(int)> isSquare = [] (int num) {\n\t\tint idx = sqrt(num);\n\t\treturn idx * idx == num;\n\t};\n\tfunction<bool(int)> isPentagon = [] (int num) {\n\t\tint idx = (sqrt(num * 24 + 1) + 1) / 6;\n\t\treturn idx * (idx * 3 - 1) >> 1 == num;\n\t};\n\tfunction<bool(int)> isHexagon = [] (int num) {\n\t\tint idx = (sqrt(num * 8 + 1) + 1) / 4;\n\t\treturn idx * (idx * 2 - 1) == num;\n\t};\n\tfunction<bool(int)> isHeptagon = [] (int num) {\n\t\tint idx = (sqrt(num * 40 + 9) + 3) / 10;\n\t\treturn idx * (idx * 5 - 3) >> 1 == num;\n\t};\n\tfunction<bool(int)> isOctagon = [] (int num) {\n\t\tint idx = (sqrt(num * 12 + 4) + 2) / 6;\n\t\treturn idx * (idx * 3 - 2) == num;\n\t};\n\tfor (int i = from; i < to; i ++) {\n\t\tif (isTriangle(i) || isSquare(i) || isPentagon(i) || isHexagon(i) || isHeptagon(i) || isOctagon(i)) {\n\t\t\tcon[i / (int)pow(10, num >> 1)].push_back(i % (int)pow(10, num >> 1));\n\t\t}\n\t}\n\tfrom = pow(10, (num >> 1) - 1);\n\tto = pow(10, num >> 1);\n\tfor (int i = from; i < to; i ++) {\n\t\tfor (int j: con[i]) {\n\t\t\tfor (int k: con[j]) {\n\t\t\t\tfor (int l: con[k]) {\n\t\t\t\t\tfor (int m: con[l]) {\n\t\t\t\t\t\tfor (int n: con[m]) {\n\t\t\t\t\t\t\tif (find(begin(con[n]), end(con[n]), i) != end(con[n]) && min({i, j, k, l, m, n}) == i) {\n\t\t\t\t\t\t\t\tvector<int> lst = {i * to + j, j * to + k, k * to + l, l * to + m, m * to + n, n * to + i};\n\t\t\t\t\t\t\t\tdo {\n\t\t\t\t\t\t\t\t\tif (isTriangle(lst[0]) + isSquare(lst[1]) + isPentagon(lst[2]) + isHexagon(lst[3]) + isHeptagon(lst[4]) + isOctagon(lst[5]) == 6) {\n\t\t\t\t\t\t\t\t\t\tres += accumulate(begin(lst), end(lst), 0);\n\t\t\t\t\t\t\t\t\t\tgoto END; \n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t} while (next_permutation(begin(lst), end(lst)));\n\t\t\t\t\t\t\t\tEND:;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 72,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE061(int num) {\n\tint res = 0, from = pow(10, num - 1), to = pow(10, num);\n\tvector<vector<int>> con(pow(10, num >> 1));\n\tfunction<bool(int)> isTriangle = [] (int num) {\n\t\tint idx = sqrt(num << 1);\n\t\treturn idx * (idx + 1) >> 1 == num;\n\t};\n\tfunction<bool(int)> isSquare = [] (int num) {\n\t\tint idx = sqrt(num);\n\t\treturn idx * idx == num;\n\t};\n\tfunction<bool(int)> isPentagon = [] (int num) {\n\t\tint idx = (sqrt(num * 24 + 1) + 1) / 6;\n\t\treturn idx * (idx * 3 - 1) >> 1 == num;\n\t};\n\tfunction<bool(int)> isHexagon = [] (int num) {\n\t\tint idx = (sqrt(num * 8 + 1) + 1) / 4;\n\t\treturn idx * (idx * 2 - 1) == num;\n\t};\n\tfunction<bool(int)> isHeptagon = [] (int num) {\n\t\tint idx = (sqrt(num * 40 + 9) + 3) / 10;\n\t\treturn idx * (idx * 5 - 3) >> 1 == num;\n\t};\n\tfunction<bool(int)> isOctagon = [] (int num) {\n\t\tint idx = (sqrt(num * 12 + 4) + 2) / 6;\n\t\treturn idx * (idx * 3 - 2) == num;\n\t};\n\tfor (int i = from; i < to; i ++) {\n\t\tif (isTriangle(i) || isSquare(i) || isPentagon(i) || isHexagon(i) || isHeptagon(i) || isOctagon(i)) {\n\t\t\tcon[i / (int)pow(10, num >> 1)].push_back(i % (int)pow(10, num >> 1));\n\t\t}\n\t}\n\tfrom = pow(10, (num >> 1) - 1);\n\tto = pow(10, num >> 1);\n\tfor (int i = from; i < to; i ++) {\n\t\tfor (int j: con[i]) {\n\t\t\tfor (int k: con[j]) {\n\t\t\t\tfor (int l: con[k]) {\n\t\t\t\t\tfor (int m: con[l]) {\n\t\t\t\t\t\tfor (int n: con[m]) {\n\t\t\t\t\t\t\tif (find(begin(con[n]), end(con[n]), i) != end(con[n]) && min({i, j, k, l, m, n}) == i) {\n\t\t\t\t\t\t\t\tvector<int> lst = {i * to + j, j * to + k, k * to + l, l * to + m, m * to + n, n * to + i};\n\t\t\t\t\t\t\t\tdo {\n\t\t\t\t\t\t\t\t\tif (isTriangle(lst[0]) + isSquare(lst[1]) + isPentagon(lst[2]) + isHexagon(lst[3]) + isHeptagon(lst[4]) + isOctagon(lst[5]) == 6) {\n\t\t\t\t\t\t\t\t\t\tres += accumulate(begin(lst), end(lst), 0);\n\t\t\t\t\t\t\t\t\t\tgoto END; \n\t\t\t\t\t\t\t\t\t}\n\t\t\t\t\t\t\t\t} while (next_permutation(begin(lst), end(lst)));\n\t\t\t\t\t\t\t\tEND:;\n\t\t\t\t\t\t\t}\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 61 - Cyclical Figurate Numbers\n//\tURL:\thttps://projecteuler.net/problem=61\n//\tInput:\tPE061(4)\n//\tOutput:\t28684\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=61",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE061.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE061/PE061.hpp"
     },
     {
       "id": 62,
@@ -1000,13 +939,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "MAKE RESULT MORE CORRECTLY",
       "answer": "127035954683",
-      "file": "PE062.hpp",
+      "file": "problems/PE062/PE062.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P062.cpp",
-      "lines": 16,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE062(int num) {\n\tmap<string, vector<long long>> perm;\n\tfor (long long i = 1; ; i ++) {\n\t\tlong long cube = i * i * i;\n\t\tstring s = to_string(cube);\n\t\tsort(begin(s), end(s));\n\t\tperm[s].push_back(cube);\n\t\tif (perm[s].size() == num) {\n\t\t\treturn perm[s].front();\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 27,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE062(int num) {\n\tmap<string, vector<long long>> perm;\n\tfor (long long i = 1; ; i ++) {\n\t\tlong long cube = i * i * i;\n\t\tstring s = to_string(cube);\n\t\tsort(begin(s), end(s));\n\t\tperm[s].push_back(cube);\n\t\tif (perm[s].size() == num) {\n\t\t\treturn perm[s].front();\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 62 - Cubic Permutations\n//\tURL:\thttps://projecteuler.net/problem=62\n//\tInput:\tPE062(5)\n//\tOutput:\t127035954683\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=62",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE062.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE062/PE062.hpp"
     },
     {
       "id": 63,
@@ -1016,13 +954,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "49",
-      "file": "PE063.hpp",
+      "file": "problems/PE063/PE063.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P063.cpp",
-      "lines": 20,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE063() {\n\tint res = 0;\n\tfor (int i = 1; ; i ++) {\n\t\tdouble mn = pow(10, i - 1), mx = pow(10, i);\n\t\tbool haveNew = false;\n\t\tfor (int j = 1; pow(j, i) < mx; j ++) {\n\t\t\tif (pow(j, i) >= mn) {\n\t\t\t\tres ++;\n\t\t\t\thaveNew = true;\n\t\t\t}\n\t\t}\n\t\tif (!haveNew) {\n\t\t\tbreak;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 31,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE063() {\n\tint res = 0;\n\tfor (int i = 1; ; i ++) {\n\t\tdouble mn = pow(10, i - 1), mx = pow(10, i);\n\t\tbool haveNew = false;\n\t\tfor (int j = 1; pow(j, i) < mx; j ++) {\n\t\t\tif (pow(j, i) >= mn) {\n\t\t\t\tres ++;\n\t\t\t\thaveNew = true;\n\t\t\t}\n\t\t}\n\t\tif (!haveNew) {\n\t\t\tbreak;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 63 - Powerful Digit Counts\n//\tURL:\thttps://projecteuler.net/problem=63\n//\tInput:\tPE063()\n//\tOutput:\t49\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=63",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE063.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE063/PE063.hpp"
     },
     {
       "id": 64,
@@ -1032,13 +969,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "1322",
-      "file": "PE064.hpp",
+      "file": "problems/PE064/PE064.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P064.cpp",
-      "lines": 19,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE064(int range) {\n\tint res = 0;\n\tfor (int i = 2; i <= range; i ++) {\n\t\tint root = sqrt(i), num = 0, deno = 1, a = root, cnt = 0;\n\t\tif (root * root != i) {\n\t\t\twhile (a != root << 1) {\n\t\t\t\tnum = deno * a - num;\n\t\t\t\tdeno = (i - num * num) / deno;\n\t\t\t\ta = (root + num) / deno;\n\t\t\t\tcnt ++;\n\t\t\t}\n\t\t}\n\t\tres += cnt & 1;\n\t}\n\treturn res;\n}",
+      "lines": 30,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE064(int range) {\n\tint res = 0;\n\tfor (int i = 2; i <= range; i ++) {\n\t\tint root = sqrt(i), num = 0, deno = 1, a = root, cnt = 0;\n\t\tif (root * root != i) {\n\t\t\twhile (a != root << 1) {\n\t\t\t\tnum = deno * a - num;\n\t\t\t\tdeno = (i - num * num) / deno;\n\t\t\t\ta = (root + num) / deno;\n\t\t\t\tcnt ++;\n\t\t\t}\n\t\t}\n\t\tres += cnt & 1;\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 64 - Odd Period Square Roots\n//\tURL:\thttps://projecteuler.net/problem=64\n//\tInput:\tPE064(10000)\n//\tOutput:\t1322\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=64",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE064.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE064/PE064.hpp"
     },
     {
       "id": 65,
@@ -1048,13 +984,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "272",
-      "file": "PE065.hpp",
+      "file": "problems/PE065/PE065.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P065.cpp",
-      "lines": 41,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE065(int idx) {\n\tstring num = \"2\", deno = \"1\";\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\tfor (int i = 2; i <= idx; i ++) {\n\t\tint a = !(i % 3) ? i / 3 * 2 : 1;\n\t\ttie(num, deno) = make_pair(sumBig(mulBig(num, a), deno), num);\n\t}\n\treturn accumulate(begin(num), end(num), 0) - '0' * num.length();\n}",
+      "lines": 52,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE065(int idx) {\n\tstring num = \"2\", deno = \"1\";\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\tfor (int i = 2; i <= idx; i ++) {\n\t\tint a = !(i % 3) ? i / 3 * 2 : 1;\n\t\ttie(num, deno) = make_pair(sumBig(mulBig(num, a), deno), num);\n\t}\n\treturn accumulate(begin(num), end(num), 0) - '0' * num.length();\n}\n\n//\tTitle:\tProblem 65 - Convergents of e\n//\tURL:\thttps://projecteuler.net/problem=65\n//\tInput:\tPE065(100)\n//\tOutput:\t272\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=65",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE065.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE065/PE065.hpp"
     },
     {
       "id": 66,
@@ -1064,13 +999,12 @@ window.EULER_DATA = {
       "status": "need_improve",
       "note": "NEED IMPROVE",
       "answer": null,
-      "file": "PE066.hpp",
+      "file": "problems/PE066/PE066.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P066.cpp",
-      "lines": 89,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE066(int range) {\n\tstring mx = \"0\";\n\tint res;\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\tfunction<string(string, string)> mulBig2 = [&] (string x, string y) {\n\t\tstring cnt = \"0\";\n\t\tint len = x.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tstring temp = sumBig(mulBig(y, x[i] - '0'), cnt);\n\t\t\tx[i] = temp.back();\n\t\t\ttemp.pop_back();\n\t\t\tcnt = temp == \"\" ? \"0\" : temp;\n\t\t}\n\t\tif (cnt != \"0\") {\n\t\t\tx = cnt + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<bool(string, string)> greaterBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length();\n\t\tif (lenX != lenY) {\n\t\t\treturn lenX > lenY;\n\t\t}\n\t\tfor (int i = 0; i < lenX; i ++) {\n\t\t\tif (x[i] != y[i]) {\n\t\t\t\treturn x[i] > y[i];\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t};\n\tfor (int d = 2; d <= range; d ++) {\n\t\tint sqrtD = sqrt(d);\n\t\tif (sqrtD * sqrtD != d) {\n\t\t\tint a = sqrtD, num = 0, deno = 1;\n\t\t\tvector<string> x = {\"0\", \"1\", to_string(a)}, y = {\"0\", \"0\", \"1\"};\n\t\t\twhile (true) {\n\t\t\t\tnum = deno * a - num;\n\t\t\t\tdeno = (d - num * num) / deno;\n\t\t\t\ta = (sqrtD + num) / deno;\n\t\t\t\tx[0] = x[1];\n\t\t\t\tx[1] = x[2];\n\t\t\t\tx[2] = sumBig(mulBig(x[1], a), x[0]);\n\t\t\t\ty[0] = y[1];\n\t\t\t\ty[1] = y[2];\n\t\t\t\ty[2] = sumBig(mulBig(y[1], a), y[0]);\n\t\t\t\tif (mulBig2(x[2], x[2]) == sumBig(mulBig2(mulBig(y[2], d), y[2]), \"1\")) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (greaterBig(x[2], mx)) {\n\t\t\t\tmx = x[2];\n\t\t\t\tres = d;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 100,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE066(int range) {\n\tstring mx = \"0\";\n\tint res;\n\tfunction<string(string, string)> sumBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length(), len = max(lenX, lenY), cnt = 0;\n\t\tx = string(max(lenY - lenX, 0), '0') + x;\n\t\ty = string(max(lenX - lenY, 0), '0') + y;\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tx[i] += y[i] - '0' + cnt;\n\t\t\tcnt = 0;\n\t\t\tif (x[i] > '9') {\n\t\t\t\tx[i] -= 10;\n\t\t\t\tcnt = 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt) {\n\t\t\tx = '1' + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<string(string, int)> mulBig = [] (string val, int num) {\n\t\tint cnt = 0, len = val.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tint temp = (val[i] - '0') * num + cnt;\n\t\t\tval[i] = temp % 10 + '0';\n\t\t\tcnt = temp / 10;\n\t\t}\n\t\twhile (cnt) {\n\t\t\tval = (char)(cnt % 10 + '0') + val;\n\t\t\tcnt /= 10;\n\t\t}\n\t\treturn val;\n\t};\n\tfunction<string(string, string)> mulBig2 = [&] (string x, string y) {\n\t\tstring cnt = \"0\";\n\t\tint len = x.length();\n\t\tfor (int i = len - 1; i >= 0; i --) {\n\t\t\tstring temp = sumBig(mulBig(y, x[i] - '0'), cnt);\n\t\t\tx[i] = temp.back();\n\t\t\ttemp.pop_back();\n\t\t\tcnt = temp == \"\" ? \"0\" : temp;\n\t\t}\n\t\tif (cnt != \"0\") {\n\t\t\tx = cnt + x;\n\t\t}\n\t\treturn x;\n\t};\n\tfunction<bool(string, string)> greaterBig = [] (string x, string y) {\n\t\tint lenX = x.length(), lenY = y.length();\n\t\tif (lenX != lenY) {\n\t\t\treturn lenX > lenY;\n\t\t}\n\t\tfor (int i = 0; i < lenX; i ++) {\n\t\t\tif (x[i] != y[i]) {\n\t\t\t\treturn x[i] > y[i];\n\t\t\t}\n\t\t}\n\t\treturn false;\n\t};\n\tfor (int d = 2; d <= range; d ++) {\n\t\tint sqrtD = sqrt(d);\n\t\tif (sqrtD * sqrtD != d) {\n\t\t\tint a = sqrtD, num = 0, deno = 1;\n\t\t\tvector<string> x = {\"0\", \"1\", to_string(a)}, y = {\"0\", \"0\", \"1\"};\n\t\t\twhile (true) {\n\t\t\t\tnum = deno * a - num;\n\t\t\t\tdeno = (d - num * num) / deno;\n\t\t\t\ta = (sqrtD + num) / deno;\n\t\t\t\tx[0] = x[1];\n\t\t\t\tx[1] = x[2];\n\t\t\t\tx[2] = sumBig(mulBig(x[1], a), x[0]);\n\t\t\t\ty[0] = y[1];\n\t\t\t\ty[1] = y[2];\n\t\t\t\ty[2] = sumBig(mulBig(y[1], a), y[0]);\n\t\t\t\tif (mulBig2(x[2], x[2]) == sumBig(mulBig2(mulBig(y[2], d), y[2]), \"1\")) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t\tif (greaterBig(x[2], mx)) {\n\t\t\t\tmx = x[2];\n\t\t\t\tres = d;\n\t\t\t}\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 66 - Diophantine Equation\n//\tURL:\thttps://projecteuler.net/problem=66\n//\tInput:\tPE066(1000)\n//\tOutput:\tN/A\n//\tStatus:\tNeed Improve\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=66",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE066.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE066/PE066.hpp"
     },
     {
       "id": 67,
@@ -1080,13 +1014,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "7273",
-      "file": "PE067.hpp",
-      "inputFile": "PE067.txt",
-      "oldVersionFile": "old_version/P067.cpp",
-      "lines": 33,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE067() {\n\tfreopen(\"PE067.txt\", \"r\", stdin);\n\tint res = 0, val;\n\tvector<vector<int>> tri;\n\tfor (int i = 0; cin >> val; i ++) {\n\t\ttri.push_back({val});\n\t\tfor (int j = 0; j < i; j ++) {\n\t\t\tcin >> val;\n\t\t\ttri[i].push_back(val);\n\t\t}\n\t}\n\tint height = tri.size();\n\tfor (int i = 0; i < height; i ++) {\n\t\tint width = i + 1;\n\t\tfor (int j = 0; j < width; j ++) {\n\t\t\tif (!i && !j) {\n\t\t\t\tcontinue;\n\t\t\t} else if (!j) {\n\t\t\t\ttri[i][j] += tri[i - 1][j];\n\t\t\t} else if (i == j) {\n\t\t\t\ttri[i][j] += tri[i - 1][j - 1];\n\t\t\t} else {\n\t\t\t\ttri[i][j] += max(tri[i - 1][j], tri[i - 1][j - 1]);\n\t\t\t}\n\t\t\tres = max(res, tri[i][j]);\n\t\t}\n\t}\n\tcin.clear();\n\treturn res;\n}",
+      "file": "problems/PE067/PE067.hpp",
+      "inputFile": "problems/PE067/PE067.txt",
+      "lines": 44,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE067() {\n\tfreopen(\"problems/PE067/PE067.txt\", \"r\", stdin);\n\tint res = 0, val;\n\tvector<vector<int>> tri;\n\tfor (int i = 0; cin >> val; i ++) {\n\t\ttri.push_back({val});\n\t\tfor (int j = 0; j < i; j ++) {\n\t\t\tcin >> val;\n\t\t\ttri[i].push_back(val);\n\t\t}\n\t}\n\tint height = tri.size();\n\tfor (int i = 0; i < height; i ++) {\n\t\tint width = i + 1;\n\t\tfor (int j = 0; j < width; j ++) {\n\t\t\tif (!i && !j) {\n\t\t\t\tcontinue;\n\t\t\t} else if (!j) {\n\t\t\t\ttri[i][j] += tri[i - 1][j];\n\t\t\t} else if (i == j) {\n\t\t\t\ttri[i][j] += tri[i - 1][j - 1];\n\t\t\t} else {\n\t\t\t\ttri[i][j] += max(tri[i - 1][j], tri[i - 1][j - 1]);\n\t\t\t}\n\t\t\tres = max(res, tri[i][j]);\n\t\t}\n\t}\n\tcin.clear();\n\treturn res;\n}\n\n//\tTitle:\tProblem 67 - Maximum Path Sum II\n//\tURL:\thttps://projecteuler.net/problem=67\n//\tInput:\tPE067()\n//\tOutput:\t7273\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=67",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE067.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE067/PE067.hpp"
     },
     {
       "id": 68,
@@ -1096,13 +1029,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "6531031914842725",
-      "file": "PE068.hpp",
+      "file": "problems/PE068/PE068.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 43,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE068(int num) {\n\tvector<int> inner(num), outer(num);\n\tvector<bool> choose(num << 1 | 1);\n\tstring res;\n\tfunction<void(int)> Try = [&] (int idx) {\n\t\tif (idx == num << 1) {\n\t\t\tif (outer[num - 1] + inner[num - 1] == outer[0] + inner[1]) {\n\t\t\t\tstring ans;\n\t\t\t\tfor (int i = 0; i < num; i ++) {\n\t\t\t\t\tans += to_string(outer[i]) + to_string(inner[i]) + to_string(inner[(i + 1) % num]);\n\t\t\t\t}\n\t\t\t\tres = max(res, ans);\n\t\t\t}\n\t\t} else {\n\t\t\tif (idx & 1) {\n\t\t\t\tfor (int i = !!(idx >> 1) * outer[0] + 1; i <= num << 1; i ++) {\n\t\t\t\t\tif (!choose[i]) {\n\t\t\t\t\t\touter[idx >> 1] = i;\n\t\t\t\t\t\tchoose[i] = true;\n\t\t\t\t\t\tTry(idx + 1);\n\t\t\t\t\t\tchoose[i] = false;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tfor (int i = 1; i <= num << 1; i ++) {\n\t\t\t\t\tif (!choose[i]) {\n\t\t\t\t\t\tinner[idx >> 1] = i;\n\t\t\t\t\t\tchoose[i] = true;\n\t\t\t\t\t\tif (!idx || outer[(idx >> 1) - 1] + inner[(idx >> 1) - 1] + inner[idx >> 1] == outer[0] + inner[0] + inner[1]) {\n\t\t\t\t\t\t\tTry(idx + 1);\n\t\t\t\t\t\t}\n\t\t\t\t\t\tchoose[i] = false;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t};\n\tTry(0);\n\treturn res;\n}",
+      "lines": 54,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE068(int num) {\n\tvector<int> inner(num), outer(num);\n\tvector<bool> choose(num << 1 | 1);\n\tstring res;\n\tfunction<void(int)> Try = [&] (int idx) {\n\t\tif (idx == num << 1) {\n\t\t\tif (outer[num - 1] + inner[num - 1] == outer[0] + inner[1]) {\n\t\t\t\tstring ans;\n\t\t\t\tfor (int i = 0; i < num; i ++) {\n\t\t\t\t\tans += to_string(outer[i]) + to_string(inner[i]) + to_string(inner[(i + 1) % num]);\n\t\t\t\t}\n\t\t\t\tres = max(res, ans);\n\t\t\t}\n\t\t} else {\n\t\t\tif (idx & 1) {\n\t\t\t\tfor (int i = !!(idx >> 1) * outer[0] + 1; i <= num << 1; i ++) {\n\t\t\t\t\tif (!choose[i]) {\n\t\t\t\t\t\touter[idx >> 1] = i;\n\t\t\t\t\t\tchoose[i] = true;\n\t\t\t\t\t\tTry(idx + 1);\n\t\t\t\t\t\tchoose[i] = false;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tfor (int i = 1; i <= num << 1; i ++) {\n\t\t\t\t\tif (!choose[i]) {\n\t\t\t\t\t\tinner[idx >> 1] = i;\n\t\t\t\t\t\tchoose[i] = true;\n\t\t\t\t\t\tif (!idx || outer[(idx >> 1) - 1] + inner[(idx >> 1) - 1] + inner[idx >> 1] == outer[0] + inner[0] + inner[1]) {\n\t\t\t\t\t\t\tTry(idx + 1);\n\t\t\t\t\t\t}\n\t\t\t\t\t\tchoose[i] = false;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t};\n\tTry(0);\n\treturn res;\n}\n\n//\tTitle:\tProblem 68 - Magic 5-gon Ring\n//\tURL:\thttps://projecteuler.net/problem=68\n//\tInput:\tPE068(5)\n//\tOutput:\t6531031914842725\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=68",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE068.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE068/PE068.hpp"
     },
     {
       "id": 69,
@@ -1112,13 +1044,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "510510",
-      "file": "PE069.hpp",
+      "file": "problems/PE069/PE069.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P069.cpp",
-      "lines": 20,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE069(int num) {\n\tint res = 1;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 2; res * i <= num; i ++) {\n\t\tif (isPrime(i)) {\n\t\t\tres *= i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 31,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE069(int num) {\n\tint res = 1;\n\tfunction<bool(int)> isPrime = [] (int val) {\n\t\tfor (int i = 2; i * i <= val; i += 1 + (i != 2)) {\n\t\t\tif (!(val % i)) {\n\t\t\t\treturn false;\n\t\t\t}\n\t\t}\n\t\treturn val > 1;\n\t};\n\tfor (int i = 2; res * i <= num; i ++) {\n\t\tif (isPrime(i)) {\n\t\t\tres *= i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 69 - Totient Maximum\n//\tURL:\thttps://projecteuler.net/problem=69\n//\tInput:\tPE069(1000000)\n//\tOutput:\t510510\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=69",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE069.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE069/PE069.hpp"
     },
     {
       "id": 70,
@@ -1128,13 +1059,12 @@ window.EULER_DATA = {
       "status": "need_improve",
       "note": "NEED IMPROVE",
       "answer": null,
-      "file": "PE070.hpp",
+      "file": "problems/PE070/PE070.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 34,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE070(int num) {\n\tint res;\n\tdouble mn = DBL_MAX;\n\tfunction<int(int)> getPhi = [] (int num) {\n\t\tint res = num;\n\t\tfor (int i = 2; i * i <= num; i ++) {\n\t\t\tif (!(num % i)) {\n\t\t\t\twhile (!(num % i)) {\n\t\t\t\t\tnum /= i;\n\t\t\t\t}\n\t\t\t\tres -= res / i;\n\t\t\t}\n\t\t}\n\t\tif (num > 1) {\n\t\t\tres -= res / num;\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 2; i < num; i ++) {\n\t\tint phi = getPhi(i);\n\t\tdouble val = (double)i / phi;\n\t\tstring x = to_string(i), y = to_string(phi);\n\t\tsort(begin(x), end(x));\n\t\tsort(begin(y), end(y));\n\t\tif (x == y && val < mn) {\n\t\t\tmn = val;\n\t\t\tres = i;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 45,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE070(int num) {\n\tint res;\n\tdouble mn = DBL_MAX;\n\tfunction<int(int)> getPhi = [] (int num) {\n\t\tint res = num;\n\t\tfor (int i = 2; i * i <= num; i ++) {\n\t\t\tif (!(num % i)) {\n\t\t\t\twhile (!(num % i)) {\n\t\t\t\t\tnum /= i;\n\t\t\t\t}\n\t\t\t\tres -= res / i;\n\t\t\t}\n\t\t}\n\t\tif (num > 1) {\n\t\t\tres -= res / num;\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 2; i < num; i ++) {\n\t\tint phi = getPhi(i);\n\t\tdouble val = (double)i / phi;\n\t\tstring x = to_string(i), y = to_string(phi);\n\t\tsort(begin(x), end(x));\n\t\tsort(begin(y), end(y));\n\t\tif (x == y && val < mn) {\n\t\t\tmn = val;\n\t\t\tres = i;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 70 - Totient Permutation\n//\tURL:\thttps://projecteuler.net/problem=70\n//\tInput:\tPE070(10000000)\n//\tOutput:\tN/A\n//\tStatus:\tNeed Improve\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=70",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE070.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE070/PE070.hpp"
     },
     {
       "id": 71,
@@ -1144,13 +1074,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "428570",
-      "file": "PE071.hpp",
+      "file": "problems/PE071/PE071.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P071.cpp",
-      "lines": 13,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE071(int range, int num, int deno) {\n\tmap<double, int> frac;\n\tfor (int i = 1; i <= range; i ++) {\n\t\tint j = ceil((double)i / num * deno);\n\t\tif (i != num && j <= range && __gcd(i, j) == 1) {\n\t\t\tfrac[(double)i / j] = i;\n\t\t}\n\t}\n\treturn rbegin(frac)->second;\n}",
+      "lines": 24,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE071(int range, int num, int deno) {\n\tmap<double, int> frac;\n\tfor (int i = 1; i <= range; i ++) {\n\t\tint j = ceil((double)i / num * deno);\n\t\tif (i != num && j <= range && __gcd(i, j) == 1) {\n\t\t\tfrac[(double)i / j] = i;\n\t\t}\n\t}\n\treturn rbegin(frac)->second;\n}\n\n//\tTitle:\tProblem 71 - Ordered Fractions\n//\tURL:\thttps://projecteuler.net/problem=71\n//\tInput:\tPE071(1000000, 3, 7)\n//\tOutput:\t428570\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=71",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE071.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE071/PE071.hpp"
     },
     {
       "id": 72,
@@ -1160,13 +1089,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "303963552391",
-      "file": "PE072.hpp",
+      "file": "problems/PE072/PE072.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P072.cpp",
-      "lines": 17,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE072(int num) {\n\tlong long res = 0;\n\tvector<int> phi(num + 1);\n\tiota(begin(phi), end(phi), 0);\n\tfor (int i = 2; i <= num; i ++) {\n\t\tif (phi[i] == i) {\n\t\t\tfor (int j = 1; i * j <= num; j ++) {\n\t\t\t\tphi[i * j] -= phi[i * j] / i;\n\t\t\t}\n\t\t}\n\t\tres += phi[i];\n\t}\n\treturn res;\n}",
+      "lines": 28,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE072(int num) {\n\tlong long res = 0;\n\tvector<int> phi(num + 1);\n\tiota(begin(phi), end(phi), 0);\n\tfor (int i = 2; i <= num; i ++) {\n\t\tif (phi[i] == i) {\n\t\t\tfor (int j = 1; i * j <= num; j ++) {\n\t\t\t\tphi[i * j] -= phi[i * j] / i;\n\t\t\t}\n\t\t}\n\t\tres += phi[i];\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 72 - Counting Fractions\n//\tURL:\thttps://projecteuler.net/problem=72\n//\tInput:\tPE072(1000000)\n//\tOutput:\t303963552391\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=72",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE072.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE072/PE072.hpp"
     },
     {
       "id": 73,
@@ -1176,13 +1104,12 @@ window.EULER_DATA = {
       "status": "need_improve",
       "note": "NEED IMPROVE",
       "answer": null,
-      "file": "PE073.hpp",
+      "file": "problems/PE073/PE073.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P073.cpp",
-      "lines": 12,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE073(int range, int num1, int deno1, int num2, int deno2) {\n\tint res = 0;\n\tfor (int i = 1; i <= range; i ++) {\n\t\tfor (int j = i / num2 * deno2 + 1; j <= min(range, i / num1 * deno1 - 1); j ++) {\n\t\t\tres += __gcd(i, j) == 1;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 23,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE073(int range, int num1, int deno1, int num2, int deno2) {\n\tint res = 0;\n\tfor (int i = 1; i <= range; i ++) {\n\t\tfor (int j = i / num2 * deno2 + 1; j <= min(range, i / num1 * deno1 - 1); j ++) {\n\t\t\tres += __gcd(i, j) == 1;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 73 - Counting Fractions in a Range\n//\tURL:\thttps://projecteuler.net/problem=73\n//\tInput:\tPE073(12000, 1, 3, 1, 2)\n//\tOutput:\tN/A\n//\tStatus:\tNeed Improve\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=73",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE073.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE073/PE073.hpp"
     },
     {
       "id": 74,
@@ -1192,13 +1119,12 @@ window.EULER_DATA = {
       "status": "need_improve",
       "note": "NEED IMPROVE",
       "answer": null,
-      "file": "PE074.hpp",
+      "file": "problems/PE074/PE074.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P074.cpp",
-      "lines": 49,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE074(int num, int term) {\n\tint res = 0;\n\tvector<int> fact(10, 1);\n\tunordered_map<int, int> cnt;\n\tfunction<int(int)> sumFactDigit = [&] (int num) {\n\t\tint res = 0;\n\t\twhile (num) {\n\t\t\tres += fact[num % 10];\n\t\t\tnum /= 10;\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 2; i < 10; i ++) {\n\t\tfact[i] = fact[i - 1] * i;\n\t}\n\tcnt[169] = cnt[363601] = cnt[1454] = 3;\n\tcnt[871] = cnt[45361] = 2;\n\tcnt[872] = cnt[45362] = 2;\n\tfor (int i = 1; i < num; i ++) {\n\t\tif (!cnt[i]) {\n\t\t\tvector<int> chain;\n\t\t\tint val = 0, cur = i;\n\t\t\twhile (true) {\n\t\t\t\tint next = sumFactDigit(cur);\n\t\t\t\tif (cur == next) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t\tval ++;\n\t\t\t\tchain.push_back(cur);\n\t\t\t\tcur = next;\n\t\t\t\tif (cur < num && cnt[cur]) {\n\t\t\t\t\tval += cnt[cur];\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t\tfor (int x: chain) {\n\t\t\t\tif (x < num) {\n\t\t\t\t\tcnt[x] = val;\n\t\t\t\t}\n\t\t\t\tval --;\n\t\t\t}\n\t\t}\n\t\tres += cnt[i] == term;\n\t}\n\treturn res;\n}",
+      "lines": 60,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE074(int num, int term) {\n\tint res = 0;\n\tvector<int> fact(10, 1);\n\tunordered_map<int, int> cnt;\n\tfunction<int(int)> sumFactDigit = [&] (int num) {\n\t\tint res = 0;\n\t\twhile (num) {\n\t\t\tres += fact[num % 10];\n\t\t\tnum /= 10;\n\t\t}\n\t\treturn res;\n\t};\n\tfor (int i = 2; i < 10; i ++) {\n\t\tfact[i] = fact[i - 1] * i;\n\t}\n\tcnt[169] = cnt[363601] = cnt[1454] = 3;\n\tcnt[871] = cnt[45361] = 2;\n\tcnt[872] = cnt[45362] = 2;\n\tfor (int i = 1; i < num; i ++) {\n\t\tif (!cnt[i]) {\n\t\t\tvector<int> chain;\n\t\t\tint val = 0, cur = i;\n\t\t\twhile (true) {\n\t\t\t\tint next = sumFactDigit(cur);\n\t\t\t\tif (cur == next) {\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t\tval ++;\n\t\t\t\tchain.push_back(cur);\n\t\t\t\tcur = next;\n\t\t\t\tif (cur < num && cnt[cur]) {\n\t\t\t\t\tval += cnt[cur];\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t\tfor (int x: chain) {\n\t\t\t\tif (x < num) {\n\t\t\t\t\tcnt[x] = val;\n\t\t\t\t}\n\t\t\t\tval --;\n\t\t\t}\n\t\t}\n\t\tres += cnt[i] == term;\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 74 - Digit Factorial Chains\n//\tURL:\thttps://projecteuler.net/problem=74\n//\tInput:\tPE074(1000000, 60)\n//\tOutput:\tN/A\n//\tStatus:\tNeed Improve\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=74",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE074.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE074/PE074.hpp"
     },
     {
       "id": 75,
@@ -1208,13 +1134,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "161667",
-      "file": "PE075.hpp",
+      "file": "problems/PE075/PE075.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P075.cpp",
-      "lines": 21,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE075(int num) {\n\tint res = 0;\n\tvector<int> cnt(num + 1);\n\tfor (int m = 2; m * m <= num; m ++) {\n\t\tfor (int n = 1; n < m; n ++) {\n\t\t\tif ((m + n) & 1 && __gcd(m, n) == 1) {\n\t\t\t\tint a = m * m - n * n, b = m * n * 2, c = m * m + n * n, sum = a + b + c;\n\t\t\t\tfor (int mul = 1; sum * mul <= num; mul ++) {\n\t\t\t\t\tcnt[sum * mul] ++;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tfor (int i = 12; i <= num; i ++) {\n\t\tres += cnt[i] == 1;\n\t}\n\treturn res;\n}",
+      "lines": 32,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE075(int num) {\n\tint res = 0;\n\tvector<int> cnt(num + 1);\n\tfor (int m = 2; m * m <= num; m ++) {\n\t\tfor (int n = 1; n < m; n ++) {\n\t\t\tif ((m + n) & 1 && __gcd(m, n) == 1) {\n\t\t\t\tint a = m * m - n * n, b = m * n * 2, c = m * m + n * n, sum = a + b + c;\n\t\t\t\tfor (int mul = 1; sum * mul <= num; mul ++) {\n\t\t\t\t\tcnt[sum * mul] ++;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\tfor (int i = 12; i <= num; i ++) {\n\t\tres += cnt[i] == 1;\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 75 - Singular Integer Right Triangles\n//\tURL:\thttps://projecteuler.net/problem=75\n//\tInput:\tPE075(1500000)\n//\tOutput:\t161667\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=75",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE075.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE075/PE075.hpp"
     },
     {
       "id": 76,
@@ -1224,13 +1149,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "190569291",
-      "file": "PE076.hpp",
+      "file": "problems/PE076/PE076.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P076.cpp",
-      "lines": 13,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE076(int num) {\n\tvector<int> dp(num + 1);\n\tdp[0] = 1;\n\tfor (int j = 1; j < num; j ++) {\n\t\tfor (int i = j; i <= num; i ++) {\n\t\t\tdp[i] += dp[i - j];\n\t\t}\n\t}\n\treturn dp[num];\n}",
+      "lines": 24,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE076(int num) {\n\tvector<int> dp(num + 1);\n\tdp[0] = 1;\n\tfor (int j = 1; j < num; j ++) {\n\t\tfor (int i = j; i <= num; i ++) {\n\t\t\tdp[i] += dp[i - j];\n\t\t}\n\t}\n\treturn dp[num];\n}\n\n//\tTitle:\tProblem 76 - Counting Summations\n//\tURL:\thttps://projecteuler.net/problem=76\n//\tInput:\tPE076(100)\n//\tOutput:\t190569291\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=76",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE076.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE076/PE076.hpp"
     },
     {
       "id": 77,
@@ -1240,13 +1164,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "71",
-      "file": "PE077.hpp",
+      "file": "problems/PE077/PE077.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P077.cpp",
-      "lines": 32,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE077(int num) {\n\tvector<int> dp(num << 1 | 1);\n\tfunction<vector<int>(int)> sievePrime = [&] (int num) {\n\t\tvector<int> res;\n\t\tvector<bool> sieve(num);\n\t\tfor (long long i = 2; i < num; i += 1 + (i != 2)) {\n\t\t\tif (!sieve[i]) {\n\t\t\t\tres.push_back(i);\n\t\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\t\tsieve[j] = true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> primes = sievePrime(num << 1);\n\tdp[0] = 1;\n\tfor (int prime: primes) {\n\t\tfor (int i = prime; i <= num; i ++) {\n\t\t\tdp[i] += dp[i - prime];\n\t\t}\n\t}\n\tfor (int i = 1; i <= num << 1; i ++) {\n\t\tif (dp[i] > num) {\n\t\t\treturn i;\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 43,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE077(int num) {\n\tvector<int> dp(num << 1 | 1);\n\tfunction<vector<int>(int)> sievePrime = [&] (int num) {\n\t\tvector<int> res;\n\t\tvector<bool> sieve(num);\n\t\tfor (long long i = 2; i < num; i += 1 + (i != 2)) {\n\t\t\tif (!sieve[i]) {\n\t\t\t\tres.push_back(i);\n\t\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\t\tsieve[j] = true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> primes = sievePrime(num << 1);\n\tdp[0] = 1;\n\tfor (int prime: primes) {\n\t\tfor (int i = prime; i <= num; i ++) {\n\t\t\tdp[i] += dp[i - prime];\n\t\t}\n\t}\n\tfor (int i = 1; i <= num << 1; i ++) {\n\t\tif (dp[i] > num) {\n\t\t\treturn i;\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 77 - Prime Summations\n//\tURL:\thttps://projecteuler.net/problem=77\n//\tInput:\tPE077(5000)\n//\tOutput:\t71\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=77",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE077.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE077/PE077.hpp"
     },
     {
       "id": 78,
@@ -1256,13 +1179,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "55374",
-      "file": "PE078.hpp",
+      "file": "problems/PE078/PE078.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P078.cpp",
-      "lines": 19,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE078(int num) {\n\tvector<int> p = {1};\n\tfor (int i = 1; ; i ++) {\n\t\tint sign = 0, k = 1, pN = 0;\n\t\twhile (k <= i) {\n\t\t\tpN = (pN + (sign ++ % 4 < 2 ? 1 : -1) * p[i - k]) % num;\n\t\t\tint cur = sign & 1 ? - sign / 2 - 1 : sign / 2 + 1;\n\t\t\tk = cur * (cur * 3 - 1) / 2;\n\t\t}\n\t\tif (!pN) {\n\t\t\treturn i;\n\t\t}\n\t\tp.push_back(pN);\n\t}\n\treturn -1;\n}",
+      "lines": 30,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE078(int num) {\n\tvector<int> p = {1};\n\tfor (int i = 1; ; i ++) {\n\t\tint sign = 0, k = 1, pN = 0;\n\t\twhile (k <= i) {\n\t\t\tpN = (pN + (sign ++ % 4 < 2 ? 1 : -1) * p[i - k]) % num;\n\t\t\tint cur = sign & 1 ? - sign / 2 - 1 : sign / 2 + 1;\n\t\t\tk = cur * (cur * 3 - 1) / 2;\n\t\t}\n\t\tif (!pN) {\n\t\t\treturn i;\n\t\t}\n\t\tp.push_back(pN);\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 78 - Coin Partitions\n//\tURL:\thttps://projecteuler.net/problem=78\n//\tInput:\tPE078(1000000)\n//\tOutput:\t55374\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=78",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE078.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE078/PE078.hpp"
     },
     {
       "id": 79,
@@ -1272,13 +1194,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "73162890",
-      "file": "PE079.hpp",
-      "inputFile": "PE079.txt",
-      "oldVersionFile": "old_version/P079.cpp",
-      "lines": 47,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE079() {\n\tfreopen(\"PE079.txt\", \"r\", stdin);\n\tvector<vector<bool>> pre(10, vector<bool>(10)), suf(10, vector<bool>(10));\n\tstring login, res;\n\twhile (cin >> login) {\n\t\tint len = login.length();\n\t\tfor (int i = 0; i < len; i ++) {\n\t\t\tint x = login[i] - '0';\n\t\t\tfor (int j = i + 1; j < len; j ++) {\n\t\t\t\tint y = login[j] - '0';\n\t\t\t\tpre[x][y] = suf[y][x] = true;\n\t\t\t}\n\t\t}\n\t}\n\tfor (int i = 0; i < 10; i ++) {\n\t\tfor (int j = 0; j < 10; j ++) {\n\t\t\tif (pre[i][j] || suf[i][j]) {\n\t\t\t\tres += to_string(i);\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\tint len = res.length();\n\tdo {\n\t\tvector<int> idx(10, -1);\n\t\tfor (int i = 0; i < len; i ++) {\n\t\t\tidx[res[i] - '0'] = i;\n\t\t}\n\t\tfor (int i = 0; i < len; i ++) {\n\t\t\tint x = res[i] - '0';\n\t\t\tfor (int j = i + 1; j < len; j ++) {\n\t\t\t\tint y = res[j] - '0';\n\t\t\t\tif ((pre[x][y] && idx[x] > idx[y]) || (suf[x][y] && idx[x] < idx[y])) {\n\t\t\t\t\tgoto END;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tcin.clear();\n\t\treturn res;\n\t\tEND:;\n\t} while (next_permutation(begin(res), end(res)));\n\tcin.clear();\n\treturn \"-1\";\n}",
+      "file": "problems/PE079/PE079.hpp",
+      "inputFile": "problems/PE079/PE079.txt",
+      "lines": 58,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE079() {\n\tfreopen(\"problems/PE079/PE079.txt\", \"r\", stdin);\n\tvector<vector<bool>> pre(10, vector<bool>(10)), suf(10, vector<bool>(10));\n\tstring login, res;\n\twhile (cin >> login) {\n\t\tint len = login.length();\n\t\tfor (int i = 0; i < len; i ++) {\n\t\t\tint x = login[i] - '0';\n\t\t\tfor (int j = i + 1; j < len; j ++) {\n\t\t\t\tint y = login[j] - '0';\n\t\t\t\tpre[x][y] = suf[y][x] = true;\n\t\t\t}\n\t\t}\n\t}\n\tfor (int i = 0; i < 10; i ++) {\n\t\tfor (int j = 0; j < 10; j ++) {\n\t\t\tif (pre[i][j] || suf[i][j]) {\n\t\t\t\tres += to_string(i);\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\tint len = res.length();\n\tdo {\n\t\tvector<int> idx(10, -1);\n\t\tfor (int i = 0; i < len; i ++) {\n\t\t\tidx[res[i] - '0'] = i;\n\t\t}\n\t\tfor (int i = 0; i < len; i ++) {\n\t\t\tint x = res[i] - '0';\n\t\t\tfor (int j = i + 1; j < len; j ++) {\n\t\t\t\tint y = res[j] - '0';\n\t\t\t\tif ((pre[x][y] && idx[x] > idx[y]) || (suf[x][y] && idx[x] < idx[y])) {\n\t\t\t\t\tgoto END;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tcin.clear();\n\t\treturn res;\n\t\tEND:;\n\t} while (next_permutation(begin(res), end(res)));\n\tcin.clear();\n\treturn \"-1\";\n}\n\n//\tTitle:\tProblem 79 - Passcode Derivation\n//\tURL:\thttps://projecteuler.net/problem=79\n//\tInput:\tPE079()\n//\tOutput:\t73162890\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=79",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE079.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE079/PE079.hpp"
     },
     {
       "id": 80,
@@ -1288,13 +1209,12 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE080.hpp",
+      "file": "problems/PE080/PE080.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE080() {\n\t\n}",
+      "lines": 17,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE080() {\n\t\n}\n\n//\tTitle:\tProblem 80 - Square Root Digital Expansion\n//\tURL:\thttps://projecteuler.net/problem=80\n//\tInput:\tPE080(100)\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=80",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE080.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE080/PE080.hpp"
     },
     {
       "id": 81,
@@ -1304,13 +1224,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "427337",
-      "file": "PE081.hpp",
-      "inputFile": "PE081.txt",
-      "oldVersionFile": "old_version/P081.cpp",
-      "lines": 48,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE081() {\n\tfreopen(\"PE081.txt\", \"r\", stdin);\n\tvector<vector<int>> grid;\n\tstring str;\n\twhile (getline(cin, str)) {\n\t\tstringstream ss(str);\n\t\tvector<int> row;\n\t\twhile (getline(ss, str, ',')) {\n\t\t\trow.push_back(stoi(str));\n\t\t}\n\t\tgrid.push_back(row);\n\t}\n\tfunction<int(vector<vector<int>>)> dijkstra2DArrayVer1 = [] (vector<vector<int>> grid) {\n\t\tstruct cell {\n\t\t\tint row, col, val;\n\t\t\tcell() {}\n\t\t\tcell(int r, int c, int v) : row(r), col(c), val(v) {}\n\t\t};\n\t\tstruct compareCell {\n\t\t\tbool operator()(const cell& a, const cell& b) const {\n\t\t        return a.val > b.val;\n\t\t    }\n\t\t};\n\t\tint n = grid.size(), m = grid[0].size();\n\t\tvector<pair<int, int>> moves = {{1, 0}, {0, 1}};\n\t\tvector<vector<int>> dist(n, vector<int>(m, -1));\n\t\tpriority_queue<cell, vector<cell>, compareCell> pq;\n\t\tdist[0][0] = grid[0][0];\n\t\tpq.push(cell(0, 0, dist[0][0]));\n\t\twhile (pq.size()) {\n\t\t\tcell cur = pq.top();\n\t\t\tpq.pop();\n\t\t\tfor (pair<int, int> move: moves) {\n\t\t\t\tint nextRow = cur.row + move.first, nextCol = cur.col + move.second;\n\t\t\t\tif (nextRow < n && nextCol < m && (dist[nextRow][nextCol] == -1 || cur.val + grid[nextRow][nextCol] < dist[nextRow][nextCol])) {\n\t\t\t\t\tdist[nextRow][nextCol] = cur.val + grid[nextRow][nextCol];\n\t\t\t\t\tpq.push(cell(nextRow, nextCol, dist[nextRow][nextCol]));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn dist[n - 1][m - 1];\n\t};\n\tcin.clear();\n\treturn dijkstra2DArrayVer1(grid);\n}",
+      "file": "problems/PE081/PE081.hpp",
+      "inputFile": "problems/PE081/PE081.txt",
+      "lines": 59,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE081() {\n\tfreopen(\"problems/PE081/PE081.txt\", \"r\", stdin);\n\tvector<vector<int>> grid;\n\tstring str;\n\twhile (getline(cin, str)) {\n\t\tstringstream ss(str);\n\t\tvector<int> row;\n\t\twhile (getline(ss, str, ',')) {\n\t\t\trow.push_back(stoi(str));\n\t\t}\n\t\tgrid.push_back(row);\n\t}\n\tfunction<int(vector<vector<int>>)> dijkstra2DArrayVer1 = [] (vector<vector<int>> grid) {\n\t\tstruct cell {\n\t\t\tint row, col, val;\n\t\t\tcell() {}\n\t\t\tcell(int r, int c, int v) : row(r), col(c), val(v) {}\n\t\t};\n\t\tstruct compareCell {\n\t\t\tbool operator()(const cell& a, const cell& b) const {\n\t\t        return a.val > b.val;\n\t\t    }\n\t\t};\n\t\tint n = grid.size(), m = grid[0].size();\n\t\tvector<pair<int, int>> moves = {{1, 0}, {0, 1}};\n\t\tvector<vector<int>> dist(n, vector<int>(m, -1));\n\t\tpriority_queue<cell, vector<cell>, compareCell> pq;\n\t\tdist[0][0] = grid[0][0];\n\t\tpq.push(cell(0, 0, dist[0][0]));\n\t\twhile (pq.size()) {\n\t\t\tcell cur = pq.top();\n\t\t\tpq.pop();\n\t\t\tfor (pair<int, int> move: moves) {\n\t\t\t\tint nextRow = cur.row + move.first, nextCol = cur.col + move.second;\n\t\t\t\tif (nextRow < n && nextCol < m && (dist[nextRow][nextCol] == -1 || cur.val + grid[nextRow][nextCol] < dist[nextRow][nextCol])) {\n\t\t\t\t\tdist[nextRow][nextCol] = cur.val + grid[nextRow][nextCol];\n\t\t\t\t\tpq.push(cell(nextRow, nextCol, dist[nextRow][nextCol]));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn dist[n - 1][m - 1];\n\t};\n\tcin.clear();\n\treturn dijkstra2DArrayVer1(grid);\n}\n\n//\tTitle:\tProblem 81 - Path sum: two ways\n//\tURL:\thttps://projecteuler.net/problem=81\n//\tInput:\tPE081()\n//\tOutput:\t427337\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=81",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE081.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE081/PE081.hpp"
     },
     {
       "id": 82,
@@ -1320,13 +1239,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "260324",
-      "file": "PE082.hpp",
-      "inputFile": "PE082.txt",
-      "oldVersionFile": "old_version/P082.cpp",
-      "lines": 53,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE082() {\n\tfreopen(\"PE082.txt\", \"r\", stdin);\n\tvector<vector<int>> grid;\n\tstring str;\n\twhile (getline(cin, str)) {\n\t\tstringstream ss(str);\n\t\tvector<int> row;\n\t\twhile (getline(ss, str, ',')) {\n\t\t\trow.push_back(stoi(str));\n\t\t}\n\t\tgrid.push_back(row);\n\t}\n\tfunction<int(vector<vector<int>>)> dijkstra2DArrayVer2 = [] (vector<vector<int>> grid) {\n\t\tstruct cell {\n\t\t\tint row, col, val;\n\t\t\tcell() {}\n\t\t\tcell(int r, int c, int v) : row(r), col(c), val(v) {}\n\t\t};\n\t\tstruct compareCell {\n\t\t\tbool operator()(const cell& a, const cell& b) const {\n\t\t        return a.val > b.val;\n\t\t    }\n\t\t};\n\t\tint res = INT_MAX, n = grid.size(), m = grid[0].size();\n\t\tvector<pair<int, int>> moves = {{1, 0}, {-1, 0}, {0, 1}};\n\t\tvector<vector<int>> dist(n, vector<int>(m, -1));\n\t\tpriority_queue<cell, vector<cell>, compareCell> pq;\n\t\tfor (int i = 0; i < n; i ++) {\n\t\t\tdist[i][0] = grid[i][0];\n\t\t\tpq.push(cell(i, 0, dist[i][0]));\n\t\t}\n\t\twhile (pq.size()) {\n\t\t\tcell cur = pq.top();\n\t\t\tpq.pop();\n\t\t\tfor (pair<int, int> move: moves) {\n\t\t\t\tint nextRow = cur.row + move.first, nextCol = cur.col + move.second;\n\t\t\t\tif (nextRow >= 0 && nextRow < n && nextCol < m && (dist[nextRow][nextCol] == -1 || cur.val + grid[nextRow][nextCol] < dist[nextRow][nextCol])) {\n\t\t\t\t\tdist[nextRow][nextCol] = cur.val + grid[nextRow][nextCol];\n\t\t\t\t\tpq.push(cell(nextRow, nextCol, dist[nextRow][nextCol]));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tfor (int i = 0; i < n; i ++) {\n\t\t\tres = min(res, dist[i][m - 1]);\n\t\t}\n\t\treturn res;\n\t};\n\tcin.clear();\n\treturn dijkstra2DArrayVer2(grid);\n}",
+      "file": "problems/PE082/PE082.hpp",
+      "inputFile": "problems/PE082/PE082.txt",
+      "lines": 64,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE082() {\n\tfreopen(\"problems/PE082/PE082.txt\", \"r\", stdin);\n\tvector<vector<int>> grid;\n\tstring str;\n\twhile (getline(cin, str)) {\n\t\tstringstream ss(str);\n\t\tvector<int> row;\n\t\twhile (getline(ss, str, ',')) {\n\t\t\trow.push_back(stoi(str));\n\t\t}\n\t\tgrid.push_back(row);\n\t}\n\tfunction<int(vector<vector<int>>)> dijkstra2DArrayVer2 = [] (vector<vector<int>> grid) {\n\t\tstruct cell {\n\t\t\tint row, col, val;\n\t\t\tcell() {}\n\t\t\tcell(int r, int c, int v) : row(r), col(c), val(v) {}\n\t\t};\n\t\tstruct compareCell {\n\t\t\tbool operator()(const cell& a, const cell& b) const {\n\t\t        return a.val > b.val;\n\t\t    }\n\t\t};\n\t\tint res = INT_MAX, n = grid.size(), m = grid[0].size();\n\t\tvector<pair<int, int>> moves = {{1, 0}, {-1, 0}, {0, 1}};\n\t\tvector<vector<int>> dist(n, vector<int>(m, -1));\n\t\tpriority_queue<cell, vector<cell>, compareCell> pq;\n\t\tfor (int i = 0; i < n; i ++) {\n\t\t\tdist[i][0] = grid[i][0];\n\t\t\tpq.push(cell(i, 0, dist[i][0]));\n\t\t}\n\t\twhile (pq.size()) {\n\t\t\tcell cur = pq.top();\n\t\t\tpq.pop();\n\t\t\tfor (pair<int, int> move: moves) {\n\t\t\t\tint nextRow = cur.row + move.first, nextCol = cur.col + move.second;\n\t\t\t\tif (nextRow >= 0 && nextRow < n && nextCol < m && (dist[nextRow][nextCol] == -1 || cur.val + grid[nextRow][nextCol] < dist[nextRow][nextCol])) {\n\t\t\t\t\tdist[nextRow][nextCol] = cur.val + grid[nextRow][nextCol];\n\t\t\t\t\tpq.push(cell(nextRow, nextCol, dist[nextRow][nextCol]));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\tfor (int i = 0; i < n; i ++) {\n\t\t\tres = min(res, dist[i][m - 1]);\n\t\t}\n\t\treturn res;\n\t};\n\tcin.clear();\n\treturn dijkstra2DArrayVer2(grid);\n}\n\n//\tTitle:\tProblem 82 - Path sum: three ways\n//\tURL:\thttps://projecteuler.net/problem=82\n//\tInput:\tPE082()\n//\tOutput:\t260324\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=82",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE082.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE082/PE082.hpp"
     },
     {
       "id": 83,
@@ -1336,29 +1254,27 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "425185",
-      "file": "PE083.hpp",
-      "inputFile": "PE083.txt",
-      "oldVersionFile": "old_version/P083.cpp",
-      "lines": 48,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE083() {\n\tfreopen(\"PE083.txt\", \"r\", stdin);\n\tvector<vector<int>> grid;\n\tstring str;\n\twhile (getline(cin, str)) {\n\t\tstringstream ss(str);\n\t\tvector<int> row;\n\t\twhile (getline(ss, str, ',')) {\n\t\t\trow.push_back(stoi(str));\n\t\t}\n\t\tgrid.push_back(row);\n\t}\n\tfunction<int(vector<vector<int>>)> dijkstra2DArrayVer3 = [] (vector<vector<int>> grid) {\n\t\tstruct cell {\n\t\t\tint row, col, val;\n\t\t\tcell() {}\n\t\t\tcell(int r, int c, int v) : row(r), col(c), val(v) {}\n\t\t};\n\t\tstruct compareCell {\n\t\t\tbool operator()(const cell& a, const cell& b) const {\n\t\t        return a.val > b.val;\n\t\t    }\n\t\t};\n\t\tint n = grid.size(), m = grid[0].size();\n\t\tvector<pair<int, int>> moves = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};\n\t\tvector<vector<int>> dist(n, vector<int>(m, -1));\n\t\tpriority_queue<cell, vector<cell>, compareCell> pq;\n\t\tdist[0][0] = grid[0][0];\n\t\tpq.push(cell(0, 0, dist[0][0]));\n\t\twhile (pq.size()) {\n\t\t\tcell cur = pq.top();\n\t\t\tpq.pop();\n\t\t\tfor (pair<int, int> move: moves) {\n\t\t\t\tint nextRow = cur.row + move.first, nextCol = cur.col + move.second;\n\t\t\t\tif (nextRow >= 0 && nextRow < n && nextCol >= 0 && nextCol < m && (dist[nextRow][nextCol] == -1 || cur.val + grid[nextRow][nextCol] < dist[nextRow][nextCol])) {\n\t\t\t\t\tdist[nextRow][nextCol] = cur.val + grid[nextRow][nextCol];\n\t\t\t\t\tpq.push(cell(nextRow, nextCol, dist[nextRow][nextCol]));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn dist[n - 1][m - 1];\n\t};\n\tcin.clear();\n\treturn dijkstra2DArrayVer3(grid);\n}",
+      "file": "problems/PE083/PE083.hpp",
+      "inputFile": "problems/PE083/PE083.txt",
+      "lines": 59,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE083() {\n\tfreopen(\"problems/PE083/PE083.txt\", \"r\", stdin);\n\tvector<vector<int>> grid;\n\tstring str;\n\twhile (getline(cin, str)) {\n\t\tstringstream ss(str);\n\t\tvector<int> row;\n\t\twhile (getline(ss, str, ',')) {\n\t\t\trow.push_back(stoi(str));\n\t\t}\n\t\tgrid.push_back(row);\n\t}\n\tfunction<int(vector<vector<int>>)> dijkstra2DArrayVer3 = [] (vector<vector<int>> grid) {\n\t\tstruct cell {\n\t\t\tint row, col, val;\n\t\t\tcell() {}\n\t\t\tcell(int r, int c, int v) : row(r), col(c), val(v) {}\n\t\t};\n\t\tstruct compareCell {\n\t\t\tbool operator()(const cell& a, const cell& b) const {\n\t\t        return a.val > b.val;\n\t\t    }\n\t\t};\n\t\tint n = grid.size(), m = grid[0].size();\n\t\tvector<pair<int, int>> moves = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};\n\t\tvector<vector<int>> dist(n, vector<int>(m, -1));\n\t\tpriority_queue<cell, vector<cell>, compareCell> pq;\n\t\tdist[0][0] = grid[0][0];\n\t\tpq.push(cell(0, 0, dist[0][0]));\n\t\twhile (pq.size()) {\n\t\t\tcell cur = pq.top();\n\t\t\tpq.pop();\n\t\t\tfor (pair<int, int> move: moves) {\n\t\t\t\tint nextRow = cur.row + move.first, nextCol = cur.col + move.second;\n\t\t\t\tif (nextRow >= 0 && nextRow < n && nextCol >= 0 && nextCol < m && (dist[nextRow][nextCol] == -1 || cur.val + grid[nextRow][nextCol] < dist[nextRow][nextCol])) {\n\t\t\t\t\tdist[nextRow][nextCol] = cur.val + grid[nextRow][nextCol];\n\t\t\t\t\tpq.push(cell(nextRow, nextCol, dist[nextRow][nextCol]));\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn dist[n - 1][m - 1];\n\t};\n\tcin.clear();\n\treturn dijkstra2DArrayVer3(grid);\n}\n\n//\tTitle:\tProblem 83 - Path sum: four ways\n//\tURL:\thttps://projecteuler.net/problem=83\n//\tInput:\tPE083()\n//\tOutput:\t425185\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=83",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE083.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE083/PE083.hpp"
     },
     {
       "id": 84,
       "codeId": "PE084",
       "title": "Monopoly Odds",
       "call": "PE084(4, 3)",
-      "status": "unsolved",
-      "note": "NOT SOLVED",
-      "answer": null,
-      "file": "PE084.hpp",
+      "status": "solved",
+      "note": "",
+      "answer": "101524",
+      "file": "problems/PE084/PE084.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P084.cpp",
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE084() {\n\t\n}",
+      "lines": 81,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE084(int diceSide, int modalStr) {\n\tmt19937 rng(42);\n\tconst int maxTurn = 1000000;\n\tconst int numCell = 40;\n\tint cntPop[40] = {};\n\tconst int CC[] = {2, 17, 33};\n\tconst int CH[] = {7, 22, 36};\n\tconst int R[] = {5, 15, 25};\n\tconst int U[] = {12, 12, 28};\n\n\tvector<int> chest(16), chance(16);\n\tiota(chest.begin(), chest.end(), 1);\n\tiota(chance.begin(), chance.end(), 1);\n\tshuffle(chest.begin(), chest.end(), rng);\n\tshuffle(chance.begin(), chance.end(), rng);\n\n\tint cur = 0, cntDbl = 0;\n\tfor (int turn = 1; turn <= maxTurn; turn++) {\n\t\tint dice1 = (rng() % diceSide) + 1;\n\t\tint dice2 = (rng() % diceSide) + 1;\n\t\tint next = (cur + dice1 + dice2) % numCell;\n\t\tcntDbl = (dice1 == dice2) ? cntDbl + 1 : 0;\n\t\tif (cntDbl == 3) {\n\t\t\tnext = 10;\n\t\t\tcntDbl = 0;\n\t\t}\n\t\tfor (int type = 0; type < 3; type++) {\n\t\t\tif (next == CC[type]) {\n\t\t\t\tif (chest.front() == 1) next = 0;\n\t\t\t\telse if (chest.front() == 2) next = 10;\n\t\t\t\trotate(chest.begin(), chest.begin() + 1, chest.end());\n\t\t\t} else if (next == CH[type]) {\n\t\t\t\tswitch (chance.front()) {\n\t\t\t\t\tcase 1: next = 0; break;\n\t\t\t\t\tcase 2: next = 10; break;\n\t\t\t\t\tcase 3: next = 11; break;\n\t\t\t\t\tcase 4: next = 24; break;\n\t\t\t\t\tcase 5: next = 39; break;\n\t\t\t\t\tcase 6: next = R[0]; break;\n\t\t\t\t\tcase 7:\n\t\t\t\t\tcase 8: next = R[(type + 1) % 3]; break;\n\t\t\t\t\tcase 9: next = U[(type + 1) % 3]; break;\n\t\t\t\t\tcase 10: next = (next + numCell - 3) % numCell; break;\n\t\t\t\t}\n\t\t\t\trotate(chance.begin(), chance.begin() + 1, chance.end());\n\t\t\t}\n\t\t}\n\t\tif (next == 30) next = 10;\n\t\tcntPop[next]++;\n\t\tcur = next;\n\t}\n\n\tvector<pair<int, int>> rank;\n\tfor (int cell = 0; cell < numCell; cell++) {\n\t\trank.push_back({cntPop[cell], cell});\n\t}\n\tsort(rank.begin(), rank.end(), [](const auto& a, const auto& b) {\n\t\treturn a.first > b.first;\n\t});\n\n\tstring res;\n\tfor (int i = 0; i < modalStr; i++) {\n\t\tif (rank[i].second < 10) res += '0';\n\t\tres += to_string(rank[i].second);\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 84 - Monopoly Odds\n//\tURL:\thttps://projecteuler.net/problem=84\n//\tInput:\tPE084(4, 3)\n//\tOutput:\t101524\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=84",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE084.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE084/PE084.hpp"
     },
     {
       "id": 85,
@@ -1368,13 +1284,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "2772",
-      "file": "PE085.hpp",
+      "file": "problems/PE085/PE085.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P085.cpp",
-      "lines": 19,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE085(int num) {\n\tlong long width = 1, height = num, res, near = LLONG_MAX;\n\twhile (width <= height) {\n\t\tlong long area = width * (width + 1) * height * (height + 1) / 4;\n\t\tif (abs(area - num) < near) {\n\t\t\tnear = abs(area - num);\n\t\t\tres = width * height;\n\t\t}\n\t\tif (area > num) {\n\t\t\theight --;\n\t\t} else {\n\t\t\twidth ++;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 30,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE085(int num) {\n\tlong long width = 1, height = num, res, near = LLONG_MAX;\n\twhile (width <= height) {\n\t\tlong long area = width * (width + 1) * height * (height + 1) / 4;\n\t\tif (abs(area - num) < near) {\n\t\t\tnear = abs(area - num);\n\t\t\tres = width * height;\n\t\t}\n\t\tif (area > num) {\n\t\t\theight --;\n\t\t} else {\n\t\t\twidth ++;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 85 - Counting Rectangles\n//\tURL:\thttps://projecteuler.net/problem=85\n//\tInput:\tPE085(2000000)\n//\tOutput:\t2772\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=85",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE085.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE085/PE085.hpp"
     },
     {
       "id": 86,
@@ -1384,13 +1299,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "1818",
-      "file": "PE086.hpp",
+      "file": "problems/PE086/PE086.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P086.cpp",
-      "lines": 18,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE086(int num) {\n\tint cnt = 0;\n\tfor (int width = 1; ; width ++) {\n\t\tfor (int height = 2; height <= width << 1; height ++) {\n\t\t\tdouble hypotenuse = hypot(width, height);\n\t\t\tif (hypotenuse == (int)hypotenuse) {\n\t\t\t\tcnt += height <= width ? height >> 1 : width - (height + 1) / 2 + 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt >= num) {\n\t\t\treturn width;\n\t\t}\n\t}\n\treturn -1;\n}",
+      "lines": 29,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE086(int num) {\n\tint cnt = 0;\n\tfor (int width = 1; ; width ++) {\n\t\tfor (int height = 2; height <= width << 1; height ++) {\n\t\t\tdouble hypotenuse = hypot(width, height);\n\t\t\tif (hypotenuse == (int)hypotenuse) {\n\t\t\t\tcnt += height <= width ? height >> 1 : width - (height + 1) / 2 + 1;\n\t\t\t}\n\t\t}\n\t\tif (cnt >= num) {\n\t\t\treturn width;\n\t\t}\n\t}\n\treturn -1;\n}\n\n//\tTitle:\tProblem 86 - Cuboid Route\n//\tURL:\thttps://projecteuler.net/problem=86\n//\tInput:\tPE086(1000000)\n//\tOutput:\t1818\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=86",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE086.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE086/PE086.hpp"
     },
     {
       "id": 87,
@@ -1400,13 +1314,12 @@ window.EULER_DATA = {
       "status": "need_improve",
       "note": "NEED IMPROVE",
       "answer": null,
-      "file": "PE087.hpp",
+      "file": "problems/PE087/PE087.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 39,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE087(int num) {\n\tunordered_map<int, bool> ok;\n\tfunction<vector<int>(int)> sievePrime = [&] (int num) {\n\t\tvector<int> res;\n\t\tvector<bool> sieve(num);\n\t\tfor (long long i = 2; i < num; i += 1 + (i != 2)) {\n\t\t\tif (!sieve[i]) {\n\t\t\t\tres.push_back(i);\n\t\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\t\tsieve[j] = true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> primes = sievePrime(sqrt(num));\n\tfor (int prime1: primes) {\n\t\tint val1 = prime1 * prime1;\n\t\tfor (int prime2: primes) {\n\t\t\tint val2 = val1 + prime2 * prime2 * prime2;\n\t\t\tif (val2 < num) {\n\t\t\t\tfor (int prime3: primes) {\n\t\t\t\t\tint val3 = val2 + prime3 * prime3 * prime3 * prime3;\n\t\t\t\t\tif (val3 < num) {\n\t\t\t\t\t\tok[val3] = true;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\treturn ok.size();\n}",
+      "lines": 50,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE087(int num) {\n\tunordered_map<int, bool> ok;\n\tfunction<vector<int>(int)> sievePrime = [&] (int num) {\n\t\tvector<int> res;\n\t\tvector<bool> sieve(num);\n\t\tfor (long long i = 2; i < num; i += 1 + (i != 2)) {\n\t\t\tif (!sieve[i]) {\n\t\t\t\tres.push_back(i);\n\t\t\t\tfor (long long j = i * i; j < num; j += i) {\n\t\t\t\t\tsieve[j] = true;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tvector<int> primes = sievePrime(sqrt(num));\n\tfor (int prime1: primes) {\n\t\tint val1 = prime1 * prime1;\n\t\tfor (int prime2: primes) {\n\t\t\tint val2 = val1 + prime2 * prime2 * prime2;\n\t\t\tif (val2 < num) {\n\t\t\t\tfor (int prime3: primes) {\n\t\t\t\t\tint val3 = val2 + prime3 * prime3 * prime3 * prime3;\n\t\t\t\t\tif (val3 < num) {\n\t\t\t\t\t\tok[val3] = true;\n\t\t\t\t\t} else {\n\t\t\t\t\t\tbreak;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t} else {\n\t\t\t\tbreak;\n\t\t\t}\n\t\t}\n\t}\n\treturn ok.size();\n}\n\n//\tTitle:\tProblem 87 - Prime Power Triples\n//\tURL:\thttps://projecteuler.net/problem=87\n//\tInput:\tPE087(50000000)\n//\tOutput:\tN/A\n//\tStatus:\tNeed Improve\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=87",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE087.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE087/PE087.hpp"
     },
     {
       "id": 88,
@@ -1416,13 +1329,12 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE088.hpp",
+      "file": "problems/PE088/PE088.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE088() {\n\t\n}",
+      "lines": 17,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE088() {\n\t\n}\n\n//\tTitle:\tProblem 88 - Product-sum Numbers\n//\tURL:\thttps://projecteuler.net/problem=88\n//\tInput:\tPE088(12000)\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=88",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE088.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE088/PE088.hpp"
     },
     {
       "id": 89,
@@ -1432,13 +1344,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "743",
-      "file": "PE089.hpp",
-      "inputFile": "PE089.txt",
-      "oldVersionFile": "old_version/P089.cpp",
-      "lines": 37,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE089() {\n\tfreopen(\"PE089.txt\", \"r\", stdin);\n\tint res = 0;\n\tstring s;\n\tvector<pair<string, int>> romanNumeral = {{\"M\", 1000}, {\"CM\", 900}, {\"D\", 500}, {\"CD\", 400}, {\"C\", 100}, {\"XC\", 90}, {\"L\", 50}, {\"XL\", 40}, {\"X\", 10}, {\"IX\", 9}, {\"V\", 5}, {\"IV\", 4}, {\"I\", 1}};\n\tfunction<string(int)> num2Roman = [&] (int num) {\n\t\tstring res;\n\t\tfor (pair<string, int> roman: romanNumeral) {\n\t\t\twhile (roman.second <= num) {\n\t\t\t\tnum -= roman.second;\n\t\t\t\tres += roman.first;\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tfunction<int(string)> roman2Num = [&] (string str) {\n\t\tint res = 0, n = str.length();\n\t\tfor (int i = 0; i < n; ) {\n\t\t\tfor (pair<string, int> roman: romanNumeral) {\n\t\t\t\tif (i + roman.first.length() <= n && str.substr(i, roman.first.length()) == roman.first) {\n\t\t\t\t\tres += roman.second;\n\t\t\t\t\ti += roman.first.length();\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\twhile (cin >> s) {\n\t\tres += s.length() - num2Roman(roman2Num(s)).length();\n\t}\n\tcin.clear();\n\treturn res;\n}",
+      "file": "problems/PE089/PE089.hpp",
+      "inputFile": "problems/PE089/PE089.txt",
+      "lines": 48,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE089() {\n\tfreopen(\"problems/PE089/PE089.txt\", \"r\", stdin);\n\tint res = 0;\n\tstring s;\n\tvector<pair<string, int>> romanNumeral = {{\"M\", 1000}, {\"CM\", 900}, {\"D\", 500}, {\"CD\", 400}, {\"C\", 100}, {\"XC\", 90}, {\"L\", 50}, {\"XL\", 40}, {\"X\", 10}, {\"IX\", 9}, {\"V\", 5}, {\"IV\", 4}, {\"I\", 1}};\n\tfunction<string(int)> num2Roman = [&] (int num) {\n\t\tstring res;\n\t\tfor (pair<string, int> roman: romanNumeral) {\n\t\t\twhile (roman.second <= num) {\n\t\t\t\tnum -= roman.second;\n\t\t\t\tres += roman.first;\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\tfunction<int(string)> roman2Num = [&] (string str) {\n\t\tint res = 0, n = str.length();\n\t\tfor (int i = 0; i < n; ) {\n\t\t\tfor (pair<string, int> roman: romanNumeral) {\n\t\t\t\tif (i + roman.first.length() <= n && str.substr(i, roman.first.length()) == roman.first) {\n\t\t\t\t\tres += roman.second;\n\t\t\t\t\ti += roman.first.length();\n\t\t\t\t\tbreak;\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t\treturn res;\n\t};\n\twhile (cin >> s) {\n\t\tres += s.length() - num2Roman(roman2Num(s)).length();\n\t}\n\tcin.clear();\n\treturn res;\n}\n\n//\tTitle:\tProblem 89 - Roman Numerals\n//\tURL:\thttps://projecteuler.net/problem=89\n//\tInput:\tPE089()\n//\tOutput:\t743\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=89",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE089.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE089/PE089.hpp"
     },
     {
       "id": 90,
@@ -1448,13 +1359,12 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE090.hpp",
+      "file": "problems/PE090/PE090.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE090() {\n\t\n}",
+      "lines": 17,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE090() {\n\t\n}\n\n//\tTitle:\tProblem 90 - Cube Digit Pairs\n//\tURL:\thttps://projecteuler.net/problem=90\n//\tInput:\tPE090(2)\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=90",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE090.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE090/PE090.hpp"
     },
     {
       "id": 91,
@@ -1464,13 +1374,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "14234",
-      "file": "PE091.hpp",
+      "file": "problems/PE091/PE091.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P091.cpp",
-      "lines": 15,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE091(int num) {\n\tint res = num * num * 3;\n\tfor (int x = 1; x <= num; x ++) {\n\t\tres += min(num - x, x) * 2;\n\t\tfor (int y = 1; y < x; y ++) {\n\t\t\tint gcd = __gcd(x, y), baseX = x / gcd, baseY = y / gcd;\n\t\t\tres += min((num - y) / baseX, x / baseY) * 2;\n\t\t\tres += min(y / baseX, (num - x) / baseY) * 2;\n\t\t}\n\t}\n\treturn res;\n}",
+      "lines": 26,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE091(int num) {\n\tint res = num * num * 3;\n\tfor (int x = 1; x <= num; x ++) {\n\t\tres += min(num - x, x) * 2;\n\t\tfor (int y = 1; y < x; y ++) {\n\t\t\tint gcd = __gcd(x, y), baseX = x / gcd, baseY = y / gcd;\n\t\t\tres += min((num - y) / baseX, x / baseY) * 2;\n\t\t\tres += min(y / baseX, (num - x) / baseY) * 2;\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 91 - Right Triangles with Integer Coordinates\n//\tURL:\thttps://projecteuler.net/problem=91\n//\tInput:\tPE091(50)\n//\tOutput:\t14234\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=91",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE091.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE091/PE091.hpp"
     },
     {
       "id": 92,
@@ -1480,13 +1389,12 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE092.hpp",
+      "file": "problems/PE092/PE092.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE092() {\n\t\n}",
+      "lines": 17,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE092() {\n\t\n}\n\n//\tTitle:\tProblem 92 - Square Digit Chains\n//\tURL:\thttps://projecteuler.net/problem=92\n//\tInput:\tPE092(10000000)\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=92",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE092.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE092/PE092.hpp"
     },
     {
       "id": 93,
@@ -1496,13 +1404,12 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE093.hpp",
+      "file": "problems/PE093/PE093.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE093() {\n\t\n}",
+      "lines": 17,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE093() {\n\t\n}\n\n//\tTitle:\tProblem 93 - Arithmetic Expressions\n//\tURL:\thttps://projecteuler.net/problem=93\n//\tInput:\tPE093()\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=93",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE093.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE093/PE093.hpp"
     },
     {
       "id": 94,
@@ -1512,29 +1419,27 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE094.hpp",
+      "file": "problems/PE094/PE094.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE094() {\n\t\n}",
+      "lines": 17,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE094() {\n\t\n}\n\n//\tTitle:\tProblem 94 - Almost Equilateral Triangles\n//\tURL:\thttps://projecteuler.net/problem=94\n//\tInput:\tPE094(1000000000)\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=94",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE094.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE094/PE094.hpp"
     },
     {
       "id": 95,
       "codeId": "PE095",
       "title": "Amicable Chains",
       "call": "PE095(1000000)",
-      "status": "unsolved",
-      "note": "NOT SOLVED",
-      "answer": null,
-      "file": "PE095.hpp",
+      "status": "solved",
+      "note": "",
+      "answer": "14316",
+      "file": "problems/PE095/PE095.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P095.cpp",
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE095() {\n\t\n}",
+      "lines": 59,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE095(int range) {\n\tvector<int> sumDiv(range + 1, 1);\n\tsumDiv[0] = sumDiv[1] = 0;\n\tfor (int i = 2; i * 2 <= range; i++) {\n\t\tfor (int j = i * 2; j <= range; j += i) {\n\t\t\tsumDiv[j] += i;\n\t\t}\n\t}\n\n\tvector<bool> visited(range + 1, false);\n\tint res = -1;\n\tsize_t maxChain = 0;\n\n\tfor (int num = 2; num <= range; num++) {\n\t\tif (visited[num]) continue;\n\t\tvector<int> chains = {num};\n\t\tvisited[num] = true;\n\t\tbool valid = true;\n\n\t\twhile (true) {\n\t\t\tint nxt = sumDiv[chains.back()];\n\t\t\tif (nxt <= 1 || nxt > range) {\n\t\t\t\tvalid = false;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tauto it = find(chains.begin(), chains.end(), nxt);\n\t\t\tif (it != chains.end()) {\n\t\t\t\tchains.erase(chains.begin(), it);\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tif (visited[nxt]) {\n\t\t\t\tvalid = false;\n\t\t\t\tbreak;\n\t\t\t}\n\t\t\tvisited[nxt] = true;\n\t\t\tchains.push_back(nxt);\n\t\t}\n\n\t\tif (valid && chains.size() > maxChain) {\n\t\t\tmaxChain = chains.size();\n\t\t\tres = *min_element(chains.begin(), chains.end());\n\t\t}\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 95 - Amicable Chains\n//\tURL:\thttps://projecteuler.net/problem=95\n//\tInput:\tPE095(1000000)\n//\tOutput:\t14316\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=95",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE095.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE095/PE095.hpp"
     },
     {
       "id": 96,
@@ -1544,13 +1449,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "24702",
-      "file": "PE096.hpp",
-      "inputFile": "PE096.txt",
-      "oldVersionFile": "old_version/P096.cpp",
-      "lines": 51,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE096() {\n\tfreopen(\"PE096.txt\", \"r\", stdin);\n\tvector<vector<int>> sudoku, solvedSudoku;\n\tvector<vector<vector<bool>>> square;\n\tvector<vector<bool>> row, col;\n\tint res = 0;\n\tstring s;\n\tbool ok;\n\tfunction<void(int, int)> solveSudoku = [&] (int curRow, int curCol) {\n\t\tif (!ok) {\n\t\t\ttie(curRow, curCol) = make_pair(curRow + (curCol == 9), curCol % 9);\n\t\t\tif (curRow == 9) {\n\t\t\t\tsolvedSudoku = sudoku;\n\t\t\t\tok = true;\n\t\t\t} else if (sudoku[curRow][curCol]) {\n\t\t\t\tsolveSudoku(curRow, curCol + 1);\n\t\t\t} else {\n\t\t\t\tfor (int i = 1; i < 10; i ++) {\n\t\t\t\t\tif (!square[curRow / 3][curCol / 3][i] && !row[curRow][i] && !col[curCol][i]) {\n\t\t\t\t\t\tsquare[curRow / 3][curCol / 3][i] = row[curRow][i] = col[curCol][i] = true;\n\t\t\t\t\t\tsudoku[curRow][curCol] = i;\n\t\t\t\t\t\tsolveSudoku(curRow, curCol + 1);\n\t\t\t\t\t\tsudoku[curRow][curCol] = 0;\n\t\t\t\t\t\tsquare[curRow / 3][curCol / 3][i] = row[curRow][i] = col[curCol][i] = false;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t};\n\twhile (cin >> s >> s) {\n\t\tsquare = vector<vector<vector<bool>>>(3, vector<vector<bool>>(3, vector<bool>(10)));\n\t\trow = col = vector<vector<bool>>(9, vector<bool>(10));\n\t\tsudoku = vector<vector<int>>(9, vector<int>(9));\n\t\tok = false;\n\t\tfor (int i = 0; i < 9; i ++) {\n\t\t\tcin >> s;\n\t\t\tfor (int j = 0; j < 9; j ++) {\n\t\t\t\tint num = s[j] - '0';\n\t\t\t\tsudoku[i][j] = num;\n\t\t\t\tsquare[i / 3][j / 3][num] = row[i][num] = col[j][num] = true;\n\t\t\t}\n\t\t}\n\t\tsolveSudoku(0, 0);\n\t\tres += solvedSudoku[0][0] * 100 + solvedSudoku[0][1] * 10 + solvedSudoku[0][2];\n\t}\n\tcin.clear();\n\treturn res;\n}",
+      "file": "problems/PE096/PE096.hpp",
+      "inputFile": "problems/PE096/PE096.txt",
+      "lines": 62,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE096() {\n\tfreopen(\"problems/PE096/PE096.txt\", \"r\", stdin);\n\tvector<vector<int>> sudoku, solvedSudoku;\n\tvector<vector<vector<bool>>> square;\n\tvector<vector<bool>> row, col;\n\tint res = 0;\n\tstring s;\n\tbool ok;\n\tfunction<void(int, int)> solveSudoku = [&] (int curRow, int curCol) {\n\t\tif (!ok) {\n\t\t\ttie(curRow, curCol) = make_pair(curRow + (curCol == 9), curCol % 9);\n\t\t\tif (curRow == 9) {\n\t\t\t\tsolvedSudoku = sudoku;\n\t\t\t\tok = true;\n\t\t\t} else if (sudoku[curRow][curCol]) {\n\t\t\t\tsolveSudoku(curRow, curCol + 1);\n\t\t\t} else {\n\t\t\t\tfor (int i = 1; i < 10; i ++) {\n\t\t\t\t\tif (!square[curRow / 3][curCol / 3][i] && !row[curRow][i] && !col[curCol][i]) {\n\t\t\t\t\t\tsquare[curRow / 3][curCol / 3][i] = row[curRow][i] = col[curCol][i] = true;\n\t\t\t\t\t\tsudoku[curRow][curCol] = i;\n\t\t\t\t\t\tsolveSudoku(curRow, curCol + 1);\n\t\t\t\t\t\tsudoku[curRow][curCol] = 0;\n\t\t\t\t\t\tsquare[curRow / 3][curCol / 3][i] = row[curRow][i] = col[curCol][i] = false;\n\t\t\t\t\t}\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t};\n\twhile (cin >> s >> s) {\n\t\tsquare = vector<vector<vector<bool>>>(3, vector<vector<bool>>(3, vector<bool>(10)));\n\t\trow = col = vector<vector<bool>>(9, vector<bool>(10));\n\t\tsudoku = vector<vector<int>>(9, vector<int>(9));\n\t\tok = false;\n\t\tfor (int i = 0; i < 9; i ++) {\n\t\t\tcin >> s;\n\t\t\tfor (int j = 0; j < 9; j ++) {\n\t\t\t\tint num = s[j] - '0';\n\t\t\t\tsudoku[i][j] = num;\n\t\t\t\tsquare[i / 3][j / 3][num] = row[i][num] = col[j][num] = true;\n\t\t\t}\n\t\t}\n\t\tsolveSudoku(0, 0);\n\t\tres += solvedSudoku[0][0] * 100 + solvedSudoku[0][1] * 10 + solvedSudoku[0][2];\n\t}\n\tcin.clear();\n\treturn res;\n}\n\n//\tTitle:\tProblem 96 - Su Doku\n//\tURL:\thttps://projecteuler.net/problem=96\n//\tInput:\tPE096()\n//\tOutput:\t24702\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=96",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE096.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE096/PE096.hpp"
     },
     {
       "id": 97,
@@ -1560,13 +1464,12 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE097.hpp",
+      "file": "problems/PE097/PE097.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE097() {\n\t\n}",
+      "lines": 17,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE097() {\n\t\n}\n\n//\tTitle:\tProblem 97 - Large Non-Mersenne Prime\n//\tURL:\thttps://projecteuler.net/problem=97\n//\tInput:\tPE097()\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=97",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE097.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE097/PE097.hpp"
     },
     {
       "id": 98,
@@ -1576,13 +1479,12 @@ window.EULER_DATA = {
       "status": "unsolved",
       "note": "NOT SOLVED",
       "answer": null,
-      "file": "PE098.hpp",
+      "file": "problems/PE098/PE098.hpp",
       "inputFile": null,
-      "oldVersionFile": null,
-      "lines": 6,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE098() {\n\t\n}",
+      "lines": 17,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE098() {\n\t\n}\n\n//\tTitle:\tProblem 98 - Anagramic Squares\n//\tURL:\thttps://projecteuler.net/problem=98\n//\tInput:\tPE098()\n//\tOutput:\tN/A\n//\tStatus:\tUnsolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=98",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE098.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE098/PE098.hpp"
     },
     {
       "id": 99,
@@ -1592,13 +1494,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "709",
-      "file": "PE099.hpp",
-      "inputFile": "PE099.txt",
-      "oldVersionFile": "old_version/P099.cpp",
-      "lines": 14,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint PE099() {\n\tfreopen(\"PE099.txt\", \"r\", stdin);\n\tmap<long double, int> lst;\n\tstring s;\n\tfor (int i = 1; cin >> s; i ++) {\n\t\tint pos = s.find(','), base = stoi(s.substr(0, pos)), exp = stoi(s.substr(pos + 1));\n\t\tlst[exp * log(base)] = i;\n\t}\n\tcin.clear();\n\treturn rbegin(lst)->second;\n}",
+      "file": "problems/PE099/PE099.hpp",
+      "inputFile": "problems/PE099/PE099.txt",
+      "lines": 25,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE099() {\n\tfreopen(\"problems/PE099/PE099.txt\", \"r\", stdin);\n\tmap<long double, int> lst;\n\tstring s;\n\tfor (int i = 1; cin >> s; i ++) {\n\t\tint pos = s.find(','), base = stoi(s.substr(0, pos)), exp = stoi(s.substr(pos + 1));\n\t\tlst[exp * log(base)] = i;\n\t}\n\tcin.clear();\n\treturn rbegin(lst)->second;\n}\n\n//\tTitle:\tProblem 99 - Largest Exponential\n//\tURL:\thttps://projecteuler.net/problem=99\n//\tInput:\tPE099()\n//\tOutput:\t709\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=99",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE099.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE099/PE099.hpp"
     },
     {
       "id": 100,
@@ -1608,13 +1509,12 @@ window.EULER_DATA = {
       "status": "solved",
       "note": "",
       "answer": "756872327473",
-      "file": "PE100.hpp",
+      "file": "problems/PE100/PE100.hpp",
       "inputFile": null,
-      "oldVersionFile": "old_version/P100.cpp",
-      "lines": 10,
-      "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE100(long long num) {\n\tlong long blue = 3, all = 4;\n\twhile (all <= num) {\n\t\ttie(blue, all) = make_pair(blue * 3 + all * 2 - 2, blue * 4 + all * 3 - 3);\n\t}\n\treturn blue;\n}",
+      "lines": 21,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE100(long long num) {\n\tlong long blue = 3, all = 4;\n\twhile (all <= num) {\n\t\ttie(blue, all) = make_pair(blue * 3 + all * 2 - 2, blue * 4 + all * 3 - 3);\n\t}\n\treturn blue;\n}\n\n//\tTitle:\tProblem 100 - Arranged Probability\n//\tURL:\thttps://projecteuler.net/problem=100\n//\tInput:\tPE100(1000000000000)\n//\tOutput:\t756872327473\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=100",
-      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/PE100.hpp"
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/main/problems/PE100/PE100.hpp"
     }
   ]
 };

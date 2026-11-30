@@ -224,7 +224,7 @@ int main() {
 	cout << "Problem 081 (Path sum: two ways): " << PE081() << endl;
 	cout << "Problem 082 (Path sum: three ways): " << PE082() << endl;
 	cout << "Problem 083 (Path sum: four ways): " << PE083() << endl;
-//	cout << "Problem 084 (Monopoly Odds): " << PE084(4, 3) << endl; // NOT SOLVED
+	cout << "Problem 084 (Monopoly Odds): " << PE084(4, 3) << endl;
 	cout << "Problem 085 (Counting Rectangles): " << PE085(2000000) << endl;
 	cout << "Problem 086 (Cuboid Route): " << PE086(1000000) << endl;
 //	cout << "Problem 087 (Prime Power Triples): " << PE087(50000000) << endl; // NEED IMPROVE
@@ -235,7 +235,7 @@ int main() {
 //	cout << "Problem 092 (Square Digit Chains): " << PE092(10000000) << endl; // NOT SOLVED
 //	cout << "Problem 093 (Arithmetic Expressions): " << PE093() << endl; // NOT SOLVED
 //	cout << "Problem 094 (Almost Equilateral Triangles): " << PE094(1000000000) << endl; // NOT SOLVED
-//	cout << "Problem 095 (Amicable Chains): " << PE095(1000000) << endl; // NOT SOLVED
+	cout << "Problem 095 (Amicable Chains): " << PE095(1000000) << endl;
 	cout << "Problem 096 (Su Doku): " << PE096() << endl;
 //	cout << "Problem 097 (Large Non-Mersenne Prime): " << PE097() << endl; // NOT SOLVED
 //	cout << "Problem 098 (Anagramic Squares): " << PE098() << endl; // NOT SOLVED

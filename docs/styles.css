@@ -911,15 +911,50 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 14px;
+  gap: 10px;
+  padding: 6px 12px;
   border-bottom: 1px solid var(--border);
   background: rgba(148, 163, 184, 0.06);
 }
 
-.code-filename {
+.code-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code-tab {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.code-tab:hover {
+  color: var(--text);
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.code-tab.active {
+  color: var(--text);
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+.v1-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.14);
+  color: var(--accent);
+  border: 1px solid rgba(99, 102, 241, 0.28);
 }
 
 .code-scroll {

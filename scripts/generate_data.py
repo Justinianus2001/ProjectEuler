@@ -89,39 +89,35 @@ def build_dataset():
             },
         )
 
-        hpp_name = f"PE{pid:03d}.hpp"
-        hpp_path = ROOT / hpp_name
-        code = hpp_path.read_text(encoding="utf-8", errors="replace") if hpp_path.exists() else ""
+        code_id = meta["code_id"]
+        hpp_rel = f"problems/{code_id}/{code_id}.hpp"
+        hpp_path = ROOT / hpp_rel
+        code = hpp_path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n") if hpp_path.exists() else ""
         lines = len(code.splitlines()) if code else 0
         total_lines += lines
 
-        txt_name = f"PE{pid:03d}.txt"
-        has_input_file = (ROOT / txt_name).exists()
-
-        old_cpp_name = f"old_version/P{pid:03d}.cpp"
-        has_old_version = (ROOT / old_cpp_name).exists()
+        txt_rel = f"problems/{code_id}/{code_id}.txt"
+        has_input_file = (ROOT / txt_rel).exists()
 
         answer = answers.get(pid)
         if answer is None and meta["status"] == "solved":
-            # Fallback if main.exe wasn't run
             answer = "N/A"
 
         problems.append(
             {
                 "id": pid,
-                "codeId": meta["code_id"],
+                "codeId": code_id,
                 "title": meta["title"],
                 "call": meta["call"],
                 "status": meta["status"],
                 "note": meta["note"],
                 "answer": answer,
-                "file": hpp_name,
-                "inputFile": txt_name if has_input_file else None,
-                "oldVersionFile": old_cpp_name if has_old_version else None,
+                "file": hpp_rel,
+                "inputFile": txt_rel if has_input_file else None,
                 "lines": lines,
                 "code": code,
                 "eulerUrl": f"https://projecteuler.net/problem={pid}",
-                "githubUrl": f"https://github.com/Justinianus2001/ProjectEuler/blob/main/{hpp_name}",
+                "githubUrl": f"https://github.com/Justinianus2001/ProjectEuler/blob/main/{hpp_rel}",
             }
         )
 
