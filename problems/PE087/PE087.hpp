@@ -6,45 +6,42 @@
 using namespace std;
 
 int PE087(int num) {
-	unordered_map<int, bool> ok;
-	function<vector<int>(int)> sievePrime = [&] (int num) {
-		vector<int> res;
-		vector<bool> sieve(num);
-		for (long long i = 2; i < num; i += 1 + (i != 2)) {
-			if (!sieve[i]) {
-				res.push_back(i);
-				for (long long j = i * i; j < num; j += i) {
-					sieve[j] = true;
-				}
-			}
-		}
-		return res;
-	};
-	vector<int> primes = sievePrime(sqrt(num));
-	for (int prime1: primes) {
-		int val1 = prime1 * prime1;
-		for (int prime2: primes) {
-			int val2 = val1 + prime2 * prime2 * prime2;
-			if (val2 < num) {
-				for (int prime3: primes) {
-					int val3 = val2 + prime3 * prime3 * prime3 * prime3;
-					if (val3 < num) {
-						ok[val3] = true;
-					} else {
-						break;
-					}
-				}
-			} else {
-				break;
+	int limit = sqrt(num) + 1;
+	vector<bool> sieve(limit, false);
+	vector<int> primes;
+	for (int i = 2; i < limit; i++) {
+		if (!sieve[i]) {
+			primes.push_back(i);
+			for (long long j = 1LL * i * i; j < limit; j += i) {
+				sieve[j] = true;
 			}
 		}
 	}
-	return ok.size();
+
+	vector<uint8_t> ok(num, 0);
+	int res = 0;
+	for (int p1 : primes) {
+		long long v1 = 1LL * p1 * p1;
+		if (v1 >= num) break;
+		for (int p2 : primes) {
+			long long v2 = v1 + 1LL * p2 * p2 * p2;
+			if (v2 >= num) break;
+			for (int p3 : primes) {
+				long long v3 = v2 + 1LL * p3 * p3 * p3 * p3;
+				if (v3 >= num) break;
+				if (!ok[v3]) {
+					ok[v3] = 1;
+					res++;
+				}
+			}
+		}
+	}
+	return res;
 }
 
 //	Title:	Problem 87 - Prime Power Triples
 //	URL:	https://projecteuler.net/problem=87
 //	Input:	PE087(50000000)
-//	Output:	N/A
-//	Status:	Need Improve
+//	Output:	1097343
+//	Status:	Solved
 //	Lang:	C++

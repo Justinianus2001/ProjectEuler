@@ -6,48 +6,52 @@
 using namespace std;
 
 int PE074(int num, int term) {
-	int res = 0;
-	vector<int> fact(10, 1);
-	unordered_map<int, int> cnt;
-	function<int(int)> sumFactDigit = [&] (int num) {
-		int res = 0;
-		while (num) {
-			res += fact[num % 10];
-			num /= 10;
-		}
-		return res;
-	};
-	for (int i = 2; i < 10; i ++) {
+	int fact[10] = {1};
+	for (int i = 1; i < 10; i++) {
 		fact[i] = fact[i - 1] * i;
 	}
+	auto sumFactDigit = [&](int n) {
+		int s = 0;
+		while (n) {
+			s += fact[n % 10];
+			n /= 10;
+		}
+		return s;
+	};
+
+	const int maxVal = 2600000;
+	vector<int> cnt(maxVal, 0);
 	cnt[169] = cnt[363601] = cnt[1454] = 3;
 	cnt[871] = cnt[45361] = 2;
 	cnt[872] = cnt[45362] = 2;
-	for (int i = 1; i < num; i ++) {
+
+	int res = 0;
+	for (int i = 1; i < num; i++) {
 		if (!cnt[i]) {
 			vector<int> chain;
-			int val = 0, cur = i;
+			int cur = i;
+			int tail = 0;
 			while (true) {
+				if (cnt[cur]) {
+					tail = cnt[cur];
+					break;
+				}
+				chain.push_back(cur);
 				int next = sumFactDigit(cur);
 				if (cur == next) {
+					tail = 0;
 					break;
 				}
-				val ++;
-				chain.push_back(cur);
 				cur = next;
-				if (cur < num && cnt[cur]) {
-					val += cnt[cur];
-					break;
-				}
 			}
-			for (int x: chain) {
-				if (x < num) {
-					cnt[x] = val;
-				}
-				val --;
+			int len = tail + (int)chain.size();
+			for (int x : chain) {
+				cnt[x] = len--;
 			}
 		}
-		res += cnt[i] == term;
+		if (cnt[i] == term) {
+			res++;
+		}
 	}
 	return res;
 }
@@ -55,6 +59,6 @@ int PE074(int num, int term) {
 //	Title:	Problem 74 - Digit Factorial Chains
 //	URL:	https://projecteuler.net/problem=74
 //	Input:	PE074(1000000, 60)
-//	Output:	N/A
-//	Status:	Need Improve
+//	Output:	402
+//	Status:	Solved
 //	Lang:	C++

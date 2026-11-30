@@ -39,6 +39,8 @@ def sync_all():
 
     for p in data["problems"]:
         pid = p["id"]
+        if not p["file"]:
+            continue
         hpp_path = ROOT / p["file"]
         if not hpp_path.exists():
             hpp_path = ROOT / "problems" / p["codeId"] / f"{p['codeId']}.hpp"

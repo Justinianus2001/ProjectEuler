@@ -47,15 +47,16 @@
   </header>
 
   <main class="container main-content">
+    <div id="dashboard-view" class="dashboard-view">
     <!-- Hero & Stats Dashboard -->
     <section class="hero-section">
       <div class="hero-left">
         <div class="eyebrow">Algorithmic &amp; Mathematical Archive</div>
         <h1 class="hero-title">Project Euler Progress &amp; C++ Solutions</h1>
         <p class="hero-desc">
-          A curated collection of my C++ solutions for the first 100 problems on
-          <a href="https://projecteuler.net" target="_blank" rel="noopener noreferrer">ProjectEuler.net</a>.
-          Answers are hidden by default to prevent spoilers — click any problem to inspect the code and reveal its output.
+          A curated collection of my C++ solutions tracked against the full
+          <a href="https://projecteuler.net/archives" target="_blank" rel="noopener noreferrer">ProjectEuler.net Archives</a>
+          (1–<span id="hero-total-count">1021</span>). Answers are hidden by default to prevent spoilers — click any problem to inspect the code or open it on Project Euler.
         </p>
 
         <div class="hero-badges">
@@ -110,8 +111,8 @@
     <section class="panel matrix-panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">Progress Matrix (001 – 100)</h2>
-          <p class="panel-subtitle">Click any cell to open its C++ implementation and verified answer</p>
+          <h2 class="panel-title" id="matrix-title">Progress Matrix (001 – 100)</h2>
+          <p class="panel-subtitle">Select a 100-problem block below, then click any cell to inspect</p>
         </div>
         <div class="legend">
           <span class="legend-item"><i class="dot dot-solved"></i> Solved</span>
@@ -119,7 +120,8 @@
           <span class="legend-item"><i class="dot dot-unsolved"></i> Unsolved</span>
         </div>
       </div>
-      <div id="matrix-grid" class="matrix-grid" role="grid" aria-label="Project Euler 1 to 100 progress grid"></div>
+      <div id="block-tabs" class="block-tabs" role="tablist" aria-label="Problem range blocks"></div>
+      <div id="matrix-grid" class="matrix-grid" role="grid" aria-label="Project Euler progress grid"></div>
     </section>
 
     <!-- Controls & Problem List -->
@@ -141,9 +143,13 @@
         </div>
 
         <div class="toolbar-right">
+          <select id="block-select" class="select-input" aria-label="Filter by 100-problem block">
+            <option value="all">All Blocks</option>
+          </select>
+
           <select id="sort-select" class="select-input" aria-label="Sort problems">
-            <option value="id-asc">ID: 001 &rarr; 100</option>
-            <option value="id-desc">ID: 100 &rarr; 001</option>
+            <option value="id-asc">ID: Low &rarr; High</option>
+            <option value="id-desc">ID: High &rarr; Low</option>
             <option value="lines-desc">Code: Longest First</option>
             <option value="lines-asc">Code: Shortest First</option>
           </select>
@@ -157,40 +163,34 @@
 
       <div id="results-info" class="results-info"></div>
       <div id="problems-container" class="problems-grid"></div>
+      <div id="pagination-bar" class="pagination-bar hidden">
+        <button id="btn-load-more" class="btn btn-ghost" type="button">Show More</button>
+        <button id="btn-show-all" class="btn btn-ghost" type="button">Show All</button>
+      </div>
       <div id="empty-state" class="empty-state hidden">
         <p>No problems match your current search or filter.</p>
         <button id="reset-filters" class="btn btn-ghost" type="button">Reset Filters</button>
       </div>
     </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>
-        Built for <a href="https://github.com/Justinianus2001/ProjectEuler" target="_blank" rel="noopener noreferrer">Justinianus2001/ProjectEuler</a>
-        &middot; All solutions written in C++.
-      </p>
-      <p class="footer-note">Press <kbd>/</kbd> to search, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to navigate solutions, <kbd>Esc</kbd> to close.</p>
     </div>
-  </footer>
 
-  <!-- Solution Detail Modal -->
-  <div id="solution-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <span id="modal-id-badge" class="id-badge">PE001</span>
-          <h2 id="modal-title" class="modal-title">Problem Title</h2>
-          <span id="modal-status-badge" class="status-badge">Solved</span>
-        </div>
-        <div class="modal-header-actions">
-          <button id="modal-prev" class="btn btn-icon" type="button" title="Previous problem (&larr;)">&larr;</button>
-          <button id="modal-next" class="btn btn-icon" type="button" title="Next problem (&rarr;)">&rarr;</button>
-          <button id="modal-close" class="btn btn-icon" type="button" title="Close (Esc)">&times;</button>
+    <!-- Full-Page Problem Detail View -->
+    <section id="detail-view" class="detail-view hidden" aria-labelledby="modal-title">
+      <div class="detail-topbar">
+        <button id="modal-close" class="btn btn-ghost" type="button">&larr; Back to Problems</button>
+        <div class="detail-nav">
+          <button id="modal-prev" class="btn btn-ghost btn-sm" type="button" title="Previous problem (&larr;)">&larr; Prev</button>
+          <button id="modal-next" class="btn btn-ghost btn-sm" type="button" title="Next problem (&rarr;)">Next &rarr;</button>
         </div>
       </div>
 
-      <div class="modal-body">
+      <div class="detail-header-card">
+        <div class="modal-title-group">
+          <span id="modal-id-badge" class="id-badge">PE001</span>
+          <h1 id="modal-title" class="detail-title">Problem Title</h1>
+          <span id="modal-status-badge" class="status-badge">Solved</span>
+        </div>
+
         <div class="modal-meta-row">
           <div class="meta-chip">
             <span class="meta-label">Entry Call:</span>
@@ -214,38 +214,73 @@
         </div>
 
         <div id="modal-note-banner" class="note-banner hidden"></div>
+      </div>
 
-        <!-- Answer Spoiler Box -->
-        <div class="answer-box">
-          <div class="answer-left">
-            <span class="answer-label">Verified Output</span>
-            <div class="answer-value-wrap">
-              <code id="modal-answer" class="answer-value blurred">233168</code>
+      <div class="detail-grid">
+        <aside class="detail-sidebar">
+          <!-- Answer Spoiler Box -->
+          <div class="answer-box">
+            <div class="answer-left">
+              <span class="answer-label">Verified Output</span>
+              <div class="answer-value-wrap">
+                <code id="modal-answer" class="answer-value blurred">233168</code>
+              </div>
+            </div>
+            <div class="answer-actions">
+              <button id="btn-reveal-answer" class="btn btn-ghost btn-sm" type="button">Reveal Answer</button>
+              <button id="btn-copy-answer" class="btn btn-ghost btn-sm" type="button">Copy</button>
             </div>
           </div>
-          <div class="answer-actions">
-            <button id="btn-reveal-answer" class="btn btn-ghost btn-sm" type="button">Reveal Answer</button>
-            <button id="btn-copy-answer" class="btn btn-ghost btn-sm" type="button">Copy</button>
-          </div>
-        </div>
 
-        <!-- Code Viewer -->
-        <div class="code-panel">
-          <div class="code-panel-header">
-            <span class="code-filename" id="code-filename">PE001.hpp</span>
-            <button id="btn-copy-code" class="btn btn-ghost btn-sm" type="button">Copy C++ Code</button>
+          <!-- Interactive Playground -->
+          <div id="playground-box" class="playground-box hidden">
+            <div class="playground-header">
+              <span class="playground-title">&#9889; Interactive Playground</span>
+              <button id="btn-playground-reset" class="btn btn-ghost btn-sm" type="button">Reset</button>
+            </div>
+            <form id="playground-form" class="playground-form">
+              <div id="playground-fields" class="playground-fields"></div>
+              <button id="btn-playground-run" class="btn btn-primary btn-sm" type="submit">Run Solution</button>
+            </form>
+            <div id="playground-output-row" class="playground-output-row hidden">
+              <span class="playground-out-label">Result:</span>
+              <code id="playground-output" class="playground-output"></code>
+              <span id="playground-time" class="playground-time"></span>
+            </div>
+            <div id="playground-error" class="playground-error hidden"></div>
           </div>
-          <div class="code-scroll">
-            <pre><code id="modal-code" class="language-cpp"></code></pre>
+        </aside>
+
+        <!-- Full Unclipped Code Viewer -->
+        <div class="detail-code-area">
+          <div class="code-panel code-panel-full">
+            <div class="code-panel-header">
+              <span class="code-filename" id="code-filename">PE001.hpp</span>
+              <button id="btn-copy-code" class="btn btn-ghost btn-sm" type="button">Copy C++ Code</button>
+            </div>
+            <div class="code-scroll code-scroll-full">
+              <pre><code id="modal-code" class="language-cpp"></code></pre>
+            </div>
           </div>
         </div>
       </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        Built for <a href="https://github.com/Justinianus2001/ProjectEuler" target="_blank" rel="noopener noreferrer">Justinianus2001/ProjectEuler</a>
+        &middot; All solutions written in C++.
+      </p>
+      <p class="footer-note">Press <kbd>/</kbd> to search, <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to navigate solutions, <kbd>Esc</kbd> to go back.</p>
     </div>
-  </div>
+  </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/languages/cpp.min.js"></script>
   <script src="data/problems.js"></script>
+  <script src="playground.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

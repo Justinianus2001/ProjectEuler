@@ -6,15 +6,26 @@
 using namespace std;
 
 long long PE062(int num) {
-	map<string, vector<long long>> perm;
-	for (long long i = 1; ; i ++) {
+	unordered_map<string, vector<long long>> perm;
+	size_t curLen = 1;
+	for (long long i = 1; ; i++) {
 		long long cube = i * i * i;
 		string s = to_string(cube);
-		sort(begin(s), end(s));
-		perm[s].push_back(cube);
-		if (perm[s].size() == num) {
-			return perm[s].front();
+		if (s.length() > curLen) {
+			long long best = LLONG_MAX;
+			for (const auto& kv : perm) {
+				if (kv.second.size() == (size_t)num) {
+					best = min(best, kv.second.front());
+				}
+			}
+			if (best != LLONG_MAX) {
+				return best;
+			}
+			perm.clear();
+			curLen = s.length();
 		}
+		sort(s.begin(), s.end());
+		perm[s].push_back(cube);
 	}
 	return -1;
 }

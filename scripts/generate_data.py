@@ -4,6 +4,7 @@ Generate docs/data/problems.json and docs/data/problems.js from main.cpp,
 PE*.hpp, PE*.txt, old_version/P*.cpp, and main.exe output.
 """
 
+import argparse
 import json
 import os
 import re
@@ -13,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS_DATA_DIR = ROOT / "docs" / "data"
+DEFAULT_TOTAL_PROBLEMS = 1021
 
 
 def parse_main_cpp(main_path: Path):
@@ -69,30 +71,32 @@ def run_main_exe(exe_path: Path):
     return answers
 
 
-def build_dataset():
+def build_dataset(total_problems: int = DEFAULT_TOTAL_PROBLEMS):
     entries = parse_main_cpp(ROOT / "main.cpp")
     answers = run_main_exe(ROOT / "main.exe")
 
+    max_id = max([total_problems, 100, *entries.keys()])
     problems = []
     total_lines = 0
 
-    for pid in range(1, 101):
+    for pid in range(1, max_id + 1):
+        code_id = f"PE{pid:03d}"
         meta = entries.get(
             pid,
             {
                 "id": pid,
-                "code_id": f"PE{pid:03d}",
+                "code_id": code_id,
                 "title": f"Problem {pid}",
-                "call": f"PE{pid:03d}()",
+                "call": f"{code_id}()",
                 "status": "unsolved",
                 "note": "",
             },
         )
 
-        code_id = meta["code_id"]
         hpp_rel = f"problems/{code_id}/{code_id}.hpp"
         hpp_path = ROOT / hpp_rel
-        code = hpp_path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n") if hpp_path.exists() else ""
+        has_hpp = hpp_path.exists()
+        code = hpp_path.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n") if has_hpp else ""
         lines = len(code.splitlines()) if code else 0
         total_lines += lines
 
@@ -108,16 +112,16 @@ def build_dataset():
                 "id": pid,
                 "codeId": code_id,
                 "title": meta["title"],
-                "call": meta["call"],
+                "call": meta["call"] if has_hpp else None,
                 "status": meta["status"],
                 "note": meta["note"],
                 "answer": answer,
-                "file": hpp_rel,
+                "file": hpp_rel if has_hpp else None,
                 "inputFile": txt_rel if has_input_file else None,
                 "lines": lines,
                 "code": code,
                 "eulerUrl": f"https://projecteuler.net/problem={pid}",
-                "githubUrl": f"https://github.com/Justinianus2001/ProjectEuler/blob/main/{hpp_rel}",
+                "githubUrl": f"https://github.com/Justinianus2001/ProjectEuler/blob/main/{hpp_rel}" if has_hpp else None,
             }
         )
 
@@ -161,4 +165,12 @@ def build_dataset():
 
 
 if __name__ == "__main__":
-    build_dataset()
+    parser = argparse.ArgumentParser(description="Generate ProjectEuler web dataset.")
+    parser.add_argument(
+        "--total",
+        type=int,
+        default=DEFAULT_TOTAL_PROBLEMS,
+        help="Total number of Project Euler problems to include in the web catalog.",
+    )
+    args = parser.parse_args()
+    build_dataset(total_problems=args.total)

@@ -6,30 +6,37 @@
 using namespace std;
 
 int PE070(int num) {
-	int res;
-	double mn = DBL_MAX;
-	function<int(int)> getPhi = [] (int num) {
-		int res = num;
-		for (int i = 2; i * i <= num; i ++) {
-			if (!(num % i)) {
-				while (!(num % i)) {
-					num /= i;
-				}
-				res -= res / i;
+	vector<int> phi(num);
+	iota(phi.begin(), phi.end(), 0);
+	for (int i = 2; i < num; i++) {
+		if (phi[i] == i) {
+			for (int j = i; j < num; j += i) {
+				phi[j] -= phi[j] / i;
 			}
 		}
-		if (num > 1) {
-			res -= res / num;
+	}
+
+	auto isPerm = [](int a, int b) {
+		int cnt[10] = {};
+		while (a) {
+			cnt[a % 10]++;
+			a /= 10;
 		}
-		return res;
+		while (b) {
+			cnt[b % 10]--;
+			b /= 10;
+		}
+		for (int c : cnt) {
+			if (c != 0) return false;
+		}
+		return true;
 	};
-	for (int i = 2; i < num; i ++) {
-		int phi = getPhi(i);
-		double val = (double)i / phi;
-		string x = to_string(i), y = to_string(phi);
-		sort(begin(x), end(x));
-		sort(begin(y), end(y));
-		if (x == y && val < mn) {
+
+	int res = 0;
+	double mn = DBL_MAX;
+	for (int i = 2; i < num; i++) {
+		double val = (double)i / phi[i];
+		if (val < mn && isPerm(i, phi[i])) {
 			mn = val;
 			res = i;
 		}
@@ -40,6 +47,6 @@ int PE070(int num) {
 //	Title:	Problem 70 - Totient Permutation
 //	URL:	https://projecteuler.net/problem=70
 //	Input:	PE070(10000000)
-//	Output:	N/A
-//	Status:	Need Improve
+//	Output:	8319823
+//	Status:	Solved
 //	Lang:	C++

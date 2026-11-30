@@ -6,40 +6,40 @@
 using namespace std;
 
 int PE051(int num) {
-	function<bool(int)> isPrime = [] (int val) {
-		for (int i = 2; i * i <= val; i += 1 + (i != 2)) {
-			if (!(val % i)) {
-				return false;
+	const int limit = 1000000;
+	vector<bool> isPrime(limit, true);
+	isPrime[0] = isPrime[1] = false;
+	for (int i = 2; i * i < limit; i++) {
+		if (isPrime[i]) {
+			for (int j = i * i; j < limit; j += i) {
+				isPrime[j] = false;
 			}
 		}
-		return val > 1;
-	};
-	for (int i = 2; ; i += 1 + (i != 2)) {
-		if (isPrime(i)) {
-			vector<int> pos[10];
-			string s = to_string(i);
-			int len = s.length();
-			for (int i = 0; i < len; i ++) {
-				pos[s[i] - '0'].push_back(i);
-			}
-			for (int j = 0; j < 10; j ++) {
-				if (pos[j].size()) {
-					int cnt = 0;
-					for (int k = 0; k < 10; k ++) {
-						if (j != k) {
-							string t = s;
-							for (int x: pos[j]) {
-								t[x] = k + '0';
-							}
-							if (isPrime(stoi(t))) {
-								cnt ++;
-							}
-						}
-					}
-					if (cnt == num) {
-						return i;
-					}
+	}
+
+	for (int p = 11; p < limit; p += 2) {
+		if (!isPrime[p]) continue;
+		string s = to_string(p);
+		int len = s.length();
+		vector<int> pos[10];
+		for (int idx = 0; idx < len; idx++) {
+			pos[s[idx] - '0'].push_back(idx);
+		}
+		for (int d = 0; d <= 10 - num; d++) {
+			if (pos[d].empty()) continue;
+			int cnt = 0;
+			int startK = (pos[d][0] == 0) ? 1 : 0;
+			for (int k = startK; k < 10; k++) {
+				string t = s;
+				for (int idx : pos[d]) {
+					t[idx] = '0' + k;
 				}
+				if (isPrime[stoi(t)]) {
+					cnt++;
+				}
+			}
+			if (cnt >= num) {
+				return p;
 			}
 		}
 	}
@@ -49,6 +49,6 @@ int PE051(int num) {
 //	Title:	Problem 51 - Prime Digit Replacements
 //	URL:	https://projecteuler.net/problem=51
 //	Input:	PE051(8)
-//	Output:	N/A
-//	Status:	Need Improve
+//	Output:	121313
+//	Status:	Solved
 //	Lang:	C++
