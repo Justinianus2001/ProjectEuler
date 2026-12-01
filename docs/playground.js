@@ -1392,5 +1392,114 @@
         return b.toString();
       },
     },
+    101: {
+      params: [{ name: "degree", label: "Polynomial degree", type: "number", default: 10, min: 1, max: 12 }],
+      run: ([degree]) => {
+        const u = (n) => {
+          let val = 0n, p = 1n, bn = BigInt(-n);
+          for (let i = 0; i <= degree; i++) {
+            val += p;
+            p *= bn;
+          }
+          return val;
+        };
+        const seq = [];
+        for (let n = 1; n <= degree; n++) seq.push(u(n));
+        let sumFIT = 0n;
+        for (let k = 1; k <= degree; k++) {
+          let diff = seq.slice(0, k);
+          let fit = 0n;
+          while (diff.length > 0) {
+            fit += diff[diff.length - 1];
+            const nextDiff = [];
+            for (let i = 1; i < diff.length; i++) nextDiff.push(diff[i] - diff[i - 1]);
+            diff = nextDiff;
+          }
+          sumFIT += fit;
+        }
+        return sumFIT.toString();
+      },
+    },
+    106: {
+      params: [{ name: "n", label: "Set size N", type: "number", default: 12, min: 4, max: 20 }],
+      run: ([n]) => {
+        const nCr = (N, R) => {
+          let res = 1n;
+          for (let i = 1n; i <= BigInt(R); i++) res = (res * (BigInt(N) - BigInt(R) + i)) / i;
+          return res;
+        };
+        let res = 0n;
+        for (let k = 2; 2 * k <= n; k++) {
+          const c2k = nCr(2 * k, k);
+          const cat = c2k / BigInt(k + 1);
+          res += nCr(n, 2 * k) * (c2k / 2n - cat);
+        }
+        return res.toString();
+      },
+    },
+    108: {
+      params: [{ name: "target", label: "Distinct solutions (> K)", type: "number", default: 1000, min: 1, max: 5000 }],
+      run: ([target]) => {
+        const threshold = 2 * target - 1;
+        for (let n = 1; ; n++) {
+          let temp = n, divSq = 1;
+          for (let p = 2; p * p <= temp; p += p === 2 ? 1 : 2) {
+            if (temp % p === 0) {
+              let e = 0;
+              while (temp % p === 0) { temp = Math.floor(temp / p); e++; }
+              divSq *= 2 * e + 1;
+            }
+          }
+          if (temp > 1) divSq *= 3;
+          if (divSq > threshold) return String(n);
+        }
+      },
+    },
+    109: {
+      params: [{ name: "maxScore", label: "Checkout score < N", type: "number", default: 100, min: 3, max: 171 }],
+      run: ([maxScore]) => {
+        const all = [], doubles = [];
+        for (let i = 1; i <= 20; i++) {
+          all.push(i, 2 * i, 3 * i);
+          doubles.push(2 * i);
+        }
+        all.push(25, 50);
+        doubles.push(50);
+        let ways = 0;
+        for (const d of doubles) {
+          if (d < maxScore) ways++;
+          for (let i = 0; i < all.length; i++) {
+            if (all[i] + d < maxScore) ways++;
+            for (let j = i; j < all.length; j++) {
+              if (all[i] + all[j] + d < maxScore) ways++;
+            }
+          }
+        }
+        return String(ways);
+      },
+    },
+    110: {
+      params: [{ name: "target", label: "Distinct solutions (> K)", type: "number", default: 4000000, min: 1, max: 100000000 }],
+      run: ([target]) => {
+        const primes = [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n, 41n, 43n, 47n];
+        const threshold = BigInt(2 * target - 1);
+        let bestN = null;
+        const dfs = (idx, maxExp, curN, divSq) => {
+          if (divSq > threshold) {
+            if (bestN === null || curN < bestN) bestN = curN;
+            return;
+          }
+          if (idx >= primes.length) return;
+          let nextN = curN;
+          for (let e = 1; e <= maxExp; e++) {
+            nextN *= primes[idx];
+            if (bestN !== null && nextN >= bestN) break;
+            dfs(idx + 1, e, nextN, divSq * BigInt(2 * e + 1));
+          }
+        };
+        dfs(0, 60, 1n, 1n);
+        return bestN.toString();
+      },
+    },
   };
 })();

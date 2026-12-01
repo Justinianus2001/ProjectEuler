@@ -241,5 +241,15 @@ int main() {
 	cout << "Problem 098 (Anagramic Squares): " << PE098() << endl;
 	cout << "Problem 099 (Largest Exponential): " << PE099() << endl;
 	cout << "Problem 100 (Arranged Probability): " << PE100(1000000000000) << endl;
+	cout << "Problem 101 (Optimum Polynomial): " << PE101(10) << endl;
+	cout << "Problem 102 (Triangle Containment): " << PE102() << endl;
+	cout << "Problem 103 (Special Subset Sums: Optimum): " << PE103() << endl;
+	cout << "Problem 104 (Pandigital Fibonacci Ends): " << PE104() << endl;
+	cout << "Problem 105 (Special Subset Sums: Testing): " << PE105() << endl;
+	cout << "Problem 106 (Special Subset Sums: Meta-testing): " << PE106(12) << endl;
+	cout << "Problem 107 (Minimal Network): " << PE107() << endl;
+	cout << "Problem 108 (Diophantine Reciprocals I): " << PE108(1000) << endl;
+	cout << "Problem 109 (Darts): " << PE109(100) << endl;
+	cout << "Problem 110 (Diophantine Reciprocals II): " << PE110(4000000) << endl;
 	return 0;
 }

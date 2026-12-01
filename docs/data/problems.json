@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:12:34.135182+00:00",
+  "generatedAt": "2026-12-01T02:31:09.857513+00:00",
   "repo": {
     "owner": "Justinianus2001",
     "name": "ProjectEuler",
@@ -10,10 +10,10 @@
   },
   "stats": {
     "total": 1021,
-    "solved": 100,
+    "solved": 110,
     "needImprove": 0,
-    "unsolved": 921,
-    "totalLines": 4191
+    "unsolved": 911,
+    "totalLines": 4652
   },
   "problems": [
     {
@@ -1919,162 +1919,192 @@
     {
       "id": 101,
       "codeId": "PE101",
-      "title": "Problem 101",
-      "call": null,
-      "status": "unsolved",
+      "title": "Optimum Polynomial",
+      "call": "PE101(10)",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
+      "answer": "37076114526",
+      "explanation": {
+        "approach": "Tính bảng sai phân tiến Newton trên k giá trị đầu u_1..u_k (k = 1..10); giá trị dự đoán sai đầu tiên (FIT) tại n = k + 1 chính là tổng các phần tử cuối ở mỗi hàng sai phân.",
+        "complexity": "Time: O(D³) | Space: O(D)"
+      },
+      "file": "problems/PE101/PE101.hpp",
       "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "lines": 45,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE101(int degree) {\n\tauto u = [&](int n) {\n\t\tlong long val = 0, p = 1;\n\t\tfor (int i = 0; i <= degree; i++) {\n\t\t\tval += p;\n\t\t\tp *= -n;\n\t\t}\n\t\treturn val;\n\t};\n\n\tvector<long long> seq(degree + 1);\n\tfor (int n = 1; n <= degree; n++) {\n\t\tseq[n] = u(n);\n\t}\n\n\tlong long sumFIT = 0;\n\tfor (int k = 1; k <= degree; k++) {\n\t\tvector<long long> diff(seq.begin() + 1, seq.begin() + k + 1);\n\t\tlong long fit = 0;\n\t\twhile (!diff.empty()) {\n\t\t\tfit += diff.back();\n\t\t\tvector<long long> nextDiff;\n\t\t\tfor (size_t i = 1; i < diff.size(); i++) {\n\t\t\t\tnextDiff.push_back(diff[i] - diff[i - 1]);\n\t\t\t}\n\t\t\tdiff = move(nextDiff);\n\t\t}\n\t\tsumFIT += fit;\n\t}\n\treturn sumFIT;\n}\n\n//\tTitle:\tProblem 101 - Optimum Polynomial\n//\tURL:\thttps://projecteuler.net/problem=101\n//\tInput:\tPE101(10)\n//\tOutput:\t37076114526\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=101",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE101/PE101.hpp"
     },
     {
       "id": 102,
       "codeId": "PE102",
-      "title": "Problem 102",
-      "call": null,
-      "status": "unsolved",
+      "title": "Triangle Containment",
+      "call": "PE102()",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
-      "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "answer": "228",
+      "explanation": {
+        "approach": "Đọc 1,000 tam giác từ PE102.txt; kiểm tra gốc tọa độ O(0,0) nằm hoàn toàn bên trong tam giác ABC bằng 3 tích có hướng (B-A)×(-A), (C-B)×(-B), (A-C)×(-C) cùng dấu khác 0.",
+        "complexity": "Time: O(N) | Space: O(1)"
+      },
+      "file": "problems/PE102/PE102.hpp",
+      "inputFile": "problems/PE102/PE102.txt",
+      "lines": 42,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE102() {\n\tifstream fin(\"problems/PE102/PE102.txt\");\n\tif (!fin.is_open()) return -1;\n\n\tauto cross = [](long long x1, long long y1, long long x2, long long y2) {\n\t\treturn x1 * y2 - y1 * x2;\n\t};\n\n\tstring line;\n\tint cnt = 0;\n\twhile (getline(fin, line)) {\n\t\tif (line.empty()) continue;\n\t\tfor (char& c : line) {\n\t\t\tif (c == ',') c = ' ';\n\t\t}\n\t\tstringstream ss(line);\n\t\tlong long x1, y1, x2, y2, x3, y3;\n\t\tif (ss >> x1 >> y1 >> x2 >> y2 >> x3 >> y3) {\n\t\t\tlong long c1 = cross(x2 - x1, y2 - y1, -x1, -y1);\n\t\t\tlong long c2 = cross(x3 - x2, y3 - y2, -x2, -y2);\n\t\t\tlong long c3 = cross(x1 - x3, y1 - y3, -x3, -y3);\n\t\t\tif ((c1 > 0 && c2 > 0 && c3 > 0) || (c1 < 0 && c2 < 0 && c3 < 0)) {\n\t\t\t\tcnt++;\n\t\t\t}\n\t\t}\n\t}\n\treturn cnt;\n}\n\n//\tTitle:\tProblem 102 - Triangle Containment\n//\tURL:\thttps://projecteuler.net/problem=102\n//\tInput:\tPE102()\n//\tOutput:\t228\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=102",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE102/PE102.hpp"
     },
     {
       "id": 103,
       "codeId": "PE103",
-      "title": "Problem 103",
-      "call": null,
-      "status": "unsolved",
+      "title": "Special Subset Sums: Optimum",
+      "call": "PE103()",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
+      "answer": "20313839404245",
+      "explanation": {
+        "approach": "Duyệt quay lui tập 7 phần tử tăng dần với chặn trên tổng < 256, cắt nhánh sớm bằng điều kiện tổng k+1 phần tử nhỏ nhất > tổng k phần tử lớn nhất và kiểm tra mọi tổng tập con phân biệt.",
+        "complexity": "Time: Backtracking có cắt nhánh | Space: O(2^N)"
+      },
+      "file": "problems/PE103/PE103.hpp",
       "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "lines": 65,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nstring PE103() {\n\tconst int N = 7;\n\tint bestSum = 256;\n\tvector<int> bestSet;\n\tvector<int> cur(N);\n\n\tauto isValid = [&](int len) {\n\t\t// Check condition 2: sum of smallest (k+1) > sum of largest k\n\t\tfor (int k = 1; 2 * k + 1 <= len; k++) {\n\t\t\tint left = 0, right = 0;\n\t\t\tfor (int i = 0; i <= k; i++) left += cur[i];\n\t\t\tfor (int i = 0; i < k; i++) right += cur[len - 1 - i];\n\t\t\tif (left <= right) return false;\n\t\t}\n\t\t// Check condition 1: all subset sums distinct\n\t\tvector<int> sums = {0};\n\t\tfor (int i = 0; i < len; i++) {\n\t\t\tint sz = sums.size();\n\t\t\tfor (int j = 0; j < sz; j++) {\n\t\t\t\tsums.push_back(sums[j] + cur[i]);\n\t\t\t}\n\t\t}\n\t\tsort(sums.begin(), sums.end());\n\t\tfor (size_t i = 1; i < sums.size(); i++) {\n\t\t\tif (sums[i] == sums[i - 1]) return false;\n\t\t}\n\t\treturn true;\n\t};\n\n\tfunction<void(int, int, int)> dfs = [&](int idx, int minVal, int curSum) {\n\t\tif (idx == N) {\n\t\t\tif (curSum < bestSum && isValid(N)) {\n\t\t\t\tbestSum = curSum;\n\t\t\t\tbestSet = cur;\n\t\t\t}\n\t\t\treturn;\n\t\t}\n\t\tint rem = N - idx;\n\t\tfor (int v = minVal; curSum + rem * v + rem * (rem - 1) / 2 < bestSum; v++) {\n\t\t\tcur[idx] = v;\n\t\t\tif (idx >= 2 && cur[0] + cur[1] <= cur[idx]) break;\n\t\t\tif (idx >= 4 && !isValid(idx + 1)) continue;\n\t\t\tdfs(idx + 1, v + 1, curSum + v);\n\t\t}\n\t};\n\n\tdfs(0, 11, 0);\n\tstring res;\n\tfor (int x : bestSet) res += to_string(x);\n\treturn res;\n}\n\n//\tTitle:\tProblem 103 - Special Subset Sums: Optimum\n//\tURL:\thttps://projecteuler.net/problem=103\n//\tInput:\tPE103()\n//\tOutput:\t20313839404245\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=103",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE103/PE103.hpp"
     },
     {
       "id": 104,
       "codeId": "PE104",
-      "title": "Problem 104",
-      "call": null,
-      "status": "unsolved",
+      "title": "Pandigital Fibonacci Ends",
+      "call": "PE104()",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
+      "answer": "329468",
+      "explanation": {
+        "approach": "Theo dõi 9 chữ số cuối của F_k bằng phép cộng modulo 10^9; khi đuôi thỏa pandigital 1–9, tính 9 chữ số đầu qua phần lẻ của log10(F_k) ≈ k·log10(φ) - log10(sqrt(5)).",
+        "complexity": "Time: O(K) | Space: O(1)"
+      },
+      "file": "problems/PE104/PE104.hpp",
       "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "lines": 46,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE104() {\n\tauto isPandigital9 = [](long long n) {\n\t\tif (n < 123456789LL) return false;\n\t\tint mask = 0;\n\t\tfor (int i = 0; i < 9; i++) {\n\t\t\tint d = n % 10;\n\t\t\tif (d == 0 || (mask & (1 << d))) return false;\n\t\t\tmask |= (1 << d);\n\t\t\tn /= 10;\n\t\t}\n\t\treturn mask == ((1 << 10) - 2);\n\t};\n\n\tconst long long MOD = 1000000000LL;\n\tconst long double LOG10_PHI = log10((1.0L + sqrt(5.0L)) / 2.0L);\n\tconst long double LOG10_SQRT5 = log10(sqrt(5.0L));\n\n\tlong long a = 1, b = 1;\n\tfor (int k = 3; ; k++) {\n\t\tlong long c = (a + b) % MOD;\n\t\ta = b;\n\t\tb = c;\n\t\tif (isPandigital9(c)) {\n\t\t\tlong double logVal = k * LOG10_PHI - LOG10_SQRT5;\n\t\t\tlong double frac = logVal - floor(logVal);\n\t\t\tlong long top9 = (long long)floor(pow(10.0L, frac + 8.0L));\n\t\t\tif (isPandigital9(top9)) {\n\t\t\t\treturn k;\n\t\t\t}\n\t\t}\n\t}\n}\n\n//\tTitle:\tProblem 104 - Pandigital Fibonacci Ends\n//\tURL:\thttps://projecteuler.net/problem=104\n//\tInput:\tPE104()\n//\tOutput:\t329468\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=104",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE104/PE104.hpp"
     },
     {
       "id": 105,
       "codeId": "PE105",
-      "title": "Problem 105",
-      "call": null,
-      "status": "unsolved",
+      "title": "Special Subset Sums: Testing",
+      "call": "PE105()",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
-      "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "answer": "73702",
+      "explanation": {
+        "approach": "Đọc 100 tập hợp từ PE105.txt; kiểm tra cả 2 điều kiện của tập tổng đặc biệt (tổng k+1 phần tử nhỏ nhất > tổng k phần tử lớn nhất và mọi tổng tập con phân biệt) rồi cộng tổng các tập hợp lệ.",
+        "complexity": "Time: O(M · 2^N · N) | Space: O(2^N)"
+      },
+      "file": "problems/PE105/PE105.hpp",
+      "inputFile": "problems/PE105/PE105.txt",
+      "lines": 59,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE105() {\n\tifstream fin(\"problems/PE105/PE105.txt\");\n\tif (!fin.is_open()) return -1;\n\n\tauto isSpecial = [](vector<int>& a) {\n\t\tsort(a.begin(), a.end());\n\t\tint n = a.size();\n\t\tfor (int k = 1; 2 * k + 1 <= n; k++) {\n\t\t\tint left = 0, right = 0;\n\t\t\tfor (int i = 0; i <= k; i++) left += a[i];\n\t\t\tfor (int i = 0; i < k; i++) right += a[n - 1 - i];\n\t\t\tif (left <= right) return false;\n\t\t}\n\t\tvector<int> sums = {0};\n\t\tsums.reserve(1 << n);\n\t\tfor (int x : a) {\n\t\t\tint sz = sums.size();\n\t\t\tfor (int i = 0; i < sz; i++) {\n\t\t\t\tsums.push_back(sums[i] + x);\n\t\t\t}\n\t\t}\n\t\tsort(sums.begin(), sums.end());\n\t\tfor (size_t i = 1; i < sums.size(); i++) {\n\t\t\tif (sums[i] == sums[i - 1]) return false;\n\t\t}\n\t\treturn true;\n\t};\n\n\tstring line;\n\tint totalSum = 0;\n\twhile (getline(fin, line)) {\n\t\tif (line.empty()) continue;\n\t\tfor (char& c : line) {\n\t\t\tif (c == ',') c = ' ';\n\t\t}\n\t\tstringstream ss(line);\n\t\tvector<int> a;\n\t\tint v;\n\t\twhile (ss >> v) a.push_back(v);\n\t\tif (!a.empty() && isSpecial(a)) {\n\t\t\ttotalSum += accumulate(a.begin(), a.end(), 0);\n\t\t}\n\t}\n\treturn totalSum;\n}\n\n//\tTitle:\tProblem 105 - Special Subset Sums: Testing\n//\tURL:\thttps://projecteuler.net/problem=105\n//\tInput:\tPE105()\n//\tOutput:\t73702\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=105",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE105/PE105.hpp"
     },
     {
       "id": 106,
       "codeId": "PE106",
-      "title": "Problem 106",
-      "call": null,
-      "status": "unsolved",
+      "title": "Special Subset Sums: Meta-testing",
+      "call": "PE106(12)",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
+      "answer": "21384",
+      "explanation": {
+        "approach": "Với hai tập con rời nhau cùng kích thước k ≥ 2, các cặp không cần kiểm tra (do phần tử tương ứng luôn nhỏ hơn) đếm qua số Catalan C_k; tổng cặp cần kiểm tra là Σ C(n, 2k)·(C(2k, k)/2 - C_k).",
+        "complexity": "Time: O(N²) | Space: O(1)"
+      },
+      "file": "problems/PE106/PE106.hpp",
       "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "lines": 32,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE106(int n) {\n\tauto nCr = [](int N, int R) {\n\t\tif (R < 0 || R > N) return 0LL;\n\t\tlong long res = 1;\n\t\tfor (int i = 1; i <= R; i++) {\n\t\t\tres = res * (N - R + i) / i;\n\t\t}\n\t\treturn res;\n\t};\n\n\tlong long res = 0;\n\tfor (int k = 2; 2 * k <= n; k++) {\n\t\tlong long choose2k = nCr(2 * k, k);\n\t\tlong long catalan = choose2k / (k + 1);\n\t\tres += nCr(n, 2 * k) * (choose2k / 2 - catalan);\n\t}\n\treturn res;\n}\n\n//\tTitle:\tProblem 106 - Special Subset Sums: Meta-testing\n//\tURL:\thttps://projecteuler.net/problem=106\n//\tInput:\tPE106(12)\n//\tOutput:\t21384\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=106",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE106/PE106.hpp"
     },
     {
       "id": 107,
       "codeId": "PE107",
-      "title": "Problem 107",
-      "call": null,
-      "status": "unsolved",
+      "title": "Minimal Network",
+      "call": "PE107()",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
-      "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "answer": "259679",
+      "explanation": {
+        "approach": "Đọc ma trận kề 40×40 từ PE107.txt, tính tổng trọng số tất cả cạnh và chạy thuật toán Kruskal (DSU) tìm cây khung nhỏ nhất (MST); phần tiết kiệm tối đa là hiệu hai tổng.",
+        "complexity": "Time: O(E log E) | Space: O(V + E)"
+      },
+      "file": "problems/PE107/PE107.hpp",
+      "inputFile": "problems/PE107/PE107.txt",
+      "lines": 59,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE107() {\n\tifstream fin(\"problems/PE107/PE107.txt\");\n\tif (!fin.is_open()) return -1;\n\n\tvector<tuple<int, int, int>> edges;\n\tlong long totalWeight = 0;\n\tstring line;\n\tint n = 0;\n\n\twhile (getline(fin, line)) {\n\t\tif (line.empty()) continue;\n\t\tfor (char& c : line) {\n\t\t\tif (c == ',') c = ' ';\n\t\t}\n\t\tstringstream ss(line);\n\t\tstring tok;\n\t\tint col = 0;\n\t\twhile (ss >> tok) {\n\t\t\tif (tok != \"-\" && n < col) {\n\t\t\t\tint w = stoi(tok);\n\t\t\t\ttotalWeight += w;\n\t\t\t\tedges.push_back({w, n, col});\n\t\t\t}\n\t\t\tcol++;\n\t\t}\n\t\tn++;\n\t}\n\n\tsort(edges.begin(), edges.end());\n\tvector<int> parent(n);\n\tiota(parent.begin(), parent.end(), 0);\n\tfunction<int(int)> findSet = [&](int u) {\n\t\treturn parent[u] == u ? u : (parent[u] = findSet(parent[u]));\n\t};\n\n\tlong long mstWeight = 0;\n\tfor (auto [w, u, v] : edges) {\n\t\tint ru = findSet(u), rv = findSet(v);\n\t\tif (ru != rv) {\n\t\t\tparent[ru] = rv;\n\t\t\tmstWeight += w;\n\t\t}\n\t}\n\treturn (int)(totalWeight - mstWeight);\n}\n\n//\tTitle:\tProblem 107 - Minimal Network\n//\tURL:\thttps://projecteuler.net/problem=107\n//\tInput:\tPE107()\n//\tOutput:\t259679\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=107",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE107/PE107.hpp"
     },
     {
       "id": 108,
       "codeId": "PE108",
-      "title": "Problem 108",
-      "call": null,
-      "status": "unsolved",
+      "title": "Diophantine Reciprocals I",
+      "call": "PE108(1000)",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
+      "answer": "180180",
+      "explanation": {
+        "approach": "Phương trình 1/x + 1/y = 1/n tương đương (x - n)(y - n) = n²; số nghiệm phân biệt (x ≤ y) là (d(n²) + 1) / 2 với d(n²) = Π(2e_i + 1). Tìm n nhỏ nhất có d(n²) > 1999.",
+        "complexity": "Time: O(N sqrt(N)) | Space: O(1)"
+      },
+      "file": "problems/PE108/PE108.hpp",
       "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "lines": 35,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE108(int target) {\n\tint threshold = 2 * target - 1;\n\tfor (int n = 1; ; n++) {\n\t\tint temp = n;\n\t\tint divSq = 1;\n\t\tfor (int p = 2; p * p <= temp; p += 1 + (p != 2)) {\n\t\t\tif (temp % p == 0) {\n\t\t\t\tint e = 0;\n\t\t\t\twhile (temp % p == 0) {\n\t\t\t\t\ttemp /= p;\n\t\t\t\t\te++;\n\t\t\t\t}\n\t\t\t\tdivSq *= (2 * e + 1);\n\t\t\t}\n\t\t}\n\t\tif (temp > 1) divSq *= 3;\n\t\tif (divSq > threshold) {\n\t\t\treturn n;\n\t\t}\n\t}\n}\n\n//\tTitle:\tProblem 108 - Diophantine Reciprocals I\n//\tURL:\thttps://projecteuler.net/problem=108\n//\tInput:\tPE108(1000)\n//\tOutput:\t180180\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=108",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE108/PE108.hpp"
     },
     {
       "id": 109,
       "codeId": "PE109",
-      "title": "Problem 109",
-      "call": null,
-      "status": "unsolved",
+      "title": "Darts",
+      "call": "PE109(100)",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
+      "answer": "38182",
+      "explanation": {
+        "approach": "Liệt kê mọi điểm hợp lệ của 1 phi tiêu (62 giá trị) và phi tiêu cuối bắt buộc là Double (21 giá trị); đếm số bộ 1, 2, 3 phi tiêu (không phân biệt thứ tự 2 phi tiêu đầu) có tổng < 100.",
+        "complexity": "Time: O(D · M²) | Space: O(M)"
+      },
+      "file": "problems/PE109/PE109.hpp",
       "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "lines": 39,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nint PE109(int maxScore) {\n\tvector<int> allScores, doubles;\n\tfor (int i = 1; i <= 20; i++) {\n\t\tallScores.push_back(i);\n\t\tallScores.push_back(2 * i);\n\t\tallScores.push_back(3 * i);\n\t\tdoubles.push_back(2 * i);\n\t}\n\tallScores.push_back(25);\n\tallScores.push_back(50);\n\tdoubles.push_back(50);\n\n\tint ways = 0;\n\tint m = allScores.size();\n\tfor (int d : doubles) {\n\t\tif (d < maxScore) ways++; // 1-dart checkout\n\t\tfor (int i = 0; i < m; i++) {\n\t\t\tif (allScores[i] + d < maxScore) ways++; // 2-dart checkout\n\t\t\tfor (int j = i; j < m; j++) {\n\t\t\t\tif (allScores[i] + allScores[j] + d < maxScore) ways++; // 3-dart checkout\n\t\t\t}\n\t\t}\n\t}\n\treturn ways;\n}\n\n//\tTitle:\tProblem 109 - Darts\n//\tURL:\thttps://projecteuler.net/problem=109\n//\tInput:\tPE109(100)\n//\tOutput:\t38182\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=109",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE109/PE109.hpp"
     },
     {
       "id": 110,
       "codeId": "PE110",
-      "title": "Problem 110",
-      "call": null,
-      "status": "unsolved",
+      "title": "Diophantine Reciprocals II",
+      "call": "PE110(4000000)",
+      "status": "solved",
       "note": "",
-      "answer": null,
-      "explanation": null,
-      "file": null,
+      "answer": "9350130049860600",
+      "explanation": {
+        "approach": "Mở rộng PE108 cho ngưỡng > 4,000,000 nghiệm (d(n²) > 7,999,999); dùng DFS sinh số mũ không tăng trên 15 số nguyên tố đầu tiên để tìm n nhỏ nhất.",
+        "complexity": "Time: DFS không tăng | Space: O(P)"
+      },
+      "file": "problems/PE110/PE110.hpp",
       "inputFile": null,
-      "lines": 0,
-      "code": "",
+      "lines": 39,
+      "code": "/*\n * Copyright (c) Justinianus\n * https://github.com/Justinianus2001/ProjectEuler\n */\n#include <bits/stdc++.h>\nusing namespace std;\n\nlong long PE110(long long target) {\n\tconst int primes[] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47};\n\tconst int numPrimes = 15;\n\tunsigned long long threshold = 2ULL * target - 1ULL;\n\tunsigned long long bestN = ULLONG_MAX;\n\n\tfunction<void(int, int, unsigned long long, unsigned long long)> dfs =\n\t\t[&](int idx, int maxExp, unsigned long long curN, unsigned long long divSq) {\n\t\t\tif (divSq > threshold) {\n\t\t\t\tif (curN < bestN) bestN = curN;\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tif (idx >= numPrimes) return;\n\n\t\t\tunsigned long long nextN = curN;\n\t\t\tfor (int e = 1; e <= maxExp; e++) {\n\t\t\t\tif (nextN > bestN / primes[idx]) break;\n\t\t\t\tnextN *= primes[idx];\n\t\t\t\tdfs(idx + 1, e, nextN, divSq * (2ULL * e + 1ULL));\n\t\t\t}\n\t\t};\n\n\tdfs(0, 60, 1ULL, 1ULL);\n\treturn (long long)bestN;\n}\n\n//\tTitle:\tProblem 110 - Diophantine Reciprocals II\n//\tURL:\thttps://projecteuler.net/problem=110\n//\tInput:\tPE110(4000000)\n//\tOutput:\t9350130049860600\n//\tStatus:\tSolved\n//\tLang:\tC++\n",
       "eulerUrl": "https://projecteuler.net/problem=110",
-      "githubUrl": null
+      "githubUrl": "https://github.com/Justinianus2001/ProjectEuler/blob/master/problems/PE110/PE110.hpp"
     },
     {
       "id": 111,

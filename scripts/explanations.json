@@ -398,5 +398,45 @@
   "100": {
     "approach": "Phương trình b(b-1) / (n(n-1)) = 1/2 là phương trình Pell biến đổi; sinh nghiệm trực tiếp bằng truy hồi (b, n) → (3b + 2n - 2, 4b + 3n - 3) tới khi n > 10^12.",
     "complexity": "Time: O(log N) | Space: O(1)"
+  },
+  "101": {
+    "approach": "Tính bảng sai phân tiến Newton trên k giá trị đầu u_1..u_k (k = 1..10); giá trị dự đoán sai đầu tiên (FIT) tại n = k + 1 chính là tổng các phần tử cuối ở mỗi hàng sai phân.",
+    "complexity": "Time: O(D³) | Space: O(D)"
+  },
+  "102": {
+    "approach": "Đọc 1,000 tam giác từ PE102.txt; kiểm tra gốc tọa độ O(0,0) nằm hoàn toàn bên trong tam giác ABC bằng 3 tích có hướng (B-A)×(-A), (C-B)×(-B), (A-C)×(-C) cùng dấu khác 0.",
+    "complexity": "Time: O(N) | Space: O(1)"
+  },
+  "103": {
+    "approach": "Duyệt quay lui tập 7 phần tử tăng dần với chặn trên tổng < 256, cắt nhánh sớm bằng điều kiện tổng k+1 phần tử nhỏ nhất > tổng k phần tử lớn nhất và kiểm tra mọi tổng tập con phân biệt.",
+    "complexity": "Time: Backtracking có cắt nhánh | Space: O(2^N)"
+  },
+  "104": {
+    "approach": "Theo dõi 9 chữ số cuối của F_k bằng phép cộng modulo 10^9; khi đuôi thỏa pandigital 1–9, tính 9 chữ số đầu qua phần lẻ của log10(F_k) ≈ k·log10(φ) - log10(sqrt(5)).",
+    "complexity": "Time: O(K) | Space: O(1)"
+  },
+  "105": {
+    "approach": "Đọc 100 tập hợp từ PE105.txt; kiểm tra cả 2 điều kiện của tập tổng đặc biệt (tổng k+1 phần tử nhỏ nhất > tổng k phần tử lớn nhất và mọi tổng tập con phân biệt) rồi cộng tổng các tập hợp lệ.",
+    "complexity": "Time: O(M · 2^N · N) | Space: O(2^N)"
+  },
+  "106": {
+    "approach": "Với hai tập con rời nhau cùng kích thước k ≥ 2, các cặp không cần kiểm tra (do phần tử tương ứng luôn nhỏ hơn) đếm qua số Catalan C_k; tổng cặp cần kiểm tra là Σ C(n, 2k)·(C(2k, k)/2 - C_k).",
+    "complexity": "Time: O(N²) | Space: O(1)"
+  },
+  "107": {
+    "approach": "Đọc ma trận kề 40×40 từ PE107.txt, tính tổng trọng số tất cả cạnh và chạy thuật toán Kruskal (DSU) tìm cây khung nhỏ nhất (MST); phần tiết kiệm tối đa là hiệu hai tổng.",
+    "complexity": "Time: O(E log E) | Space: O(V + E)"
+  },
+  "108": {
+    "approach": "Phương trình 1/x + 1/y = 1/n tương đương (x - n)(y - n) = n²; số nghiệm phân biệt (x ≤ y) là (d(n²) + 1) / 2 với d(n²) = Π(2e_i + 1). Tìm n nhỏ nhất có d(n²) > 1999.",
+    "complexity": "Time: O(N sqrt(N)) | Space: O(1)"
+  },
+  "109": {
+    "approach": "Liệt kê mọi điểm hợp lệ của 1 phi tiêu (62 giá trị) và phi tiêu cuối bắt buộc là Double (21 giá trị); đếm số bộ 1, 2, 3 phi tiêu (không phân biệt thứ tự 2 phi tiêu đầu) có tổng < 100.",
+    "complexity": "Time: O(D · M²) | Space: O(M)"
+  },
+  "110": {
+    "approach": "Mở rộng PE108 cho ngưỡng > 4,000,000 nghiệm (d(n²) > 7,999,999); dùng DFS sinh số mũ không tăng trên 15 số nguyên tố đầu tiên để tìm n nhỏ nhất.",
+    "complexity": "Time: DFS không tăng | Space: O(P)"
   }
 }
